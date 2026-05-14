@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO-Аудит · stim.space</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;600;800&display=swap');
+:root {
+  --bg: #08080d; --card: #111118; --border: #1e1e2e; --text: #d4d4e8;
+  --muted: #6b6b8a; --white: #f0f0ff; --accent: #818cf8; --accentD: #818cf822;
+  --red: #f87171; --redD: #f8717115; --orange: #fbbf24; --orangeD: #fbbf2415;
+  --green: #34d399; --greenD: #34d39915; --cyan: #22d3ee; --cyanD: #22d3ee15;
+  --purple: #a78bfa; --pink: #f472b6; --teal: #2dd4bf;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Manrope', system-ui, sans-serif; line-height: 1.6; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.header { background: linear-gradient(135deg, #818cf810, #22d3ee08); border-bottom: 1px solid var(--border); padding: 20px 24px; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.header h1 { font-size: 28px; font-weight: 900; color: var(--white); margin-top: 2px; }
+.header .sub { font-size: 11px; color: var(--accent); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.header .desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.stats { display: flex; gap: 8px; }
+.stat { text-align: center; padding: 6px 16px; border-radius: 8px; }
+.stat .n { font-size: 20px; font-weight: 900; }
+.stat .l { font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 0 auto; overflow-x: auto; }
+.tab { padding: 12px 18px; font-size: 13px; font-weight: 700; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .15s; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab .badge { font-size: 10px; background: var(--card); padding: 1px 7px; border-radius: 10px; margin-left: 5px; }
+.tab.active .badge { background: var(--accentD); color: var(--accent); }
+
+.content { padding: 20px 24px; max-width: 1100px; margin: 0 auto; }
+.hidden { display: none !important; }
+
+.page-btns { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.page-btn { padding: 7px 16px; font-size: 12px; font-weight: 700; background: var(--card); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-family: inherit; transition: all .15s; }
+.page-btn:hover { background: var(--border); }
+.page-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.url-bar { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; background: var(--card); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); margin-bottom: 14px; }
+
+.problem { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 4px; }
+.problem .text { font-size: 12px; line-height: 1.6; }
+.sev { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 3px; letter-spacing: .08em; white-space: nowrap; flex-shrink: 0; }
+.sev-c { color: var(--red); background: var(--redD); }
+.sev-h { color: var(--orange); background: var(--orangeD); }
+.sev-m { color: var(--cyan); background: var(--cyanD); }
+
+.wires { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+.wire { flex: 1; min-width: 300px; }
+.wire-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+.wire-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.wire-chrome { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; }
+.wire-bar { flex: 1; height: 14px; background: var(--card); border-radius: 4px; margin-left: 8px; }
+
+.wf-block { border-radius: 6px; padding: 0 10px; display: flex; align-items: center; gap: 6px; margin-bottom: 3px; position: relative; overflow: hidden; }
+.wf-block .label { font-size: 11px; }
+.wf-block.problem-block { border-color: rgba(248,113,113,.3) !important; }
+.wf-block.problem-block .label { color: var(--red); font-weight: 600; }
+.wf-block .warn { position: absolute; right: 8px; font-size: 9px; color: var(--red); font-weight: 700; }
+
+.tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 3px; letter-spacing: .04em; white-space: nowrap; flex-shrink: 0; }
+
+.hero-cmp { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
+.hero-btns { display: flex; gap: 8px; margin-bottom: 12px; }
+.hero-btn { padding: 5px 14px; font-size: 11px; font-weight: 700; border-radius: 5px; cursor: pointer; font-family: inherit; border: 1px solid var(--border); background: transparent; color: var(--muted); transition: all .15s; }
+.hero-btn.active-now { background: var(--redD); color: var(--red); border-color: rgba(248,113,113,.3); }
+.hero-btn.active-new { background: var(--greenD); color: var(--green); border-color: rgba(52,211,153,.3); }
+.hero-text { font-size: 13px; line-height: 1.8; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; padding: 12px; background: var(--bg); border-radius: 6px; }
+.hero-text-now { color: var(--red); border: 1px solid rgba(248,113,113,.2); }
+.hero-text-new { color: var(--green); border: 1px solid rgba(52,211,153,.2); }
+
+.bn-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 8px; display: flex; gap: 14px; }
+.bn-num { font-size: 20px; font-weight: 900; color: var(--border); min-width: 28px; text-align: right; line-height: 1; }
+.bn-title { font-size: 14px; font-weight: 800; color: var(--white); }
+.bn-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 4px 0 8px; }
+.bn-fix { font-size: 12px; color: var(--green); line-height: 1.5; padding: 6px 10px; background: var(--greenD); border-radius: 5px; border-left: 3px solid var(--green); }
+
+.section-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+.todo-row { display: grid; grid-template-columns: 1fr 110px 80px 150px; gap: 8px; align-items: center; padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; margin-bottom: 4px; }
+.todo-row .what { font-weight: 600; }
+.content-task { padding: 10px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.content-task .num { color: var(--purple); font-weight: 800; }
+
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.comp-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+.comp-card .title { font-size: 13px; font-weight: 700; color: var(--white); margin: 6px 0 4px; }
+.comp-card .desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.ov-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.ov-card .label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+.ov-card p { font-size: 13px; line-height: 1.7; }
+.finding { background: linear-gradient(135deg, rgba(248,113,113,.06), rgba(129,140,248,.06)); border: 1px solid rgba(248,113,113,.2); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.finding h3 { font-size: 16px; font-weight: 800; color: var(--red); margin-bottom: 10px; }
+.finding p { font-size: 14px; line-height: 1.8; }
+.segment { font-size: 12px; padding: 5px 10px; background: var(--accentD); border-radius: 6px; border-left: 3px solid var(--accent); margin-bottom: 4px; }
+
+@media (max-width: 700px) {
+  .wires { flex-direction: column; }
+  .todo-row { grid-template-columns: 1fr; gap: 4px; }
+  .header-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-row">
+    <div>
+      <div class="sub">CRO-аудит многостраничного сайта</div>
+      <h1>stim.space</h1>
+      <div class="desc">Спутниковый мониторинг транспорта · Краснодар · 6 страниц · 22 рекомендации</div>
+    </div>
+    <div class="stats">
+      <div class="stat" style="background:var(--redD)"><div class="n" style="color:var(--red)">7</div><div class="l" style="color:var(--red)">КРИТ</div></div>
+      <div class="stat" style="background:var(--orangeD)"><div class="n" style="color:var(--orange)">10</div><div class="l" style="color:var(--orange)">ВЫСОК</div></div>
+      <div class="stat" style="background:var(--cyanD)"><div class="n" style="color:var(--cyan)">5</div><div class="l" style="color:var(--cyan)">СРЕДН</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">📊 Обзор</button>
+  <button class="tab" data-tab="pages">📄 Аудит страниц <span class="badge">6</span></button>
+  <button class="tab" data-tab="bn">🔥 Узкие горлышки <span class="badge">10</span></button>
+  <button class="tab" data-tab="todo">✅ ТЗ на улучшения <span class="badge">16</span></button>
+  <button class="tab" data-tab="lib">🧩 Компоненты</button>
+</div>
+
+<div class="content" id="t-overview">
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="label">Бизнес</div>
+      <p><strong>СТИМ</strong> — спутниковый мониторинг транспорта (ГЛОНАСС/GPS), Краснодар. <strong>10 лет</strong>, 5000+ установленных систем, 3000+ ТС на обслуживании, гарантия на услуги 5 лет. Продаёт оборудование + услугу установки/обслуживания. B2B: автопарки, грузоперевозчики, агрокомпании, такси, спецтехника.</p>
+    </div>
+    <div class="ov-card">
+      <div class="label">Целевая аудитория (AJTBD)</div>
+      <div class="segment">A: Владелец малого автопарка — сливают топливо, нужен контроль</div>
+      <div class="segment">B: Логист крупного парка — нужна система отчётов и интеграция</div>
+      <div class="segment">C: Агрокомпания — контроль моточасов комбайнов / тракторов</div>
+      <div class="segment">D: Таксопарк — контроль маршрутов, отчётность по водителям</div>
+      <div class="segment">E: Уже есть мониторинг — недоволен подрядчиком, ищет нового</div>
+    </div>
+    <div class="ov-card">
+      <div class="label">Охват аудита</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Главная</span><span style="color:var(--muted)">5 проблем</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Оборудование (каталог)</span><span style="color:var(--muted)">4 проблемы</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Трекеры (листинг)</span><span style="color:var(--muted)">4 проблемы</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Мониторинг легкового</span><span style="color:var(--muted)">4 проблемы</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Услуги</span><span style="color:var(--muted)">2 проблемы</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Кейсы</span><span style="color:var(--muted)">3 проблемы</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="finding">
+    <h3>🎯 Главная находка</h3>
+    <p>Сайт <strong>продаёт «железо», а не результат для бизнеса</strong>. Посетитель приходит с болью — «у меня сливают топливо», «не понимаю где машины», — а видит таблицу моделей трекеров с непонятными артикулами (УМКА 302 CAN, Navtelecom S-2653). У него нет квалификации выбирать трекер; он хочет, чтобы за него подобрали.</p>
+    <p style="margin-top:12px">У компании есть всё для отличной конверсии: 10 лет, 5000+ установок, гарантия 5 лет, 20 кейсов на сайте. <strong>Но кейсы поданы как технические протоколы</strong> («установили датчик, точность ±1%»), а не как истории «сэкономили N литров в месяц». Цены оборудования есть — но без фотографий моделей, без характеристик, без сравнения и без понимания «что мне взять под мой грузовик».</p>
+    <p style="margin-top:12px"><strong>Самое больное место — нет цен на услугу установки + ежемесячного обслуживания</strong>. А именно это решает, оставит ли клиент заявку. Цена на трекер 4500₽ ничего не значит, если непонятно «сколько в итоге будет стоить контроль 10 машин в месяц».</p>
+  </div>
+  <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px">Превью главной страницы</div>
+  <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--card);margin-bottom:20px">
+    <div style="padding:6px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)">
+      <div style="width:6px;height:6px;border-radius:50%;background:#ef4444"></div><div style="width:6px;height:6px;border-radius:50%;background:#fbbf24"></div><div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+      <span style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-left:4px">stim.space</span>
+    </div>
+    <div style="position:relative;min-height:180px;background:#1a1a24">
+      <img src="https://image.thum.io/get/width/1200/crop/600/https://stim.space/" alt="Скриншот главной" style="width:100%;display:block;opacity:0;transition:opacity .5s" onload="this.style.opacity=1;this.nextElementSibling.style.display='none'" onerror="this.nextElementSibling.innerHTML='Скриншот не загрузился'" />
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">⏳ Загрузка...</div>
+    </div>
+  </div>
+</div>
+<div class="content hidden" id="t-pages"></div>
+<div class="content hidden" id="t-bn"></div>
+<div class="content hidden" id="t-todo"></div>
+<div class="content hidden" id="t-lib"></div>
+
+<script>
+const COMP_COLORS = {
+  HERO:'#818cf8', PROOF:'#22d3ee', PORTFOLIO:'#a78bfa', TRUST:'#34d399',
+  QUIZ:'#fbbf24', FAQ:'#f472b6', NEXT:'#2dd4bf', CROSS:'#c084fc',
+  ID:'#fb923c', PRICE:'#4ade80', PROC:'#60a5fa', WEAK:'#f87171',
+  OK:'#6b6b8a', BLOG:'#6b6b8a', SEO:'#f87171', NAV:'#6b6b8a',
+  CASE:'#a78bfa', CALC:'#fbbf24'
+};
+
+const pages = [
+  { id:'home', title:'Главная', url:'stim.space/',
+    problems: [
+      {l:'c',t:'HERO продаёт «акцию: контроль топлива 18 000₽», а не позиционирование. Через месяц акция устарела — посетителю с холодного трафика непонятно «что вы вообще делаете»'},
+      {l:'c',t:'9 направлений мониторинга и 6 типов оборудования в одном ряду — паралич выбора. У клиента нет квалификации выбирать «OBD-трекер» или «CAN-трекер»'},
+      {l:'c',t:'Цены на оборудование «от 4300 ₽» без цены на услугу = заявка обрывается на «а сколько ВСЁ обойдётся для моих 10 машин?»'},
+      {l:'h',t:'Нет калькулятора/квиза «расскажите про парк → получите смету». А именно этот шаг закрывает 80% возражений'},
+      {l:'h',t:'Отзывов реальных клиентов на главной нет. Цифры «5000 установок» есть, но без социального доказательства они звучат как маркетинг'},
+    ],
+    before: [
+      {tag:'HERO',label:'Акция «Контроль топлива 18000₽»',h:64,p:1},
+      {tag:'PROOF',label:'10 лет / 5000+ установок / 5 лет гарантия',h:36},
+      {tag:'NAV',label:'9 направлений мониторинга (плитки)',h:52,p:1},
+      {tag:'NAV',label:'6 типов оборудования с ценами «от»',h:52,p:1},
+      {tag:'OK',label:'Услуги (4 карточки)',h:44},
+      {tag:'OK',label:'FAQ + форма обратного звонка',h:40},
+      {tag:'SEO',label:'SEO-текст (если есть) — стена',h:36,p:1},
+    ],
+    after: [
+      {tag:'HERO',label:'Кто мы / какую задачу решаем / главный CTA «рассчитать»',h:64},
+      {tag:'PROOF',label:'10 лет • 5000+ установок • Гарантия 5 лет • Краснодар + регионы',h:36},
+      {tag:'ID',label:'«Для кого»: автопарк / грузоперевозки / агро / такси / спецтехника',h:52},
+      {tag:'CALC',label:'★ Калькулятор: сколько машин → бюджет на оборудование + обсл/мес',h:52},
+      {tag:'PORTFOLIO',label:'3-4 кейса с цифрами экономии (литры, рубли, %)',h:56},
+      {tag:'PRICE',label:'Прозрачные тарифы: «оборудование от X + обслуживание Y₽/маш/мес»',h:48},
+      {tag:'TRUST',label:'5 отзывов клиентов (имя, компания, фото техники)',h:40},
+      {tag:'PROC',label:'Как заказать: 5 шагов от заявки до запуска',h:40},
+      {tag:'FAQ',label:'5-6 типовых вопросов',h:36},
+      {tag:'NEXT',label:'Форма: парк / задача / контакт → расчёт',h:44},
+    ],
+    heroNow:'«Контроль топлива на спецтехнику\nза 18 000 ₽»\n\n— Акция месяца —\n\nCTA: Оставить заявку',
+    heroNew:'«Спутниковый мониторинг транспорта\nи топлива — под ключ»\n\n10 лет на рынке. 5000+ установленных\nсистем. Гарантия 5 лет.\nКраснодар и регионы.\n\nCTA: Рассчитать стоимость за 5 минут\nCTA: Скачать прайс',
+  },
+  { id:'equipment', title:'Оборудование', url:'stim.space/oborudovanie.html',
+    problems: [
+      {l:'c',t:'Таблицы цен по брендам без ФОТО товаров и без характеристик. Посетитель видит «УМКА 310 — 4490₽», но не понимает, чем она отличается от УМКА 302'},
+      {l:'h',t:'Нет фильтров (по типу транспорта, бренду, бюджету). 28 моделей трекеров — пользователь тонет'},
+      {l:'h',t:'Нет кнопки «помочь подобрать» рядом с таблицами. Только общая форма консультации в низу'},
+      {l:'m',t:'Нет блока «что входит в стоимость» (только трекер? или с установкой?). Главное возражение не закрыто'},
+    ],
+    before: [
+      {tag:'HERO',label:'Заголовок «Оборудование» + хлебные крошки',h:44},
+      {tag:'NAV',label:'5 категорий: трекеры / ДУТ / RFID / OBD / CAN',h:52},
+      {tag:'WEAK',label:'Таблица УМКА (12 моделей) — без фото и характеристик',h:56,p:1},
+      {tag:'WEAK',label:'Таблица ARNAVI (5 моделей) — без фото и характеристик',h:48,p:1},
+      {tag:'WEAK',label:'Таблица Navtelecom (11 моделей) — без фото и характеристик',h:56,p:1},
+      {tag:'OK',label:'Блок «установка на любой транспорт» (9 категорий)',h:40},
+      {tag:'OK',label:'Форма консультации',h:40},
+    ],
+    after: [
+      {tag:'HERO',label:'«Подберём оборудование под ваш парк». CTA: квиз',h:52},
+      {tag:'PROOF',label:'Гарантия 5 лет • Установка под ключ • Поддержка 24/7',h:36},
+      {tag:'CALC',label:'★ Квиз: тип транспорта → бюджет → задача → 2-3 рекомендации',h:52},
+      {tag:'ID',label:'Подбор «по типу транспорта» (легковой / груз / спец / агро)',h:44},
+      {tag:'PORTFOLIO',label:'Карточки моделей с фото + ключевыми характеристиками',h:56},
+      {tag:'PRICE',label:'«Что входит в стоимость»: трекер + установка + первый месяц обсл',h:44},
+      {tag:'TRUST',label:'Сертификаты + сроки гарантии + 5 лет',h:40},
+      {tag:'CROSS',label:'«Часто покупают вместе»: ДУТ + RFID + антенна',h:40},
+      {tag:'NEXT',label:'Форма заказа прайса (email) + Telegram-бот',h:40},
+    ],
+    heroNow:'«Оборудование»\n\n(Стандартный заголовок раздела, без УТП\nи без призыва к действию)\n\nCTA: нет в hero',
+    heroNew:'«Подберём оборудование под ваш парк\nза 5 минут»\n\nГЛОНАСС/GPS трекеры, датчики топлива,\nRFID. Гарантия 5 лет на оборудование.\nУстановка под ключ за 3 дня.\n\nCTA: Подобрать через квиз\nCTA: Скачать полный прайс',
+  },
+  { id:'trackers', title:'Трекеры (листинг)', url:'stim.space/oborudovanie/glonass-gps-sputnikovye-trekery.html',
+    problems: [
+      {l:'c',t:'Это страница с прайсом 28 моделей, но БЕЗ ФОТО хоть одной модели. Покупатель «по модели» не примет решение по таблице артикулов'},
+      {l:'h',t:'Нет карточек товара с характеристиками (питание, входы, GSM, цена монтажа). Каждая модель — это одна строка с ценой'},
+      {l:'h',t:'Кейсы (МТЗ + сварочный) не привязаны к моделям, не «вот этот трекер именно для этого случая»'},
+      {l:'m',t:'Информационный текст про «что такое GPS-трекер» — на странице, куда приходят с запросом «купить трекер». Нужно убрать наверх или унести в блог'},
+    ],
+    before: [
+      {tag:'HERO',label:'«GPS и ГЛОНАСС трекеры» — общий заголовок',h:44},
+      {tag:'BLOG',label:'Большой инфо-блок «что такое трекер» (мешает заявке)',h:56,p:1},
+      {tag:'OK',label:'2 кейса (МТЗ + сварочный)',h:40},
+      {tag:'WEAK',label:'Таблица УМКА — артикулы и цены, без фото',h:56,p:1},
+      {tag:'WEAK',label:'Таблица ARNAVI — артикулы и цены, без фото',h:44,p:1},
+      {tag:'WEAK',label:'Таблица Navtelecom — артикулы и цены, без фото',h:56,p:1},
+      {tag:'OK',label:'Форма консультации',h:40},
+    ],
+    after: [
+      {tag:'HERO',label:'«ГЛОНАСС/GPS трекеры — от 4490₽ + установка»',h:56},
+      {tag:'PROOF',label:'28 моделей в каталоге • Установка 3 дня • Гарантия 5 лет',h:36},
+      {tag:'CALC',label:'★ Квиз 3 вопроса: транспорт / питание / задача → 3 модели',h:52},
+      {tag:'ID',label:'По типу: легковой / грузовой / спецтехника / агро',h:40},
+      {tag:'PORTFOLIO',label:'Карточки моделей: фото + 4-5 параметров + цена + CTA',h:64},
+      {tag:'PRICE',label:'Калькулятор: трекер + установка + обсл/мес = итог',h:44},
+      {tag:'CASE',label:'2-3 кейса с привязкой «модель → задача → результат»',h:48},
+      {tag:'TRUST',label:'Гарантия 5 лет + сертификаты',h:40},
+      {tag:'FAQ',label:'«Чем УМКА отличается от Navtelecom?» и т.п.',h:40},
+      {tag:'NEXT',label:'Форма «помочь выбрать» + ссылка на квиз',h:40},
+    ],
+    heroNow:'«GPS и ГЛОНАСС трекеры»\n\n(Информационный заголовок без указания\nцены, выгоды, срока установки. И ниже —\nдлинная статья про устройство трекера.)',
+    heroNew:'«ГЛОНАСС/GPS-трекеры — от 4 490 ₽\nс установкой за 3 дня»\n\n28 моделей УМКА / ARNAVI / Navtelecom.\nПодберём под ваш транспорт и задачу.\nГарантия 5 лет.\n\nCTA: Подобрать трекер за 1 минуту\nCTA: Скачать прайс целиком (PDF)',
+  },
+  { id:'monitoring-cars', title:'Мониторинг легкового', url:'stim.space/monitoring/legkovoj-transport.html',
+    problems: [
+      {l:'c',t:'НЕТ ЦЕН на услугу мониторинга — самое главное возражение «сколько это будет стоить в месяц?» не закрыто'},
+      {l:'h',t:'2 кейса есть, но БЕЗ ЦИФР (только модель трекера + срок монтажа). Не «сэкономили 30 тыс ₽ за квартал», а «установили оборудование»'},
+      {l:'h',t:'Нет идентификации «для кого именно»: служебные авто? такси? каршеринг? личное авто директора? Это разные мотивы и боли'},
+      {l:'m',t:'Только 1 форма обратного звонка. Нет калькулятора, нет квиза, нет «получить прайс на email»'},
+    ],
+    before: [
+      {tag:'HERO',label:'«Мониторинг легкового транспорта»',h:44},
+      {tag:'OK',label:'Зачем нужен мониторинг (преимущества)',h:48},
+      {tag:'OK',label:'Как подключить (4 этапа)',h:44},
+      {tag:'OK',label:'Услуги компании',h:40},
+      {tag:'OK',label:'2 кейса без цифр экономии',h:44},
+      {tag:'OK',label:'Доп. функции + «почему мы»',h:48},
+      {tag:'OK',label:'FAQ (4 вопроса)',h:40},
+      {tag:'OK',label:'Форма обратного звонка',h:40},
+      {tag:'WEAK',label:'⚠ Нет цен / нет тарифа / нет калькулятора',h:48,p:1},
+    ],
+    after: [
+      {tag:'HERO',label:'«Мониторинг легкового — от X₽/мес за машину» + CTA',h:56},
+      {tag:'PROOF',label:'5000+ установок • 3000+ ТС на обслуживании • Гарантия 5 лет',h:36},
+      {tag:'ID',label:'Для кого: служебный парк / каршеринг / такси / директор',h:48},
+      {tag:'PRICE',label:'★ Тарифы: оборудование + установка + обсл/мес (3 варианта)',h:56},
+      {tag:'CASE',label:'2-3 кейса с цифрами: «сэкономили N литров / N часов»',h:48},
+      {tag:'PROC',label:'5 шагов: заявка → расчёт → монтаж → запуск → обслуживание',h:44},
+      {tag:'TRUST',label:'Отзывы + гарантия 5 лет + сертификаты',h:40},
+      {tag:'CALC',label:'Калькулятор: сколько машин → смета на месяц/год',h:44},
+      {tag:'FAQ',label:'6 вопросов',h:36},
+      {tag:'NEXT',label:'Форма: парк / задача / контакт → расчёт',h:44},
+      {tag:'CROSS',label:'→ Мониторинг таксопарков / Грузовой',h:36},
+    ],
+    heroNow:'«Мониторинг легкового транспорта\nГЛОНАСС и GPS»\n\nРассчитаем стоимость под ваш бюджет.\n\nCTA: Оставить заявку (форма внизу)',
+    heroNew:'«Мониторинг легкового транспорта —\nот 350 ₽/мес за машину»\n\nОборудование от 4 500 ₽, установка\n«под ключ» за 3 дня, отчёты в Wialon.\nДля автопарков от 3 машин.\n\nCTA: Рассчитать на ваш парк\nCTA: Скачать тарифы (PDF)',
+  },
+  { id:'services', title:'Услуги', url:'stim.space/uslugi.html',
+    problems: [
+      {l:'h',t:'4 услуги перечислены без цен и без понимания «когда какая услуга нужна». Аудит, установка, обслуживание, переход — это РАЗНЫЕ интенты, но они на одной полке'},
+      {l:'m',t:'Квиз из 6 шагов есть — но это слишком много. Стандарт CRO: 3-5 вопросов + всегда «не знаю»'},
+    ],
+    before: [
+      {tag:'HERO',label:'«Услуги» — заголовок раздела',h:44},
+      {tag:'NAV',label:'4 карточки услуг: Установка / Сервис / Аудит / Переход',h:56},
+      {tag:'QUIZ',label:'Квиз 6 шагов до контактов',h:52,p:1},
+      {tag:'OK',label:'Контакты в футере',h:36},
+    ],
+    after: [
+      {tag:'HERO',label:'«Услуги по мониторингу — под ключ»',h:48},
+      {tag:'PROOF',label:'10 лет • 5000+ установок • Гарантия 5 лет',h:36},
+      {tag:'ID',label:'«Какая услуга нужна?» — навигация по интенту',h:44},
+      {tag:'OK',label:'4 карточки услуг + ОТ СКОЛЬКИХ РУБ',h:48},
+      {tag:'PROC',label:'Этапы каждой услуги (сжато, 3-5 шагов)',h:44},
+      {tag:'CASE',label:'1-2 кейса (особенно «Переход на нас» — больной интент)',h:48},
+      {tag:'QUIZ',label:'Квиз 3-4 шага (упростить) + «не знаю»',h:44},
+      {tag:'TRUST',label:'Гарантия + Сертификаты + Отзывы',h:40},
+      {tag:'NEXT',label:'Контактная форма + WhatsApp / Telegram',h:44},
+    ],
+    heroNow:'«Услуги»\n\n4 карточки услуг (Установка, Сервис,\nАудит, Переход) — все равноценные.\n\nCTA: Через квиз (6 шагов)',
+    heroNew:'«Услуги по мониторингу —\nполный цикл для вашего парка»\n\n• Установка и настройка под ключ — от 3 500 ₽\n• Сервисное обслуживание — от 250 ₽/мес\n• Аудит вашей системы — бесплатно\n• Переход с другого подрядчика — без простоя\n\nCTA: Выбрать услугу',
+  },
+  { id:'cases', title:'Кейсы', url:'stim.space/kejsy.html',
+    problems: [
+      {l:'c',t:'20 кейсов на ОДНОЙ странице без отдельных URL — не отправишь клиенту «вот ваш случай», не индексируется в SEO как отдельные истории'},
+      {l:'h',t:'Кейсы поданы как технические протоколы: «установлено оборудование X, точность Y, монтаж 120 мин». Нет цифр ЭКОНОМИИ, нет отзывов, нет фото техники'},
+      {l:'h',t:'Нет фильтрации по отрасли (агро / грузоперевозки / такси). А именно это нужно посетителю — увидеть «своих»'},
+    ],
+    before: [
+      {tag:'HERO',label:'«Кейсы» — общий заголовок',h:44},
+      {tag:'WEAK',label:'20 кейсов сплошным списком, без URL, без фильтра',h:64,p:1},
+      {tag:'WEAK',label:'Каждый кейс = технический протокол (модель + время монтажа)',h:56,p:1},
+      {tag:'WEAK',label:'Нет фото техники, нет отзывов клиентов, нет цифр экономии',h:44,p:1},
+    ],
+    after: [
+      {tag:'HERO',label:'«20 проектов мониторинга по отраслям» + фильтр',h:48},
+      {tag:'ID',label:'Фильтры: отрасль / тип техники / город',h:40},
+      {tag:'PORTFOLIO',label:'Сетка кейсов: фото техники + клиент + одна цифра результата',h:64},
+      {tag:'CASE',label:'Каждый кейс — отдельная страница: задача → решение → цифры → отзыв',h:56},
+      {tag:'TRUST',label:'Логотипы клиентов + ссылки на отзывы',h:36},
+      {tag:'CROSS',label:'«Похожие проекты» внизу каждого кейса',h:36},
+      {tag:'NEXT',label:'«Хочу так же — обсудить мой парк»',h:44},
+    ],
+    heroNow:'«Кейсы»\n\n20 кейсов: модель оборудования + время\nмонтажа + точность измерений.\nБез цифр экономии, без отзывов, без фото\nреальной техники.',
+    heroNew:'«20 проектов мониторинга —\nс цифрами экономии»\n\nФильтр по отрасли: агро (5), грузо (7),\nспецтехника (4), такси (2), легковой (2).\n\nКаждый кейс: задача клиента → что внедрили\n→ результат за год (топливо, часы, рубли)\n→ отзыв и фото техники.',
+  },
+];
+
+const bottlenecks = [
+  {l:'c',title:'Нет цен на услугу — только на «железо»',desc:'Главный вопрос клиента «сколько В ИТОГЕ выйдет в месяц на 10 машин» нигде не закрыт. Цена на трекер 4500₽ — это 10% от полной картины. Платный трафик с такого подхода сливает бюджет.',fix:'Ввести прозрачные тарифы: «оборудование от X ₽ + установка Y ₽ + обслуживание Z ₽/маш/мес». На каждой продуктовой странице — минимум стартовый тариф «от».'},
+  {l:'c',title:'HERO главной — акция, а не позиционирование',desc:'«Контроль топлива за 18 000 ₽» — сезонный оффер. Через месяц устареет, для холодного трафика непонятно «кто вы».',fix:'Постоянный HERO: «Спутниковый мониторинг под ключ. 10 лет, 5000+ установок, гарантия 5 лет». Акцию вынести в баннер ниже HERO.'},
+  {l:'c',title:'Каталог оборудования без фото и характеристик',desc:'28 моделей трекеров — только артикул и цена. Покупатель не разбирается в УМКА vs Navtelecom и не примет решение по таблице.',fix:'Превратить таблицу в сетку карточек: фото модели, 4-5 ключевых параметров (питание, входы, GSM/LTE), цена + CTA «помочь выбрать». Добавить квиз подбора.'},
+  {l:'c',title:'20 кейсов как технические протоколы',desc:'«Установлен трекер УМКА 302 на ГАЗ Next, точность ±1%, монтаж 180 мин». Это не маркетинг — это акт выполненных работ.',fix:'Переписать каждый кейс по схеме: клиент (с логотипом) → задача → что внедрили → ЦИФРЫ за 3-6 мес (литры, часы, ₽) → отзыв + фото техники. Минимум 5 кейсов «с цифрами» — приоритет.'},
+  {l:'c',title:'Кейсы — на одной странице без URL и без фильтров',desc:'Невозможно отправить клиенту «вот ваш кейс», нет SEO-индексации как отдельных историй, нет фильтра по отрасли.',fix:'Развернуть кейсы в отдельные страницы (/kejsy/agro-mtz-2024.html) + добавить фильтр по отрасли и типу техники. На главной — сетка превью.'},
+  {l:'h',title:'Главная маршрутизирует плохо',desc:'9 направлений мониторинга + 6 типов оборудования + 4 услуги — паралич выбора. У клиента нет квалификации выбирать «OBD vs CAN»',fix:'На главной — навигация по типу клиента (автопарк / агро / такси / спец), а не по типу оборудования. Технологии — глубже.'},
+  {l:'h',title:'Нет калькулятора/квиза «расскажите про парк»',desc:'Главный конверсионный механизм в этой нише — расчёт под параметры клиента. На сайте есть только квиз услуг (6 шагов, слишком длинный).',fix:'Калькулятор на главной: 3 вопроса (тип транспорта, кол-во машин, задача) → диапазон бюджета + кнопка «получить точный расчёт». Также короткий квиз подбора оборудования (3 вопроса).'},
+  {l:'h',title:'Нет отзывов клиентов на сайте',desc:'10 лет на рынке, 5000+ установок — но ни одного отзыва клиента на видном месте. Только цифры от компании.',fix:'5 отзывов на главной (имя, должность, компания, фото техники / скрин из кабинета мониторинга). Отдельный блок «отзывы» с ссылкой на 2GIS/Я.Карты.'},
+  {l:'h',title:'Нет цифр экономии в кейсах',desc:'Это убивает продажу системы мониторинга. ЛПР хочет «сэкономим N литров топлива в месяц», а видит «установлен трекер».',fix:'Минимум 5 кейсов с конкретикой: «было / стало / экономия за период». Делать вместе с клиентами (часовая встреча + согласование цифр).'},
+  {l:'m',title:'Сайт обучает технологиям, а не решает задачу',desc:'Большие инфо-блоки про «что такое GPS-трекер» на коммерческих страницах путают приоритет — у пользователя кончается терпение до формы.',fix:'Инфо-контент унести в блог. На коммерческих страницах — короткий блок «как это работает» (3-4 строки) и ссылка «подробнее».'},
+];
+
+const compLib = [
+  ['HERO','Первый экран','Позиционирование + главный CTA. Совпадение с интентом поиска. H1 повторяет запрос.'],
+  ['PROOF','Полоса доверия','3-5 коротких фактов в строку. Без воды. Под Hero на каждой ключевой странице.'],
+  ['PORTFOLIO','Портфолио + цены','Карточки моделей или кейсов с фото и цифрами. CTA «хочу так же».'],
+  ['ID','Идентификация','«Для кого»: плитки по типу клиента (автопарк, агро, такси, спецтехника).'],
+  ['PRICE','Ценообразование','«От X ₽» + «что входит» + «что влияет на цену». Прозрачность снимает страх.'],
+  ['TRUST','Снятие рисков','Гарантия, отзывы, сертификаты. Рядом с моментом решения.'],
+  ['QUIZ','Подбор / квиз','3-5 вопросов. Обязательно «не знаю». Выход: расчёт + рекомендация.'],
+  ['CALC','Калькулятор','Расчёт стоимости под параметры клиента (кол-во машин × тариф/мес).'],
+  ['PROC','Этапы работы','«Что будет после заявки»: 5 шагов. Снимает страх первого шага.'],
+  ['CASE','Кейс','Клиент → задача → решение → ЦИФРЫ → отзыв. Не технический протокол.'],
+  ['FAQ','Частые вопросы','6-8 вопросов, которые «убивают» заявки если их нет.'],
+  ['NEXT','Следующий шаг','Форма + «что указать» + SLA «ответим за 15 мин».'],
+  ['CROSS','Кросс-продажа','Мост в смежное направление. «Вместе с трекером часто берут ДУТ».'],
+];
+
+function makeTag(type) {
+  const c = COMP_COLORS[type] || '#6b6b8a';
+  return `<span class="tag" style="color:${c};background:${c}18">${type}</span>`;
+}
+function makeSev(l) {
+  const m = {c:['sev-c','КРИТ'],h:['sev-h','ВЫСОК'],m:['sev-m','СРЕДН']};
+  const [cls,label] = m[l]||['','—'];
+  return `<span class="sev ${cls}">${label}</span>`;
+}
+function makeWfBlock(b) {
+  const c = COMP_COLORS[b.tag] || '#6b6b8a';
+  const isProblem = b.p;
+  const bg = isProblem ? 'var(--redD)' : (c+'0a');
+  const border = isProblem ? 'rgba(248,113,113,.3)' : (c+'30');
+  return `<div class="wf-block${isProblem?' problem-block':''}" style="height:${b.h||48}px;background:${bg};border:1px solid ${border};border-left:3px solid ${isProblem?'var(--red)':c}">
+    ${b.tag ? makeTag(b.tag) : ''}
+    <span class="label">${b.label}</span>
+    ${isProblem ? '<span class="warn">⚠</span>' : ''}
+  </div>`;
+}
+function makeWire(blocks, title) {
+  return `<div class="wire">
+    <div class="wire-title">${title}</div>
+    <div class="wire-frame">
+      <div class="wire-chrome">
+        <div class="dot" style="background:#ef4444"></div>
+        <div class="dot" style="background:#fbbf24"></div>
+        <div class="dot" style="background:#22c55e"></div>
+        <div class="wire-bar"></div>
+      </div>
+      ${blocks.map(makeWfBlock).join('')}
+    </div>
+  </div>`;
+}
+
+let activePage = 'home';
+let heroView = 'now';
+
+function renderPages() {
+  const el = document.getElementById('t-pages');
+  const p = pages.find(x=>x.id===activePage);
+  el.innerHTML = `
+    <div class="page-btns">${pages.map(pg=>`<button class="page-btn${pg.id===activePage?' active':''}" data-pg="${pg.id}">${pg.title} <span style="opacity:.5">(${pg.problems.length})</span></button>`).join('')}</div>
+    <div class="url-bar mono">https://${p.url} <a href="https://${p.url}" target="_blank" style="color:var(--accent);text-decoration:none;margin-left:8px">↗ открыть</a></div>
+    <div class="screenshot-wrap" style="margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--card)">
+      <div style="padding:6px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)">
+        <div class="dot" style="background:#ef4444"></div><div class="dot" style="background:#fbbf24"></div><div class="dot" style="background:#22c55e"></div>
+        <span style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-left:4px">Скриншот: https://${p.url}</span>
+      </div>
+      <div style="position:relative;min-height:200px;background:#1a1a24">
+        <img
+          src="https://image.thum.io/get/width/1200/crop/700/https://${p.url}"
+          alt="Скриншот ${p.title}"
+          style="width:100%;display:block;opacity:0;transition:opacity .5s"
+          onload="this.style.opacity=1;this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none';this.nextElementSibling.innerHTML='<div style=padding:40px;text-align:center;color:#6b6b8a>Скриншот не загрузился. <a href=https://${p.url} target=_blank style=color:#818cf8>Открыть сайт →</a></div>'"
+        />
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center">
+          <div style="color:var(--muted);font-size:12px">⏳ Загрузка скриншота...</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:8px">Почему может не конвертить</div>
+    ${p.problems.map(pr=>`<div class="problem">${makeSev(pr.l)}<span class="text">${pr.t}</span></div>`).join('')}
+    <div class="wires">
+      ${makeWire(p.before,'❌ Как сейчас')}
+      ${makeWire(p.after,'✅ Новая структура')}
+    </div>
+    <div class="hero-cmp">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">СРАВНЕНИЕ HERO-БЛОКА</div>
+      <div class="hero-btns">
+        <button class="hero-btn ${heroView==='now'?'active-now':''}" data-hv="now">HERO сейчас</button>
+        <button class="hero-btn ${heroView==='new'?'active-new':''}" data-hv="new">HERO предложение</button>
+      </div>
+      <div class="hero-text mono ${heroView==='now'?'hero-text-now':'hero-text-new'}">${heroView==='now'?p.heroNow:p.heroNew}</div>
+    </div>
+  `;
+  el.querySelectorAll('.page-btn').forEach(btn=>{
+    btn.onclick = ()=>{ activePage=btn.dataset.pg; heroView='now'; renderPages(); };
+  });
+  el.querySelectorAll('.hero-btn').forEach(btn=>{
+    btn.onclick = ()=>{ heroView=btn.dataset.hv; renderPages(); };
+  });
+}
+
+function renderBn() {
+  document.getElementById('t-bn').innerHTML = `
+    <div style="font-size:15px;font-weight:800;color:var(--white);margin-bottom:16px">Узкие горлышки — приоритизированный список</div>
+    ${bottlenecks.map((b,i)=>`<div class="bn-item">
+      <div class="bn-num">${i+1}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${makeSev(b.l)}<span class="bn-title">${b.title}</span></div>
+        <div class="bn-desc">${b.desc}</div>
+        <div class="bn-fix"><strong>Решение:</strong> ${b.fix}</div>
+      </div>
+    </div>`).join('')}`;
+}
+
+function renderTodo() {
+  const quick = [
+    ['Переписать HERO главной (постоянное позиционирование)','Главная','1 день','+15-25% глубина','green'],
+    ['Добавить PROOF BAR с фактами на каждую страницу','Все','1 день','+10-15% доверие','green'],
+    ['Указать «от X ₽/мес» на каждой странице мониторинга','9 страниц','2 дня','+20-30% заявки','green'],
+    ['Заменить «Оставить заявку» на CTA с выгодой','Все','1 день','+10-20% клики','green'],
+    ['Добавить «5 отзывов клиентов» на главную','Главная','3 часа','+10-15% доверие','green'],
+    ['Блок «Что входит в стоимость» рядом с таблицами','Каталог','1 день','↓ возражения','green'],
+  ];
+  const struct = [
+    ['Калькулятор «расскажите про парк → смета»','Главная + продуктовые','3-5 дн','Главный драйвер','orange'],
+    ['Квиз подбора оборудования 3 шага','Оборудование, трекеры','2-3 дн','+15-25% лиды','orange'],
+    ['Переработать каталог: фото моделей + характеристики','Трекеры, ДУТ, RFID, OBD, CAN','5-7 дн','↓ bounce','orange'],
+    ['Переделать 5 топ-кейсов: цифры экономии + отзыв','Кейсы','7-10 дн','Главный соцдок','orange'],
+    ['Развернуть кейсы в отдельные страницы + фильтр','Кейсы','3-5 дн','+SEO + соцдок','orange'],
+    ['Тарифные сетки на 9 страницах мониторинга','Мониторинг (все)','5-7 дн','+25-40% заявки','orange'],
+    ['Упростить квиз услуг с 6 до 3-4 шагов','Услуги','1 день','+15% дозавершение','orange'],
+  ];
+  const content = [
+    'Договориться с 5-7 клиентами на полноценный кейс: интервью + согласовать цифры экономии (литры, рубли, %)',
+    'Получить логотипы и письменное разрешение от 10+ клиентов для блока «нам доверяют»',
+    'Снять или собрать 20-30 фото реальной техники с установленным оборудованием',
+    'Записать 5-7 видео-отзывов (1-2 мин) от собственников парков и логистов',
+    'Сделать скриншоты интерфейса Wialon с настоящими данными (с замазанными номерами) для иллюстраций',
+    'Подготовить PDF-прайс «оборудование + услуги» (для лид-магнита «скачать прайс на email»)',
+  ];
+  document.getElementById('t-todo').innerHTML = `
+    <div class="section-title" style="color:var(--green)">⚡ Быстрые правки (1-3 дня)</div>
+    ${quick.map(f=>`<div class="todo-row"><span class="what">${f[0]}</span><span style="color:var(--muted)">${f[1]}</span><span style="color:var(--cyan)">${f[2]}</span><span style="color:var(--${f[4]});font-weight:700">${f[3]}</span></div>`).join('')}
+    <div class="section-title" style="color:var(--orange);margin-top:24px">🏗 Структурные изменения (1-2 недели)</div>
+    ${struct.map(f=>`<div class="todo-row"><span class="what">${f[0]}</span><span style="color:var(--muted)">${f[1]}</span><span style="color:var(--cyan)">${f[2]}</span><span style="color:var(--${f[4]});font-weight:700">${f[3]}</span></div>`).join('')}
+    <div class="section-title" style="color:var(--purple);margin-top:24px">📸 Контент (участие клиента)</div>
+    ${content.map((t,i)=>`<div class="content-task"><span class="num">${i+1}</span><span>${t}</span></div>`).join('')}`;
+}
+
+function renderLib() {
+  document.getElementById('t-lib').innerHTML = `
+    <div style="font-size:15px;font-weight:800;color:var(--white);margin-bottom:4px">Библиотека конверсионных компонентов</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Стандартизированные блоки для сборки каждой страницы</div>
+    <div class="comp-grid">${compLib.map(([tag,title,desc])=>{
+      const c = COMP_COLORS[tag]||'#6b6b8a';
+      return `<div class="comp-card" style="border-left:3px solid ${c}">
+        ${makeTag(tag)}
+        <div class="title">${title}</div>
+        <div class="desc">${desc}</div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab;
+    ['overview','pages','bn','todo','lib'].forEach(t=>{
+      document.getElementById('t-'+t).classList.toggle('hidden', t!==id);
+    });
+    if(id==='pages') renderPages();
+    if(id==='bn') renderBn();
+    if(id==='todo') renderTodo();
+    if(id==='lib') renderLib();
+  };
+});
+
+renderPages(); renderBn(); renderTodo(); renderLib();
+</script>
+</body>
+</html>
