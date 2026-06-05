@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Маркетинговый аудит sklogist.ru</title>
+  <meta name="description" content="Маркетинговый аудит сайта sklogist.ru: оффер, конверсия, SEO, доверие, форма заявки и план роста обращений.">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9e1e8;
+      --paper: #f7f9fb;
+      --white: #ffffff;
+      --blue: #155eef;
+      --blue-soft: #e8f0ff;
+      --green: #07845f;
+      --green-soft: #e7f7ef;
+      --amber: #a15c00;
+      --amber-soft: #fff2d6;
+      --red: #b42318;
+      --red-soft: #fee4e2;
+      --slate: #344054;
+      --navy: #07182f;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+
+    .hero {
+      color: #fff;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(180deg, rgba(7, 24, 47, .16) 0%, rgba(7, 24, 47, .72) 54%, rgba(7, 24, 47, .96) 100%),
+        url("https://sklogist.ru/site/assets/files/1058/sklad_vkhod-1.400x0.jpg") center / cover no-repeat,
+        var(--navy);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      padding: 34px 0 42px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #b8d4ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 890px;
+      margin: 0;
+      font-size: clamp(34px, 7vw, 76px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 22px 0 0;
+      color: #edf4ff;
+      font-size: clamp(17px, 2.3vw, 23px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .metric {
+      min-height: 92px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(6px);
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 6px;
+      color: #d7e8ff;
+      font-size: 13px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .nav-row a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      color: var(--slate);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    main { padding: 36px 0 70px; }
+
+    section { margin-top: 28px; }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(25px, 3.4vw, 38px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .panel {
+      padding: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(16, 24, 40, .06);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 54px;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 9px;
+      overflow: hidden;
+      background: #eef2f6;
+      border-radius: 999px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ef4444, #f59e0b 45%, #10b981);
+    }
+
+    .verdict {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      padding: 18px;
+      border-radius: 8px;
+      background: #101828;
+      color: #fff;
+    }
+
+    .verdict b {
+      color: #9bd3ff;
+    }
+
+    .finding {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .tag {
+      width: 46px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag.red { color: var(--red); background: var(--red-soft); }
+    .tag.amber { color: var(--amber); background: var(--amber-soft); }
+    .tag.green { color: var(--green); background: var(--green-soft); }
+    .tag.blue { color: var(--blue); background: var(--blue-soft); }
+
+    .finding h3, .card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .finding p, .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .card ul, .panel ul, .panel ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    li { margin: 6px 0; }
+
+    .rewrite {
+      display: grid;
+      gap: 12px;
+    }
+
+    .copy {
+      padding: 18px;
+      background: #0c1628;
+      color: #eef6ff;
+      border-radius: 8px;
+      border: 1px solid #26364f;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      white-space: pre-wrap;
+    }
+
+    .copy small {
+      display: block;
+      color: #99b4d8;
+      margin-bottom: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--slate);
+      background: #eef4fb;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      position: relative;
+      padding: 18px;
+      min-height: 170px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .step b {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 12px;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .footer {
+      padding: 26px 0;
+      color: #d8e6f7;
+      background: var(--navy);
+      font-size: 14px;
+    }
+
+    .footer a { color: #9bd3ff; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3, .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 86vh;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .score-row {
+        grid-template-columns: 110px 1fr 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Маркетинговый аудит · sklogist.ru · 5 июня 2026</p>
+      <h1>Сайт показывает склад, но не продаёт решение достаточно быстро</h1>
+      <p class="lead">У SKLogist есть сильная фактура: 20 000 м², работа 24/7, тарифы, подъезды к М-11, погрузчики, кран и реальные фотографии. Главная задача роста — превратить эту фактуру в ясный оффер и короткий путь к расчёту стоимости.</p>
+      <div class="hero-grid">
+        <div class="metric"><strong>54/100</strong><span>маркетинговая готовность сайта</span></div>
+        <div class="metric"><strong>7</strong><span>проверенных ключевых страниц и блоков</span></div>
+        <div class="metric"><strong>14 дней</strong><span>реалистичный срок первого пакета улучшений</span></div>
+        <div class="metric"><strong>+25-45%</strong><span>потенциал роста заявок после базовых правок</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap nav-row">
+      <a href="#summary">Итог</a>
+      <a href="#findings">Находки</a>
+      <a href="#funnel">Воронка</a>
+      <a href="#seo">SEO</a>
+      <a href="#copy">Тексты</a>
+      <a href="#plan">План</a>
+      <a href="#sources">Источники</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="summary">
+      <div class="section-title">
+        <h2>Короткий диагноз</h2>
+        <span class="note">Аудит проведён вручную по публичным страницам сайта без доступа к Метрике, CRM и рекламным кабинетам.</span>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <p><b>Главная проблема:</b> пользователь не получает на первом экране ответ “почему именно этот склад и что делать дальше”. Вместо коммерческого оффера он видит слайдер с разрозненными тезисами. Сильные аргументы есть, но они распределены ниже и по отдельным страницам.</p>
+          <div class="score-list">
+            <div class="score-row"><span>Оффер</span><div class="bar"><span style="width:45%"></span></div><b>45</b></div>
+            <div class="score-row"><span>Конверсия</span><div class="bar"><span style="width:50%"></span></div><b>50</b></div>
+            <div class="score-row"><span>SEO</span><div class="bar"><span style="width:38%"></span></div><b>38</b></div>
+            <div class="score-row"><span>Доверие</span><div class="bar"><span style="width:68%"></span></div><b>68</b></div>
+            <div class="score-row"><span>Контент</span><div class="bar"><span style="width:55%"></span></div><b>55</b></div>
+            <div class="score-row"><span>Аналитика</span><div class="bar"><span style="width:42%"></span></div><b>42</b></div>
+          </div>
+        </div>
+        <div class="verdict">
+          <p><b>Что уже хорошо:</b> сайт не пустой. Есть цены, адрес, телефоны, фото, юридические данные, список услуг, отзывы, клиентские логотипы и понятная специализация на складских услугах.</p>
+          <p><b>Что мешает заявкам:</b> нет сильной посадочной структуры под B2B-запросы, форма не помогает быстро описать груз, SEO-метаданные слабые, тексты местами выглядят устаревшими и снижают доверие.</p>
+          <p><b>Главный рычаг:</b> собрать коммерческий экран “ответственное хранение и складские услуги рядом с М-11” с ценой от, параметрами площадей, CTA “рассчитать хранение” и доказательствами прямо рядом.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="section-title">
+        <h2>Ключевые находки</h2>
+        <span class="note">Приоритет: P1 — влияет на заявки сейчас, P2 — усиливает доверие и SEO, P3 — полировка.</span>
+      </div>
+      <div class="stack">
+        <article class="finding">
+          <span class="tag red">P1</span>
+          <div>
+            <h3>Первый экран не формулирует коммерческое предложение</h3>
+            <p>На главной title “Складские услуги”, пустой description и слайдер с отдельными фразами: “Температурный режим”, “Кросс-докинг”, “Автопогрузчики”. Для холодного посетителя неясно: где склад, какие площади, от какой цены, кому подходит, как быстро получить расчёт.</p>
+          </div>
+        </article>
+        <article class="finding">
+          <span class="tag red">P1</span>
+          <div>
+            <h3>Тарифы есть, но страница не закрывает покупательскую задачу</h3>
+            <p>Цены перечислены текстом. Не хватает таблицы, сценариев “что входит”, минимальных условий, калькулятора площади/срока и CTA после каждого блока. Сейчас пользователь должен сам превращать прайс в решение.</p>
+          </div>
+        </article>
+        <article class="finding">
+          <span class="tag amber">P2</span>
+          <div>
+            <h3>Форма заявки слишком общая для складской услуги</h3>
+            <p>Обязателен только телефон. Поля не собирают критичные параметры: тип груза, площадь/паллеты, вес, срок хранения, температурный режим, нужна ли разгрузка, дата заезда. Менеджеру придётся дозваниваться и уточнять базу.</p>
+          </div>
+        </article>
+        <article class="finding">
+          <span class="tag amber">P2</span>
+          <div>
+            <h3>Доверие есть, но оно не доказано кейсами</h3>
+            <p>Логотипы клиентов и отзывы выглядят полезно, но без отрасли, задачи, объёма груза, срока, результата и фотографии объекта они воспринимаются как декоративный блок. Для B2B-склада лучше работают короткие кейсы.</p>
+          </div>
+        </article>
+        <article class="finding">
+          <span class="tag amber">P2</span>
+          <div>
+            <h3>SEO-структура не ловит спрос по локации и задачам</h3>
+            <p>Сайт может собирать спрос по “ответственное хранение Солнечногорск”, “аренда склада рядом с М-11”, “кросс-докинг север Москвы”, “хранение негабаритного груза”, но текущие title/H1 часто слишком общие.</p>
+          </div>
+        </article>
+        <article class="finding">
+          <span class="tag amber">P2</span>
+          <div>
+            <h3>Аналитика требует ревизии</h3>
+            <p>На страницах видны два счётчика Яндекс Метрики и старый Universal Analytics UA. Нужно проверить дубли, перейти на GA4 при необходимости и обязательно настроить цели: отправка формы, клики по телефонам, WhatsApp/Viber, тарифы, CTA.</p>
+          </div>
+        </article>
+        <article class="finding">
+          <span class="tag blue">P3</span>
+          <div>
+            <h3>Текстовые ошибки снижают ощущение аккуратности</h3>
+            <p>На публичных блоках встречаются “Безопастное”, “територии”, “Отвественное”, “склиентами”, “едите со стороны Москвы”. Для логистики и ответственного хранения аккуратность текста прямо влияет на доверие.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="funnel">
+      <div class="section-title">
+        <h2>Как усилить воронку</h2>
+        <span class="note">Цель — меньше раздумий до первого контакта и больше квалифицированных заявок.</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Первый экран</h3>
+          <p>Сделать его коммерческим: услуга, локация, цена “от”, параметры склада, быстрый расчёт.</p>
+          <ul>
+            <li>“Складское хранение рядом с М-11”</li>
+            <li>“от 360 ₽/м² в месяц”</li>
+            <li>“отапливаемые, холодные и открытые зоны”</li>
+            <li>две кнопки: расчёт и звонок</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Тарифы</h3>
+          <p>Преобразовать прайс в инструмент выбора.</p>
+          <ul>
+            <li>таблица по типу хранения</li>
+            <li>калькулятор “м² × срок”</li>
+            <li>пояснение, что входит в стоимость</li>
+            <li>CTA после каждого тарифного блока</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Заявка</h3>
+          <p>Собирать параметры груза уже на сайте.</p>
+          <ul>
+            <li>площадь или количество паллет</li>
+            <li>температурный режим</li>
+            <li>дата заезда и срок</li>
+            <li>нужны ли погрузка, кран, упаковка</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="seo">
+      <div class="section-title">
+        <h2>SEO и посадочные страницы</h2>
+        <span class="note">Самый быстрый SEO-эффект — не “больше текста”, а точные страницы под задачи и географию.</span>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Страница</th>
+              <th>Текущая проблема</th>
+              <th>Что сделать</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Главная</td>
+              <td>Title общий, meta description пустой, первый экран не содержит полного оффера.</td>
+              <td>Собрать title вокруг “складские услуги / ответственное хранение / Солнечногорск / М-11”; добавить description с ценой, площадями и CTA.</td>
+            </tr>
+            <tr>
+              <td>Услуги склада</td>
+              <td>Каталог услуг есть, но карточки не объясняют кому и когда подходит услуга.</td>
+              <td>Добавить короткие выгоды, сроки, ограничения, “заказать расчёт” на карточки и перелинковку на тарифы.</td>
+            </tr>
+            <tr>
+              <td>Тарифы</td>
+              <td>Цены представлены текстом, поисковику и человеку сложно быстро считать структуру.</td>
+              <td>Сделать HTML-таблицы, FAQ по оплате, микроразметку FAQPage, блок “рассчитать стоимость”.</td>
+            </tr>
+            <tr>
+              <td>Контакты</td>
+              <td>Много маршрутов, но нет структурированного локального блока для поисковиков.</td>
+              <td>Добавить LocalBusiness/Organization schema, единый NAP, координаты, часы работы, ссылки на карты и мессенджеры.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="copy">
+      <div class="section-title">
+        <h2>Готовые текстовые заготовки</h2>
+        <span class="note">Можно использовать как основу для первого пакета изменений.</span>
+      </div>
+      <div class="rewrite">
+        <div class="copy"><small>Первый экран</small>Ответственное хранение и складские услуги рядом с М-11
+
+Отапливаемые, неотапливаемые склады и открытые площадки в Солнечногорском районе. Хранение от 360 ₽/м² в месяц, погрузка 24/7, автопогрузчики 3-5 тонн, кран и такелажные работы для негабаритных грузов.
+
+[Рассчитать стоимость] [Позвонить]</div>
+        <div class="copy"><small>Title и description главной</small>Title:
+Складское хранение в Солнечногорске рядом с М-11 — СК Логист и Ко
+
+Description:
+Ответственное хранение, кросс-докинг, погрузка и такелажные работы. Склады 200-1500 м², открытые площадки, работа 24/7. Рассчитайте стоимость хранения.</div>
+        <div class="copy"><small>Блок доверия</small>Почему груз можно доверить нам
+
+20 000 м² складских площадей, круглосуточная охрана, удобный подъезд для фур, погрузчики 3-5 тонн, кран-балка и опыт работы с негабаритным оборудованием. Менеджер поможет подобрать формат хранения под тип груза, срок и требования к обработке.</div>
+        <div class="copy"><small>Форма заявки</small>Получить расчёт за 15 минут
+
+Поля: имя, телефон, компания, тип груза, площадь/паллеты, вес, срок хранения, дата заезда, температурный режим, нужны ли разгрузка/кран/упаковка, комментарий.
+
+Кнопка: Рассчитать стоимость хранения</div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="section-title">
+        <h2>План на 14 дней</h2>
+        <span class="note">Порядок выбран по влиянию на заявки и скорости внедрения.</span>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <b>1</b>
+          <h3>Дни 1-3</h3>
+          <p>Переписать первый экран, title/description, CTA, блок преимуществ. Убрать пустой description на главной и заявке.</p>
+        </div>
+        <div class="step">
+          <b>2</b>
+          <h3>Дни 4-6</h3>
+          <p>Переделать тарифы в таблицы, добавить калькулятор и CTA. Разделить хранение, погрузку и спецработы.</p>
+        </div>
+        <div class="step">
+          <b>3</b>
+          <h3>Дни 7-10</h3>
+          <p>Усилить форму заявки, подключить цели, проверить дубли Метрики, настроить события по телефонам и мессенджерам.</p>
+        </div>
+        <div class="step">
+          <b>4</b>
+          <h3>Дни 11-14</h3>
+          <p>Собрать 3-5 посадочных страниц под ключевые услуги и локации, добавить микроразметку и исправить текстовые ошибки.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Приоритетная таблица работ</h2>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Приоритет</th>
+              <th>Работа</th>
+              <th>Зачем</th>
+              <th>Метрика</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag red">P1</span></td>
+              <td>Новый первый экран и CTA</td>
+              <td>Быстрее объяснить ценность и путь к заявке</td>
+              <td>CTR по CTA, клики по телефону, глубина просмотра</td>
+            </tr>
+            <tr>
+              <td><span class="tag red">P1</span></td>
+              <td>Прайс в таблицы + калькулятор</td>
+              <td>Снять вопрос “сколько будет стоить мой случай”</td>
+              <td>Переходы с тарифов в форму, отправки формы</td>
+            </tr>
+            <tr>
+              <td><span class="tag amber">P2</span></td>
+              <td>Форма с параметрами груза</td>
+              <td>Увеличить качество лидов и скорость обработки</td>
+              <td>Заполненность полей, доля квалифицированных лидов</td>
+            </tr>
+            <tr>
+              <td><span class="tag amber">P2</span></td>
+              <td>Кейсы вместо абстрактных отзывов</td>
+              <td>Доказать опыт с похожими грузами и задачами</td>
+              <td>Скролл до кейсов, клики “похожая задача”</td>
+            </tr>
+            <tr>
+              <td><span class="tag blue">P3</span></td>
+              <td>Техническая SEO-гигиена</td>
+              <td>Улучшить сниппеты, индексацию и локальную релевантность</td>
+              <td>Показы, CTR, позиции по посадочным запросам</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-title">
+        <h2>Проверенные страницы</h2>
+        <span class="note">Дата проверки: 5 июня 2026.</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Страницы сайта</h3>
+          <ul>
+            <li><a href="https://sklogist.ru/">Главная</a></li>
+            <li><a href="https://sklogist.ru/price/">Услуги склада</a></li>
+            <li><a href="https://sklogist.ru/tarify/">Тарифы</a></li>
+            <li><a href="https://sklogist.ru/contacts/">Контакты</a></li>
+            <li><a href="https://sklogist.ru/ostavit-zaiavku/">Оставить заявку</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Ограничения аудита</h3>
+          <p>Не было доступа к рекламным кампаниям, CRM, статистике звонков, реальным конверсиям и данным вебвизора. Поэтому оценка потенциала роста — экспертная гипотеза, которую нужно подтвердить через цели, события и A/B-проверку ключевых блоков.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      Маркетинговый аудит подготовлен для <a href="https://sklogist.ru/">sklogist.ru</a>. Главная рекомендация: сначала усилить оффер, тарифы и форму, затем масштабировать SEO-посадочные страницы.
+    </div>
+  </footer>
+</body>
+</html>
