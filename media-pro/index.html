@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<!-- CRO + маркетинговый аудит лендинга медиа-про.рф. Стиль Notion + брендинг addu.ru. -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маркетинговый аудит · медиа-про.рф (Медиа Про)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #ffffff; --card: #ffffff; --panel: #f7f6f3; --border: #e9e8e3; --text: #37352f;
+  --muted: #787774; --white: #1f1d1a; --accent: #2383e2; --accentD: #ddebf1;
+  --red: #e03e3e; --redD: #fbe4e4; --orange: #d9730d; --orangeD: #faebdd;
+  --green: #0f7b6c; --greenD: #ddedea; --cyan: #0b6e99; --cyanD: #ddebf1;
+  --purple: #6940a5; --pink: #ad1a72; --teal: #0f7b6c;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; }
+
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 32px 24px; }
+.brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1100px; margin: 0 auto 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.brand-logo { height: 28px; width: auto; display: block; }
+.brand-contact { text-align: right; line-height: 1.3; }
+.brand-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.brand-phone { font-size: 15px; color: var(--white); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.header h1 { font-size: 36px; font-weight: 700; color: var(--white); margin-top: 4px; letter-spacing: -0.03em; }
+.header .sub { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.header .desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.stats { display: flex; gap: 8px; }
+.stat { text-align: center; padding: 8px 16px; border-radius: 8px; }
+.stat .n { font-size: 20px; font-weight: 700; }
+.stat .l { font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 0 auto; overflow-x: auto; padding: 0 24px; }
+.tab { padding: 14px 14px; font-size: 14px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .15s; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--white); border-bottom-color: var(--white); font-weight: 600; }
+.tab .badge { font-size: 11px; color: var(--muted); background: var(--panel); padding: 1px 7px; border-radius: 20px; margin-left: 6px; }
+.tab.active .badge { background: var(--accentD); color: var(--cyan); }
+
+.content { padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+.hidden { display: none !important; }
+.section-title { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--white); }
+.section-sub { font-size: 13px; color: var(--muted); margin: -8px 0 18px; }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.ov-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+.ov-card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.ov-card p { font-size: 14px; line-height: 1.7; }
+.ov-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; gap: 10px; border-bottom: 1px solid var(--border); }
+.ov-row:last-child { border-bottom: none; }
+.ov-row span:last-child { color: var(--muted); text-align: right; }
+
+.finding { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 8px; padding: 24px; margin-bottom: 24px; }
+.finding h3 { font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+.finding p { font-size: 14px; line-height: 1.8; }
+.finding p + p { margin-top: 10px; }
+
+.problem { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+.problem .text { font-size: 14px; line-height: 1.6; }
+.sev { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: .04em; white-space: nowrap; flex-shrink: 0; }
+.sev-c { color: var(--red); background: var(--redD); }
+.sev-h { color: var(--orange); background: var(--orangeD); }
+.sev-m { color: var(--cyan); background: var(--cyanD); }
+
+.callout { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-top: 20px; font-size: 14px; line-height: 1.7; }
+.callout b { color: var(--white); }
+
+.shot-frame { border:1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--card); margin-bottom: 20px; }
+.shot-frame .bar { padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); display:flex; justify-content: space-between; align-items:center; gap:10px; }
+.shot-frame .bar a { color: var(--accent); text-decoration: none; }
+.shot-frame img { width: 100%; display: block; background: var(--panel); }
+.shot-2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 700px){ .shot-2 { grid-template-columns: 1fr; } }
+
+/* page audit */
+.page-head { font-size: 15px; font-weight: 700; color: var(--white); margin: 4px 0 6px; }
+.url-bar { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.url-bar a { color: var(--accent); text-decoration: none; margin-left: 8px; }
+.block-label { font-size: 14px; font-weight: 800; margin: 24px 0 8px; }
+
+.wires { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+@media (max-width: 700px){ .wires { grid-template-columns: 1fr; } }
+.wire-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.wire-frame { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--panel); display: flex; flex-direction: column; gap: 6px; }
+.wf-block { border-radius: 6px; padding: 8px 10px; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.35; }
+.wf-block .label { flex: 1; }
+.wf-block .warn { color: var(--red); font-weight: 700; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: .03em; white-space: nowrap; flex-shrink: 0; }
+
+.hero-cmp { margin-top: 26px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.hero-btns { display: flex; gap: 8px; margin: 10px 0 14px; flex-wrap: wrap; }
+.hero-btn { font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-family: inherit; }
+.hero-btn.active-now { border-color: var(--red); color: var(--red); background: var(--redD); }
+.hero-btn.active-new { border-color: var(--green); color: var(--green); background: var(--greenD); }
+.hero-text { white-space: pre-wrap; font-size: 13px; line-height: 1.7; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+
+/* tech audit */
+.progress-row { margin: 16px 0; }
+.progress-label { font-size: 13px; color: var(--text); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.progress-label b { color: var(--white); }
+.progress-label span:last-child { color: var(--muted); font-weight: 600; }
+.progress-track { height: 12px; background: var(--panel); border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+.progress-fill { height: 100%; border-radius: 6px; }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 12px; margin: 8px 0 24px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.metric .mv { font-size: 22px; font-weight: 700; color: var(--white); }
+.metric .ml { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.metric .mh { font-size: 11px; font-weight: 700; margin-top: 6px; }
+
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 8px; }
+table.matrix { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 620px; }
+table.matrix th, table.matrix td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+table.matrix th { font-weight: 600; color: var(--white); background: var(--panel); }
+table.matrix tr:last-child td { border-bottom: none; }
+.yes { color: var(--green); font-weight: 700; }
+.no { color: var(--red); font-weight: 700; }
+.part { color: var(--orange); font-weight: 700; }
+
+/* bottlenecks */
+.bn-item { display: flex; gap: 14px; padding: 18px 4px; border-bottom: 1px solid var(--border); }
+.bn-num { font-size: 22px; font-weight: 700; color: var(--border); min-width: 30px; }
+.bn-title { font-size: 15px; font-weight: 600; color: var(--white); }
+.bn-desc { font-size: 13px; line-height: 1.65; margin: 6px 0; color: var(--text); }
+.bn-fix { font-size: 13px; line-height: 1.65; padding: 10px 12px; background: var(--greenD); border-radius: 6px; }
+.bn-fix strong { color: var(--green); }
+
+/* todo */
+.todo-row { display: grid; grid-template-columns: 1fr 130px 90px 150px; gap: 12px; align-items: center; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.todo-row .what { color: var(--text); }
+@media (max-width: 700px){ .todo-row { grid-template-columns: 1fr; gap: 3px; } }
+.content-task { display: flex; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 14px; align-items: flex-start; }
+.content-task .num { color: var(--purple); font-weight: 700; min-width: 20px; }
+
+/* comp lib */
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 14px; margin-top: 18px; }
+.comp-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.comp-card .title { font-size: 14px; font-weight: 700; color: var(--white); margin: 8px 0 4px; }
+.comp-card .desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+.footer { max-width: 1100px; margin: 48px auto 0; padding: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.footer a { color: var(--white); font-weight: 600; text-decoration: none; }
+.disclaimer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .header-row { flex-direction: column; }
+  .brand-bar { flex-direction: column; align-items: flex-start; }
+  .brand-contact { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-bar">
+    <img class="brand-logo" src="data:image/webp;base64,UklGRlgPAABXRUJQVlA4WAoAAAAQAAAA2gAAUQAAQUxQSC8KAAABHIFA0v7eM0REoOrADmzbqiRHx/hOemJuEpRXEWKpPEFZYml4Jj0xS4Me8wjLG2aGhhimHBIzM6vEmNEZ2aoPbxvvvvt//ux47UbEBPhB//9xo237PsU0AwMSbFCjYhpxBCEY0Aap+xVHMAaBYJNcGH6FDceZ1anwESQ4krqBI/jIxzTevKs5U2UVI5/Bi0FgcQTBRlTJxYZhChVC8Cnm9xtLOkIdEROg3v6U8ZJ2VX8Kh+86DIbX+P4AB/uKrLuJam/XCNb5Rr8+POM+C5e12c11ONyZcQfDTa4pFK5fw9kZp5vgYA8g78EVjxU5dxk8Y32WdOqncK5yfhFYLHlEUgtY91kYF1knzFJSSAQrfk+5vc51O3aQVCV+5dmcW+dWQwfpSAl54IueswfZswzVqSml8NTR4ykclzEqckc/hely6jNdbI2aRFD6s8C52VP8AaYrWmQsSdutEC0ZiklKUomkFeCzyt/BCBgDkRqDSB18LALWAeFc5fBu2FWkEAXHja6tkoRdna08/qKFoQjjVkCeHZK0kBgpk99MNMYJECxBYwWgVkxS85217RNzOGHb2V+fkrShCSQCV1hArfjGVDlfI9Kdg0uOfn1w7jBUpyYo1cjEeXseaXMqWGoSmqSCzFVHpUyStltMLTWJ5DZkQzBqzfmv3d7X7G/sVkZSHYWQ6HwNs9Hc/9p9mer7C5IgGFJNgMmMiGsly5VMKe4HwjP3CQiW1ACzWQPWlNwfiNZ9/P5zu0oZ80iZczFTv4zU3FQMH8OZkAK3zgTWlP4P0f7njgKMOrBbvacko777UhKzvj8h77fMY6x2npJPvZcSmJ7nlXRFz/PM45ie5yHlRnzqFVD0PM/UrXleS+apL6X4bEKnb5vJQ3I2eKs/FG0Kd8aEXxgaMaL6fjFJZpfqyYYuRVLqqiRTx0mRNPuMX0WVZErnkoeWtJriyURvA+lw07m7qfUWknza338S45ZKzEhOfjickFGkO3GfJO/3n5IcLVWbytcWIQeTfgXSj61ThxdB7hcBIPsJyadG7MQROWufAKytGam7RXL3JcCojsilmvHIbf37ibGIsYe6R6s4S3VZPA/vW1B/QbIUa5OUUK4lKJHsGIjbR8vFngXAxCLwN72pcXdyPHAD2hLJCwCMp+QutFd1HhlloF5brpkN9QKkc6uGQIhoetJA8Cx3MTjqfY2ULktSAniNZFVX0hgR6UFrHC1VH8vg3Vb3pMYKdVM/ca5mnqpqWiRTOkSqAkmpg7dUXyzZTtd46cLW1R9m1Fwlj5Cwp7pAspSgvlRbv2FF7/6MCWP/Jn9I0lFtkHwpgVyqtxZXUs7f6lIXxbeonfXf1/TIwySeqk7STlBdKrk44maOPlYD13SxBZLRblsWTWQ0HfJJklsqSbKQYG0+F5bLOxZQz8WOgLl/B2cBn1QNKF/SfEJOjAQ91WskVxPU5yOX4oTuFnn45vilZ+6f4g1rPatxnt3Bn2BmQ1si+RaADZIFnRGpMiRbCa5qQPIt3dZS2LoeeRjoMkz6cnpD2/FLz9x/05LnCdiH/n2SdQA2ybZulSr0yfs6M9LNyLZud2GvkRQaa0Ieju68/5mX2q32Re3Ms1v8oMtGGvTIyFYZ+7o6yQ1Ng7ojsq8RXFiRZEvzPslD2Z7mCvX69MY1/cPozseeWfJsAa6q7B9IshV7jeQPmZjxBXXWETl5TVGdJeiQ3FC8FiV5v9Pp2HMwIjIqxIwtziEEzeMwpQ5PAU4aNsxSOyJn5BcxfEHyaaNUkH0mwCrJmfdaYdVjXFUlyY6svvVv8kmCHsniHPAJychdu9D4gbx/jLBd83tJ05V+RMJo4xZ5qDBuUf/DLR3emlE7aevgUX9UWFzqPvW91SRvXqN5P7ej4hsz1eyqjTrJQgx466mqc8JLgFJfdb9UTWBsRapdG4tD5pZq5poiyU48+9YXt6668gQASwiRVcG88MmtW+8XgZeEeEkDlFpXO59cMHBCiJIKSMlPbt16vwRACGEoikIIK2YIITJJgJcaX3S8ehZICVHc+f1efKhuAAIQ+lHXD2USzkj9XCMOBJrtuQRBfZ1Ezt3yZclTq7+3+pSrgz/gnKrPJxBSm/OkWP7+GOdQPSf93t5dfPnDQv19VFzA9i0/voOM1//XGeR3ant7FVh+BnAFjLfvBX+C68czsW/8OE5s97sreL8JiJvp92tArQGsBwdtC6j7vr8DiH/1PRu27/u+3agBm++j4gJlXzr3Jdzynj6TK1JKMf74oN1/Pi9nGqA+ABywpex3Zc0cuuVGmBHsrn8zzaZpAwMJ97+iMq5VpD+U0opdlN3/Sol7XnlzknemFetxHUETaPqoTeoX+z7g7ci3Q+Sn7crNx6bDP0mZ9pvITQPUBzCGlIbASysfV1TLGZjMBLYl1CTgzc/u1sHBIAHgu0BtCGB4UYQAxpsaa5oD2jtAMwAsKWUOcD1AhAYQ/Alvj292oeu2gTPM4mYdToh2FzAnFx2mAfhNdAeKtweUBi99f7mQ9Ai8rHQANNMawmWWauCRa+6sgPHhra76VzNAfToajXVvT8MwDDcV3bfTHI1GU+kwDMPQV2WCIFhRbTIMw7ABoz/NAkE4GoU+Hm8CFgX21mM72wCGDZ0M6rHceIXycrbsEwLAQ7MRQLBUgqR1K1OeKdp87xU7NnScmq5xD3HFQSPNFccZyhwzUMa0sfXHUGbDUALBtuNs+xj+CciwjMeV2DcegFFdsz3OKQLpJEueEYiDZlwTB0O3P6J47y8P1YarEBsAjq48PQNkciI0cGZ6Jk0bGEhj3ASM8hxsrgBpB11XhjaCJtD08U0XkBMrw1xsc2wizzOa6duIsYt5XNJgX2athTbNjZYMaKLu/3Ob5gB3GnSnK4Ljg+k30KAyGfxrvD0HvD3d6042GyMLQaCzRwc3JzI39hEz7z3eCV1oBoZikpvDuYFkkDkhNbEgESyoZnH4voLtIHsGsIQB5HMAkF+v2RBhXgrAECZwJgOcuLheBmA7CXI5ALDXa3mUbSAjLMcG7DxgXVzPwSoDsMqAsSLPAJYwAOSzQNZBNg9Yog1OmQ9BY9VYASylYHN3MxUhfmvPbnM6UFt4Gis4FufizN5vjm5PyITAttSa0QC1oZQyeYgvAMisIRgA4UmjscaZtO7NhOIAhASAURMbsjg3iw5+BrhvDGWE7Xky2mFgBOvNhQw6/E14bEEqkaTgqyOiv1tEi5RaGMNL67JntzHcubeSpA0cSlSStJukwZ3wzP65o48z2k3JN7s5w8VmJfe+H36aPRoOlD47FaJgNT5SWvfMaLf8aWtVEUlXueDQukKZPbKu6WpJWf8YoBJJqlJjYzNwZ9YdXDE9XHaZQub34Q9Z9334rLzAqpx3Uu2fcesqpru5XoJrPB+Hj2fcClwj95fhYM/eFfdn3Lpr3tzft9JCf4CFfJMG8n8fdnOd+sUF7Tr+us2u5a+hyC8AVlA4IAIFAAAQHQCdASrbAFIAPp1KnUqiJBWTqUXYWAnEsxfOm2/4VdUCkb8AP1g3wD8APdV/AD9VbSqy4L9N/AC4eTH9784uwf4XyM+EEWv1Q+Xp0H549gD9Z+kj+1XqA/aL9sfdZ9Cf9s9QD+5/7r1j/UW9ADza//L7Hf99/7/7a+08+lAyh6j5MISW0HcRgumxswVHJzEHcCHuAQo/jYhNPhpZxc1Tex8TjU9/P1lyDRmnUgz/iMViAyX3+0RxyP2AB4dUuMCo8vgDRW5dwtvJQ/XraP5CgwayFWxSc3PoD3icbnsL58QENhPslrV3Cjlo3CriTvYAAP74TDjXPdWhYT/mJxtOjVj/46yoNAA+AaL6JHdAmv4waTG2uxT63S1qFADf/PQhdJhOka2qQHwFPFTsDPkjnRONJEwod5noRvfVpUbPv/kIrbOXj1jPjWQzfGR8StRczkcpsmsjo7Dc847OFOVL2G6wZ+6ikrjuPucoJQqsEJtBVl7DiFVZeBcGNpH/0l12zw+X+4sVJ0lV16HTGIAZLDNAhYJ1Y6ZCCicx+dJ9H8ilrMVu8/FQq3nxzUpT+YWYe3a+Qbil+mCArmkoid9WOFPVTgnys8jbfUeRW3w+p1F/kK7yk4XXJm/KkM1ZsmAg/kLRev+H+4MH+aMUdVquzbWmsvArpna0u2OiJE200dqu2O8gHRyHlSnF+Wr8s2+tx3KMzy9oK9lmvPgymHDodFiUuqAOWZEe2ReFBhhJtzsilvEvj7HjH86dhmWdJMjVWMLPMOVNNVePj96mCHXf8P9l56gVfQtTENC2RLO/zVKe/pxl5A66WFSP/pB+g7+hLMvWoTMeBtgkkRFKBdnUqMQZNI4TSA1e10USI7//MjhpbdSL8hARqGxfBh7FKXaSiB5LZWGwn7h/f2vIS1Rg/kesaYMhjqabKaWTRpQTX1VOqD0nINFv/9ytiGq1vDfK0uLjXhBwgvytS37/z+5u0f1t0CHInXsNdd97g+o2vYYv0PJ5UOWSyQTBlPJRHnCu3w0oISkDcj/UH///w4tVReb6cQBsHwdv8MgZRiQmd/WIwjeHIDeWzY0lkyiFeZB8QqClDzdzKPLjGhESRf5z1Dt8EhzNFGoW2z/kSJS+fYsA+F8Z9mQAB652tiLZ9ZsBh2qhgK4KAfCX2Ubds5PGUTUdm7+qxAmErVMvwyMjX+EeaiRBJBVUa7g2Bsx+9TiontNdIMV7MrrEipXCcBJSHn4Y8ZjfOibT9aqYFq1VgOtp+sIhgljJiDEMrsVNFfqBlJCcKxRwyEHwISa/72817Ps9CHxBeIsiP1iivZDPg/epMrm9L1WMX1tyXDevClhgcGhh1q6kc5JXOw2cegnrhroEAagEqMpIhozPBJ1k8TCN2N9OirP9OlxmkEVV4ue2x/g+jbeZ5cjHefEtDXcDlO1HnqmCC0eAdWqKtWn/aHol6QquOn/guMknynZUe4g09p7GDXoDwivRzgXU+TS4AHvxEDJaladsN2/LdhUZ/SRRIXmUfHlNCCpvqtVq77xGBOU+51iLfOAU/YsH36l8LVSZXTOBkbrRNvkbltYoDt4PL6vNQotGx/aiJvqbgydtCBkXlNQMjz6aoM5gbTDGJedLd1BhAT/QahL36Z7pv77SuB59705xn4k52G76kNVMjzVPsFGQVX7caPSBZXOaQjLSTckrX69S2E4ttAAAAAAA" alt="addu.ru — интернет-технологии" />
+    <div class="brand-contact">
+      <div class="brand-label">Аудит подготовило агентство</div>
+      <a class="brand-phone" href="tel:+74951503200">+7 (495) 150-32-00</a>
+    </div>
+  </div>
+  <div class="header-row">
+    <div>
+      <div class="sub">Маркетинговый / CRO-аудит лендинга</div>
+      <h1>медиа-про.рф</h1>
+      <div class="desc">«Медиа Про» — рекламное агентство полного цикла и типография · Москва · B2B + B2C · одностраничный сайт на Tilda · июнь 2026</div>
+    </div>
+    <div class="stats">
+      <div class="stat" style="background:var(--redD)"><div class="n" style="color:var(--red)">4</div><div class="l" style="color:var(--red)">КРИТ</div></div>
+      <div class="stat" style="background:var(--orangeD)"><div class="n" style="color:var(--orange)">5</div><div class="l" style="color:var(--orange)">ВЫСОК</div></div>
+      <div class="stat" style="background:var(--cyanD)"><div class="n" style="color:var(--cyan)">3</div><div class="l" style="color:var(--cyan)">СРЕДН</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Обзор</button>
+  <button class="tab" data-tab="page">Аудит лендинга</button>
+  <button class="tab" data-tab="tech">Тех &amp; SEO</button>
+  <button class="tab" data-tab="bn">Узкие горлышки <span class="badge">12</span></button>
+  <button class="tab" data-tab="todo">ТЗ на улучшения</button>
+  <button class="tab" data-tab="lib">Компоненты</button>
+</div>
+
+<div class="content" id="t-overview"></div>
+<div class="content hidden" id="t-page"></div>
+<div class="content hidden" id="t-tech"></div>
+<div class="content hidden" id="t-bn"></div>
+<div class="content hidden" id="t-todo"></div>
+<div class="content hidden" id="t-lib"></div>
+
+<div class="footer">
+  <span>Аудит подготовило агентство <a href="https://addu.ru" target="_blank">addu.ru</a> · интернет-технологии</span>
+  <span style="margin-left:auto"><a href="tel:+74951503200">+7 (495) 150-32-00</a></span>
+</div>
+<div class="disclaimer">Аудит выполнен по публично доступной версии сайта на основе ручного анализа, Chrome DevTools, Lighthouse (мобильный профиль) и трассировки производительности от 17.06.2026. Доступа к Яндекс.Метрике / Google Analytics, рекламным кабинетам и реальной воронке заявок не было — оценки эффекта правок ориентировочные и основаны на бенчмарках ниши. Цифры тиражей, цен и опыта в рекомендациях — плейсхолдеры, их подставляет клиент.</div>
+
+<script>
+const COMP_COLORS = {
+  HERO:'#0b6e99', PROOF:'#0f7b6c', PORTFOLIO:'#d9730d', TRUST:'#64473a',
+  QUIZ:'#cb912f', FAQ:'#787774', NEXT:'#0b6e99', CROSS:'#6940a5',
+  ID:'#ad1a72', PRICE:'#0f7b6c', PROC:'#0b6e99', WEAK:'#e03e3e',
+  OK:'#787774', NAV:'#787774', FORM:'#6940a5'
+};
+
+function makeTag(type){ const c=COMP_COLORS[type]||'#6b6b8a'; return `<span class="tag" style="color:${c};background:${c}18">${type}</span>`; }
+function makeSev(l){ const m={c:['sev-c','КРИТ'],h:['sev-h','ВЫСОК'],m:['sev-m','СРЕДН']}; const [cls,label]=m[l]||['','—']; return `<span class="sev ${cls}">${label}</span>`; }
+
+/* ---------- OVERVIEW ---------- */
+function renderOverview(){
+  document.getElementById('t-overview').innerHTML = `
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="label">Бизнес</div>
+      <p><b>«Медиа Про»</b> — рекламное агентство полного цикла и типография в Москве, на рынке с 2016 г. Полиграфия, широкоформатная печать, сувенирка, упаковка/этикетка, разработка макетов, срочная печать, веб. Сегмент B2B (корпоративные тиражи) + B2C.</p>
+    </div>
+    <div class="ov-card">
+      <div class="label">Что есть на сайте</div>
+      <div class="ov-row"><span>Формат</span><span>1 лендинг на Tilda</span></div>
+      <div class="ov-row"><span>Контакты</span><span>тел., WhatsApp, Telegram, e-mail</span></div>
+      <div class="ov-row"><span>Формы захвата</span><span>6 шт. («консультация»)</span></div>
+      <div class="ov-row"><span>Цены / портфолио / отзывы</span><span class="no" style="color:var(--red)">нет</span></div>
+      <div class="ov-row"><span>Веб-аналитика</span><span class="no" style="color:var(--red)">не установлена</span></div>
+    </div>
+    <div class="ov-card">
+      <div class="label">Оценки (Lighthouse, моб.)</div>
+      <div class="ov-row"><span>SEO*</span><span>100 / 100</span></div>
+      <div class="ov-row"><span>Доступность</span><span>78 / 100</span></div>
+      <div class="ov-row"><span>Best Practices</span><span>77 / 100</span></div>
+      <div class="ov-row"><span>CLS (стабильность)</span><span style="color:var(--red)">0.34 — плохо</span></div>
+    </div>
+  </div>
+
+  <div class="finding">
+    <h3>Главная находка: маркетинг идёт вслепую, а первый экран не продаёт</h3>
+    <p><b>1. На сайте не установлена ни одна система аналитики</b> — нет ни Яндекс.Метрики, ни Google Analytics. Это значит: не видно, откуда приходят люди, сколько их, что они делают и сколько стоит заявка. Любая реклама (Директ, посевы, SEO) льётся «в чёрный ящик» — нельзя посчитать окупаемость, настроить цели и ретаргетинг, посмотреть Вебвизор. Это фундамент, без которого остальной маркетинг неуправляем.</p>
+    <p><b>2. Первый экран не доносит оффер.</b> H1 — это логотип «MEDIA PRO» и абстрактное «рекламное агентство полного цикла». Нет ответа на вопросы посетителя «что вы печатаете», «от какой цены», «как быстро», нет примеров работ. На мобильном (а это бо́льшая часть трафика) на первом экране вообще нет кнопки-заявки и формы — только телефон и иконки мессенджеров.</p>
+    <p>Вместе это даёт типичную картину: трафик приходит, но конверсия в заявку низкая, и <i>измерить</i> её невозможно. Сначала — поставить аналитику и переписать первый экран; это два самых дешёвых и самых влияющих действия.</p>
+  </div>
+
+  <div class="block-label" style="color:var(--white)">Топ-проблемы по серьёзности</div>
+  <div id="ov-problems"></div>
+
+  <div class="shot-frame" style="margin-top:24px">
+    <div class="bar"><span>Превью сайта</span><a href="https://медиа-про.рф/" target="_blank">медиа-про.рф ↗</a></div>
+    <div class="shot-2" style="padding:14px">
+      <img src="screens/home-desktop.jpeg" alt="Главная страница медиа-про.рф, десктоп" style="border:1px solid var(--border);border-radius:6px" />
+      <img src="screens/home-mobile.jpeg" alt="Главная страница медиа-про.рф, мобильная версия, первый экран" style="border:1px solid var(--border);border-radius:6px" />
+    </div>
+  </div>`;
+  const top = [
+    {l:'c',t:'Не установлена веб-аналитика (нет Яндекс.Метрики и Google Analytics) — невозможно мерить трафик, конверсию и окупаемость рекламы'},
+    {l:'c',t:'Первый экран без оффера и без цен; на мобильном — без CTA-кнопки и формы заявки'},
+    {l:'c',t:'Нет ценовых ориентиров и калькулятора — заказчик не понимает «от какой суммы» и уходит'},
+    {l:'c',t:'Сломан SEO-фундамент: нет заголовков-тегов H1/H2, у всех 28 изображений нет alt, не задан язык страницы, нет микроразметки'},
+    {l:'h',t:'Нет доказательств: ни одного примера работ, отзыва, кейса, логотипа клиента или цифры — а для типографии портфолио это главный продающий актив'},
+  ];
+  document.getElementById('ov-problems').innerHTML = top.map(p=>`<div class="problem">${makeSev(p.l)}<span class="text">${p.t}</span></div>`).join('');
+}
+
+/* ---------- PAGE AUDIT ---------- */
+const before = [
+  {tag:'HERO',label:'«MEDIA PRO · Рекламное агентство полного цикла» + мелкая форма (на мобильном CTA на первом экране нет)',p:1},
+  {tag:'NAV',label:'Плитки-направления (полиграфия, широкоформат, этикетки, упаковка, сувенирка, макет, срочная печать)',p:1},
+  {tag:'WEAK',label:'8 плиток-«преимуществ» («Точно в срок», «Исследуем тренды»…) — абстракции без фактов',p:1},
+  {tag:'OK',label:'Блок «Полный комплекс услуг» — текстовый список'},
+  {tag:'WEAK',label:'Нет цен, портфолио, отзывов, гарантий, этапов работы',p:1},
+  {tag:'FORM',label:'6 одинаковых форм «Получить консультацию» (имя + телефон)',p:1},
+  {tag:'OK',label:'Контакты + карта (карта не прогружается — чёрный блок)',p:1},
+];
+const after = [
+  {tag:'HERO',label:'Оффер «Типография в Москве: визитки, баннеры, упаковка — печать от 1 дня» + 2 CTA («Рассчитать стоимость» / «Примеры работ»)'},
+  {tag:'PROOF',label:'Полоса доверия: с 2016 г. · N тиражей выполнено · своё оборудование · доставка по РФ'},
+  {tag:'ID',label:'«Что нужно напечатать?» — визитки / листовки / баннеры / упаковка / сувенирка → переход в раздел'},
+  {tag:'PRICE',label:'Топ-позиции с ценой «от» и сроком (визитки от __ ₽, баннер от __ ₽/м²)'},
+  {tag:'PORTFOLIO',label:'Примеры работ: фото готовой продукции в контексте, по категориям'},
+  {tag:'QUIZ',label:'Калькулятор: продукт → тираж → материал → расчёт «от» + заявка'},
+  {tag:'TRUST',label:'Отзывы заказчиков + логотипы клиентов + гарантия срока'},
+  {tag:'PROC',label:'«Как заказать»: макет → согласование → печать → доставка (4 шага, SLA)'},
+  {tag:'FAQ',label:'Сроки, минимальный тираж, помощь с макетом, доставка, оплата с НДС/без'},
+  {tag:'NEXT',label:'Короткая форма: телефон + что напечатать → «перезвоним за 15 минут»'},
+];
+const heroNow = '«MEDIA PRO»\n«Рекламное агентство полного цикла»\n\n— H1 = название/логотип, не поисковый интент\n— нет оффера: что печатаем, для кого, от какой цены\n— нет примеров работ и социальных доказательств\n— на мобильном первый экран: только логотип,\n  телефон и иконки мессенджеров, без кнопки-заявки';
+const heroNew = '«Типография в Москве:\nвизитки, баннеры, упаковка — печать от 1 дня»\n\nРассчитаем тираж за 5 минут. Поможем с макетом\nбесплатно. Доставка по всей России.\nНа рынке с 2016 года, своё оборудование.\n\nCTA: Рассчитать стоимость\nCTA (2): Посмотреть примеры работ\n\nМикротекст: ответим в течение 15 минут в рабочее время';
+let heroView='now';
+
+function wfBlock(b){
+  const c=COMP_COLORS[b.tag]||'#6b6b8a';
+  const bg=b.p?'var(--redD)':(c+'0d');
+  const bl=b.p?'var(--red)':c;
+  return `<div class="wf-block" style="background:${bg};border-left:3px solid ${bl}">${makeTag(b.tag)}<span class="label">${b.label}</span>${b.p?'<span class="warn">⚠</span>':''}</div>`;
+}
+function renderPage(){
+  const problems=[
+    {l:'c',t:'HERO не отвечает на интент: человек ищет «печать визиток Москва» / «баннер на заказ», а видит название компании и общую фразу «агентство полного цикла». Нет мгновенного подтверждения «вы по адресу»'},
+    {l:'c',t:'На мобильном на первом экране нет ни оффера, ни кнопки-заявки, ни формы — только логотип, телефон и мессенджеры. Заявку нужно «искать» прокруткой'},
+    {l:'c',t:'Ни одной цены и ориентира «от». Для рекламного трафика отсутствие цены — киллер конверсии: посетитель боится «дорого/непонятно» и уходит. Нет калькулятора тиража'},
+    {l:'h',t:'8 плиток-преимуществ — абстракции («Точно в срок», «Лучшие специалисты», «Цена-качество») без единой цифры, факта или доказательства. Их легко заменить конкретикой'},
+    {l:'h',t:'Нет блока примеров работ. Для типографии фото готовой продукции (визитки, упаковка, баннеры в контексте) — главный продающий актив, и его нет вообще'},
+    {l:'h',t:'Плитки услуг не ведут на отдельные посадочные. Значит нельзя приземлять рекламу по конкретному запросу («широкоформатная печать») на релевантную страницу с ценой и портфолио'},
+    {l:'h',t:'6 одинаковых форм «Получить консультацию» по всей странице вместо одного целевого действия. Нет квиза-калькулятора и нет микротекста о сроке ответа (SLA)'},
+    {l:'m',t:'Карта в блоке контактов не прогружается (чёрный прямоугольник) — выглядит как сломанный сайт и снижает доверие в момент принятия решения'},
+    {l:'m',t:'Нет блоков снятия рисков: гарантия срока (заявлено «точно в срок», но без обязательства), как заказать, оплата/НДС, доставка, помощь с макетом'},
+  ];
+  document.getElementById('t-page').innerHTML = `
+    <div class="page-head">Лендинг медиа-про.рф — единственная страница сайта</div>
+    <div class="url-bar mono">https://медиа-про.рф/ <a href="https://медиа-про.рф/" target="_blank">↗ открыть</a></div>
+    <div class="shot-frame">
+      <div class="bar"><span>Скриншот (десктоп, вся страница)</span></div>
+      <img src="screens/home-desktop.jpeg" alt="Полный скриншот лендинга медиа-про.рф" />
+    </div>
+    <div class="block-label" style="color:var(--red)">Почему может не конвертить</div>
+    ${problems.map(pr=>`<div class="problem">${makeSev(pr.l)}<span class="text">${pr.t}</span></div>`).join('')}
+    <div class="wires">
+      <div><div class="wire-title">Как сейчас</div><div class="wire-frame">${before.map(wfBlock).join('')}</div></div>
+      <div><div class="wire-title">Новая структура</div><div class="wire-frame">${after.map(wfBlock).join('')}</div></div>
+    </div>
+    <div class="hero-cmp">
+      <div style="font-size:12px;font-weight:700;color:var(--muted)">СРАВНЕНИЕ ПЕРВОГО ЭКРАНА (HERO)</div>
+      <div class="hero-btns">
+        <button class="hero-btn ${heroView==='now'?'active-now':''}" data-hv="now">HERO сейчас</button>
+        <button class="hero-btn ${heroView==='new'?'active-new':''}" data-hv="new">HERO предложение</button>
+      </div>
+      <div class="hero-text mono">${heroView==='now'?heroNow:heroNew}</div>
+    </div>`;
+  document.querySelectorAll('.hero-btn').forEach(b=>{ b.onclick=()=>{ heroView=b.dataset.hv; renderPage(); }; });
+}
+
+/* ---------- TECH & SEO ---------- */
+function bar(label, val, max, color, note){
+  const pct=Math.round(val/max*100);
+  return `<div class="progress-row"><div class="progress-label"><b>${label}</b><span>${note||(val+' / '+max)}</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
+}
+function renderTech(){
+  const checks=[
+    ['Веб-аналитика (Метрика / GA)','n','Не найдено ни одного счётчика. Невозможно мерить трафик, конверсию, окупаемость рекламы, нет Вебвизора и целей'],
+    ['Заголовки H1 / H2 (теги)','n','На странице нет ни одного семантического H1/H2 — заголовки свёрстаны как div. Поиск не понимает структуру и тему страницы'],
+    ['Alt у изображений','n','0 из 28 изображений имеют alt. Потеря трафика из картинок и провал по доступности'],
+    ['Атрибут языка страницы','n','У тега html не задан lang — минус к доступности и корректности индексации'],
+    ['Микроразметка (Schema.org)','n','Нет разметки Organization / LocalBusiness — нет расширенного сниппета (адрес, телефон, рейтинг) в выдаче'],
+    ['Title и Description','p','Есть, но в description грамматическая ошибка («Современная типография. Которая…», «5-ти») и og:image — случайный скриншот вместо брендовой карточки'],
+    ['Стабильность вёрстки (CLS)','n','CLS 0.34 при норме ≤ 0.1 — заметные скачки контента при загрузке, особенно на мобильном'],
+    ['Скорость (LCP)','y','LCP ≈ 1.45 c — в пределах нормы, хотя картинка first-экрана грузится с задержкой ~1.1 c'],
+    ['HTTPS / мобильная адаптация','y','Сайт по HTTPS и адаптивен. Но мелкие тач-таргеты и низкий контраст текста (по Lighthouse)'],
+    ['Карта на контактах','n','Виджет карты не прогружается (чёрный блок) — выглядит как ошибка сайта'],
+  ];
+  document.getElementById('t-tech').innerHTML = `
+    <div class="section-title">Оценки Lighthouse (мобильный профиль)</div>
+    ${bar('Производительность · LCP 1.45 c','85','100','var(--green)','хорошо')}
+    ${bar('Стабильность вёрстки · CLS 0.34','25','100','var(--red)','плохо (норма ≤0.1)')}
+    ${bar('Доступность','78','100','var(--orange)','78 / 100')}
+    ${bar('Best Practices','77','100','var(--orange)','77 / 100')}
+    ${bar('SEO (базовый чек Lighthouse)','100','100','var(--green)','100 / 100*')}
+    <div class="callout">* <b>SEO 100 у Lighthouse обманчив.</b> Этот балл проверяет только базу (title, доступность для индексации, viewport). Он <b>не штрафует</b> за отсутствие тегов-заголовков, alt и микроразметки — а именно это главные SEO-проблемы сайта. Реальная поисковая видимость низкая.</div>
+
+    <div class="section-title" style="margin-top:28px">Ключевые метрики</div>
+    <div class="metric-grid">
+      <div class="metric"><div class="mv" style="color:var(--red)">0</div><div class="ml">счётчиков аналитики</div><div class="mh" style="color:var(--red)">критично</div></div>
+      <div class="metric"><div class="mv" style="color:var(--red)">0 / 28</div><div class="ml">картинок с alt</div><div class="mh" style="color:var(--red)">критично</div></div>
+      <div class="metric"><div class="mv" style="color:var(--red)">0</div><div class="ml">тегов H1 / H2</div><div class="mh" style="color:var(--red)">критично</div></div>
+      <div class="metric"><div class="mv" style="color:var(--orange)">0.34</div><div class="ml">CLS (норма ≤0.1)</div><div class="mh" style="color:var(--orange)">высок</div></div>
+      <div class="metric"><div class="mv" style="color:var(--green)">1.45 c</div><div class="ml">LCP</div><div class="mh" style="color:var(--green)">норма</div></div>
+      <div class="metric"><div class="mv">6</div><div class="ml">форм на странице</div><div class="mh" style="color:var(--muted)">одинаковые</div></div>
+    </div>
+
+    <div class="section-title" style="margin-top:24px">Чеклист технического состояния</div>
+    <div class="tbl-wrap"><table class="matrix">
+      <tr><th>Параметр</th><th style="text-align:center">Статус</th><th>Комментарий</th></tr>
+      ${checks.map(c=>`<tr><td>${c[0]}</td><td style="text-align:center">${c[1]==='y'?'<span class="yes">есть</span>':c[1]==='p'?'<span class="part">частично</span>':'<span class="no">нет</span>'}</td><td style="color:var(--muted)">${c[2]}</td></tr>`).join('')}
+    </table></div>
+
+    <div class="callout"><b>Доступность (Lighthouse):</b> провалены проверки контраста текста, размера тач-таргетов, названий ссылок (иконки мессенджеров/соцсетей без текста для скринридера) и заголовка у iframe карты. Также сайт использует сторонние cookie. Часть из этого правится в Tilda за один заход.</div>
+    <div class="callout"><b>Домен.</b> медиа-про.рф (кириллический .рф) при копировании в мессенджеры/рекламу превращается в <span class="mono">xn----7sbldqcwvikyw.xn--p1ai</span> — выглядит как спам-ссылка и снижает кликабельность. Стоит завести короткий латинский домен-дубль (есть почта на mp-p.ru — вероятно, домен <span class="mono">mp-p.ru</span> свободен под основной).</div>`;
+}
+
+/* ---------- BOTTLENECKS ---------- */
+const bottlenecks=[
+  {l:'c',title:'Не установлена веб-аналитика',desc:'На сайте нет ни Яндекс.Метрики, ни Google Analytics. Невозможно увидеть источники трафика, посчитать стоимость заявки, настроить цели/ретаргетинг, посмотреть Вебвизор и карту кликов. Любая реклама работает вслепую.',fix:'Поставить Яндекс.Метрику (с Вебвизором и картой кликов) и/или GA4. Настроить цели: отправка формы, клик по телефону, клик по WhatsApp/Telegram. Это первое действие — без него нельзя оценить эффект остальных правок.'},
+  {l:'c',title:'Первый экран не продаёт',desc:'H1 — логотип «MEDIA PRO» + «рекламное агентство полного цикла». Нет оффера (что печатаем, для кого, выгода), нет цен. На мобильном на первом экране нет CTA-кнопки и формы.',fix:'H1 под интент: «Типография в Москве: визитки, баннеры, упаковка — печать от 1 дня». Подзаголовок с выгодами (расчёт за 5 минут, помощь с макетом, доставка по РФ). Две кнопки: «Рассчитать стоимость» и «Примеры работ». Кнопку-заявку вывести на первый экран и на мобильном.'},
+  {l:'c',title:'Нет цен и калькулятора',desc:'Ни одной цены и ориентира «от». Для рекламного трафика отсутствие цены — главный барьер: посетитель не понимает порядок сумм и уходит «подумать».',fix:'Блок «Цены от» по топ-позициям (визитки, листовки, баннер за м², упаковка) со сроком. Калькулятор/квиз: продукт → тираж → материал → расчёт «от» + заявка. Прозрачность снимает страх и отсеивает нецелевых.'},
+  {l:'c',title:'Сломан SEO-фундамент',desc:'Нет тегов-заголовков H1/H2 (свёрстаны как div), у всех 28 изображений нет alt, не задан язык страницы, нет микроразметки Organization/LocalBusiness. Сайт плохо индексируется по запросам «печать … Москва».',fix:'Проставить семантические H1/H2 (в Tilda — через настройки блока), alt всем изображениям, lang="ru", добавить Schema.org Organization/LocalBusiness (адрес, телефон, часы). Под каждую услугу — отдельная страница с уникальным title/H1.'},
+  {l:'h',title:'Нет доказательств и портфолио',desc:'Ни одного примера работ, отзыва, кейса, логотипа клиента или цифры. Для типографии фото готовой продукции — главный продающий актив, и его нет вообще.',fix:'Блок «Примеры работ» с реальными фото продукции в контексте (по категориям). Отзывы заказчиков (текст + скан/фото). Логотипы клиентов с разрешения. Цифры: лет на рынке, выполнено тиражей, парк оборудования.'},
+  {l:'h',title:'Нет посадочных под отдельные услуги',desc:'Плитки услуг не ведут на самостоятельные страницы. Нельзя приземлять рекламу по конкретному запросу («широкоформатная печать», «печать упаковки») на релевантную страницу с ценой и портфолио — весь трафик идёт на общий лендинг.',fix:'Сделать отдельные страницы под ключевые направления (полиграфия, широкоформат, сувенирка, разработка макета) с собственным оффером, ценами, портфолио и формой. Это резко повышает релевантность рекламы и SEO.'},
+  {l:'h',title:'Нет блоков снятия рисков',desc:'Заявлено «точно в срок», но без гарантии/обязательства. Нет блоков «как заказать», «оплата (с НДС/без)», «доставка», «помогаем ли с макетом». B2B-заказчик с тиражом на десятки тысяч ₽ хочет понимать процесс и риски.',fix:'Блок TRUST рядом с формой: гарантия срока (что будет, если просрочка), оплата для юр- и физлиц, доставка по РФ. Блок PROCESS «Как заказать» в 4 шага. Явно: «бесплатно поможем с макетом / доведём ваш файл до печати».'},
+  {l:'h',title:'Формы общие, без целевого действия и SLA',desc:'6 одинаковых форм «Получить консультацию» (имя + телефон) вместо одного сильного целевого действия. Нет квиза-калькулятора и нет микротекста о сроке ответа.',fix:'Главное действие — «Рассчитать стоимость» (через квиз) и короткая форма «телефон + что напечатать». Под кнопкой — «перезвоним за 15 минут в рабочее время». Сократить число дублирующих форм, оставить целевые в нужных местах.'},
+  {l:'h',title:'CLS 0.34 — скачки вёрстки',desc:'При загрузке контент заметно прыгает (CLS 0.34 при норме ≤0.1), особенно на мобильном — можно случайно нажать не туда, ощущение «дёрганого» сайта. Картинка первого экрана к тому же грузится с задержкой ~1.1 c.',fix:'Зафиксировать размеры изображений/баннеров (width/height), задать шрифтам font-display: swap, у LCP-картинки убрать ленивую загрузку. В Tilda — обновить блоки и оптимизировать медиа.'},
+  {l:'m',title:'Карта контактов не загружается',desc:'Виджет карты в блоке контактов отображается чёрным прямоугольником — выглядит как ошибка и подрывает доверие именно там, где человек собрался прийти/заказать.',fix:'Переподключить карту (Яндекс.Карты с корректным API-ключом) или заменить статичной картой-картинкой со ссылкой «построить маршрут». Добавить ближайшее метро и схему проезда.'},
+  {l:'m',title:'Доступность и мобильные таргеты',desc:'Lighthouse фиксирует низкий контраст текста, мелкие/тесные тач-таргеты, ссылки-иконки без текстового названия (мессенджеры/соцсети), iframe карты без заголовка.',fix:'Повысить контраст текста до AA, увеличить кликабельные иконки до ≥44px с отступами, добавить aria-label/скрытый текст ссылкам-иконкам, title — у iframe. Большинство правится в настройках Tilda.'},
+  {l:'m',title:'Мета-теги и домен',desc:'В description грамматическая ошибка («Современная типография. Которая…», «5-ти»), og:image — случайный скриншот. Кириллический домен в ссылках превращается в xn----7sb… и выглядит подозрительно.',fix:'Переписать description (1 предложение с УТП и гео, без ошибок), сделать брендовую og-картинку 1200×630. Завести латинский домен-дубль (вероятно, mp-p.ru — по корпоративной почте) и использовать его в рекламе и рассылках.'},
+];
+function renderBn(){
+  document.getElementById('t-bn').innerHTML = `
+    <div class="section-title">Узкие горлышки — приоритизированный список</div>
+    <div class="section-sub">Отсортировано по влиянию на заявки. Сначала — то, что даёт максимум при минимуме усилий.</div>
+    ${bottlenecks.map((b,i)=>`<div class="bn-item">
+      <div class="bn-num">${i+1}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px">${makeSev(b.l)}<span class="bn-title">${b.title}</span></div>
+        <div class="bn-desc">${b.desc}</div>
+        <div class="bn-fix"><strong>Решение:</strong> ${b.fix}</div>
+      </div>
+    </div>`).join('')}`;
+}
+
+/* ---------- TODO ---------- */
+function renderTodo(){
+  const quick=[
+    ['Поставить Яндекс.Метрику + цели (формы, тел., мессенджеры)','Весь сайт','1 день','фундамент: видим воронку','green'],
+    ['Переписать H1/подзаголовок hero + CTA-кнопка на первый экран (моб.!)','Hero','1 день','+15–30% к заявкам','green'],
+    ['Проставить alt 28 картинкам, заголовки тегами H1/H2, lang="ru"','Весь сайт','1 день','+SEO-индексация','green'],
+    ['Добавить ориентиры «цена от» по топ-услугам','Цены','1 день','↓ отказы из рекламы','green'],
+    ['Укоротить целевую форму до «телефон + что печатать» + SLA-микротекст','Формы','1 день','+20–40% отправок','green'],
+    ['Починить/заменить карту на контактах','Контакты','2 часа','↓ ощущение «сломано»','green'],
+    ['Зафиксировать размеры изображений (CLS), оптимизировать медиа','Весь сайт','0.5 дня','↓ скачки вёрстки','green'],
+    ['Добавить Schema.org Organization/LocalBusiness + брендовый og:image','Весь сайт','0.5 дня','+сниппет в выдаче','green'],
+    ['Исправить грамматику в description','Мета','30 мин','+CTR в выдаче','green'],
+  ];
+  const struct=[
+    ['Отдельные посадочные под услуги (полиграфия / широкоформат / сувенирка / макет)','Структура','1–2 нед','приземление рекламы + SEO','orange'],
+    ['Блок «Примеры работ» (портфолио с фото в контексте)','Главная','3–5 дн','главный актив типографии','orange'],
+    ['Калькулятор/квиз: продукт → тираж → расчёт «от» → заявка','Главная','4–6 дн','+10–20% лидов','orange'],
+    ['Блоки PROOF + TRUST: цифры, отзывы, логотипы, гарантия срока','Главная','3–5 дн','+доверие/конверсия','orange'],
+    ['Блок PROCESS «Как заказать» (макет → согласование → печать → доставка)','Главная','2–3 дн','↓ барьер первого шага','orange'],
+    ['FAQ: сроки, мин. тираж, помощь с макетом, доставка, оплата с НДС','Главная','2–3 дн','↓ возражения','orange'],
+    ['Повысить контраст и тач-таргеты под мобильный','Весь сайт','2 дня','+доступность/UX','orange'],
+  ];
+  const content=[
+    'Фотосъёмка реальных работ в хорошем качестве: визитки, листовки, баннеры, упаковка, сувенирка — 20–30 кадров',
+    'Логотипы и названия клиентов (с разрешения на публикацию)',
+    '5–7 отзывов заказчиков: текст + по возможности фото/скан благодарственного письма',
+    'Цифры для PROOF: лет на рынке, выполнено тиражей/заказов, парк и характеристики оборудования',
+    'Прайс-ориентиры «от» по топ-позициям (хотя бы вилки), чтобы наполнить блок цен и калькулятор',
+    '2–3 кейса: задача клиента → тираж/материал/срок → результат (короткий текст + фото)',
+  ];
+  document.getElementById('t-todo').innerHTML = `
+    <div class="section-title" style="color:var(--green)">Быстрые правки (1–3 дня) — максимум эффекта на рубль</div>
+    ${quick.map(f=>`<div class="todo-row"><span class="what">${f[0]}</span><span style="color:var(--muted)">${f[1]}</span><span style="color:var(--cyan)">${f[2]}</span><span style="color:var(--${f[4]});font-weight:700">${f[3]}</span></div>`).join('')}
+    <div class="section-title" style="color:var(--orange);margin-top:26px">Структурные изменения (1–2 недели)</div>
+    ${struct.map(f=>`<div class="todo-row"><span class="what">${f[0]}</span><span style="color:var(--muted)">${f[1]}</span><span style="color:var(--cyan)">${f[2]}</span><span style="color:var(--${f[4]});font-weight:700">${f[3]}</span></div>`).join('')}
+    <div class="section-title" style="color:var(--purple);margin-top:26px">Контент (нужно от клиента)</div>
+    ${content.map((t,i)=>`<div class="content-task"><span class="num">${i+1}</span><span>${t}</span></div>`).join('')}
+    <div class="callout" style="margin-top:24px"><b>Рекомендуемый порядок:</b> сначала аналитика (день 1) → новый hero + цены + короткая форма (неделя 1) → портфолио, отзывы, калькулятор и посадочные под услуги (недели 2–3). После 2–3 недель набора данных в Метрике — смотреть воронку и А/Б-тестировать hero и формы.</div>`;
+}
+
+/* ---------- COMPONENTS ---------- */
+const compLib=[
+  ['HERO','Первый экран','Позиционирование + главный CTA. H1 повторяет поисковый интент. Подзаголовок — что получите. 2 кнопки.'],
+  ['PROOF','Полоса доверия','3–5 фактов в строку: лет на рынке, тиражей, оборудование, доставка. Без воды, под hero.'],
+  ['PORTFOLIO','Примеры работ','Реальные фото готовой продукции в контексте (а не рендеры). Для типографии — ключевой актив.'],
+  ['ID','Идентификация','«Что нужно напечатать?» — плитки по типу продукта. Клик → раздел/посадочная.'],
+  ['PRICE','Цены','«От X ₽» по топ-позициям + калькулятор тиража. Прозрачность снимает страх и отсеивает нецелевых.'],
+  ['TRUST','Снятие рисков','Гарантия срока, отзывы, логотипы клиентов, оплата с НДС/без. Рядом с моментом решения.'],
+  ['QUIZ','Калькулятор','Продукт → тираж → материал → расчёт «от» + заявка. Снижает барьер «сколько будет стоить».'],
+  ['PROC','Как заказать','Макет → согласование → печать → доставка. 4 шага, SLA «ответим за 15 минут».'],
+  ['FAQ','Частые вопросы','Сроки, минимальный тираж, помощь с макетом, доставка по РФ, оплата. Снимает возражения.'],
+  ['NEXT','Следующий шаг','Короткая форма: телефон + что напечатать. Микротекст о сроке ответа.'],
+  ['CROSS','Кросс-продажа','«К визиткам часто заказывают фирменные конверты/папки». Мягкий апсейл.'],
+];
+function renderLib(){
+  document.getElementById('t-lib').innerHTML = `
+    <div class="section-title">Библиотека конверсионных компонентов</div>
+    <div class="section-sub">Стандартные блоки для пересборки лендинга и будущих посадочных под услуги.</div>
+    <div class="comp-grid">${compLib.map(([tag,title,desc])=>{
+      const c=COMP_COLORS[tag]||'#6b6b8a';
+      return `<div class="comp-card" style="border-left:3px solid ${c}">${makeTag(tag)}<div class="title">${title}</div><div class="desc">${desc}</div></div>`;
+    }).join('')}</div>
+    <div class="callout" style="margin-top:22px">Эталонная структура главной для типографии:<br><b>HERO → PROOF → ID (что печатать) → PRICE → PORTFOLIO → QUIZ-калькулятор → TRUST → PROC → FAQ → NEXT.</b></div>`;
+}
+
+/* ---------- TABS ---------- */
+const TABS=['overview','page','tech','bn','todo','lib'];
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id=tab.dataset.tab;
+    TABS.forEach(t=>document.getElementById('t-'+t).classList.toggle('hidden', t!==id));
+    if(id==='page') renderPage();
+  };
+});
+renderOverview(); renderPage(); renderTech(); renderBn(); renderTodo(); renderLib();
+</script>
+</body>
+</html>
