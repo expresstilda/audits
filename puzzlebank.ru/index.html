@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO-аудит · puzzlebank.ru</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #ffffff; --card: #ffffff; --panel: #faf7f2; --soft2: #f3f6f7; --border: #e7e2da;
+  --text: #202124; --muted: #68707a; --white: #1f1d1a;
+  --accent: #f6a21a; --accentD: #fff3dc;
+  --red: #b34035; --redD: #fee6e2; --orange: #9a6713; --orangeD: #fff3dc;
+  --blue: #275d91; --blueD: #e8f1ff; --grey: #4f5963; --greyD: #eef0f1;
+  --green: #2d6b57; --greenD: #e2efe9;
+  --cyan: #275d91; --cyanD: #e8f1ff; --teal: #2d6b57; --purple: #6940a5; --pink: #ad1a72;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--blue); }
+
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 28px 24px 0; }
+.brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1100px; margin: 0 auto 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.brand-logo { height: 32px; width: auto; max-width: 160px; object-fit: contain; display: block; }
+.brand-contact { text-align: right; line-height: 1.35; }
+.brand-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.brand-phone { font-size: 15px; color: var(--white); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+
+.hero { max-width: 1100px; margin: 0 auto 18px; padding: 28px 30px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, #fffaf1 0%, #ffffff 54%, #f6f9fa 100%); }
+.eyebrow { color: var(--orange); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.hero h1 { font-size: 34px; font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; }
+.hero .desc { font-size: 14px; color: #3b4046; margin-top: 12px; max-width: 760px; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.stats { display: flex; gap: 8px; }
+.stat { text-align: center; padding: 8px 16px; border-radius: 10px; }
+.stat .n { font-size: 20px; font-weight: 700; }
+.stat .l { font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto 6px; }
+.summary-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; background: var(--card); }
+.summary-card .label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.summary-card .value { font-size: 16px; font-weight: 700; color: var(--white); }
+.summary-card .value.small { font-size: 13px; font-weight: 600; line-height: 1.4; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 14px auto 0; overflow-x: auto; padding: 0 24px; }
+.tab { padding: 14px 14px; font-size: 14px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .15s; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--white); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .badge { font-size: 11px; color: var(--muted); background: var(--panel); padding: 1px 7px; border-radius: 20px; margin-left: 6px; font-weight: 500; }
+.tab.active .badge { background: var(--accentD); color: var(--orange); }
+
+.content { padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+.hidden { display: none !important; }
+.section-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: var(--white); }
+.section-sub { font-size: 13px; color: var(--muted); margin: -8px 0 20px; max-width: 760px; }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.ov-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.ov-card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.ov-card p { font-size: 14px; line-height: 1.7; }
+.ov-card .job { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.finding { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 24px; }
+.finding h3 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.finding p { font-size: 14px; line-height: 1.8; }
+.finding p + p { margin-top: 10px; }
+
+.note { padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); margin: 12px 0 20px; font-size: 14px; line-height: 1.7; }
+.note p + p { margin-top: 9px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 20px; }
+.panel { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 16px 18px; }
+.panel .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+.panel ul { list-style: none; }
+.panel li { font-size: 13.5px; line-height: 1.55; padding: 6px 0 6px 18px; position: relative; border-bottom: 1px solid var(--border); }
+.panel li:last-child { border-bottom: none; }
+.panel li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+.panel.good li::before { color: var(--green); }
+.panel.bad li::before { color: var(--red); }
+
+.issue { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--card); margin-bottom: 10px; }
+.issue-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.issue-title { font-size: 15px; font-weight: 700; color: var(--white); }
+.issue p { font-size: 13.5px; line-height: 1.7; margin-bottom: 6px; }
+.issue p:last-child { margin-bottom: 0; }
+.issue p strong { color: var(--white); }
+
+.badge { display: inline-block; flex: 0 0 auto; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; white-space: nowrap; letter-spacing: .02em; }
+.badge.critical { background: var(--redD); color: var(--red); }
+.badge.important { background: var(--orangeD); color: var(--orange); }
+.badge.recommend { background: var(--blueD); color: var(--blue); }
+.badge.review { background: var(--greyD); color: var(--grey); }
+
+.problem { display: flex; gap: 12px; align-items: flex-start; padding: 11px 4px; border-bottom: 1px solid var(--border); }
+.problem .text { font-size: 14px; line-height: 1.6; }
+.sev { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; flex-shrink: 0; }
+.sev-c { color: var(--red); background: var(--redD); }
+.sev-h { color: var(--orange); background: var(--orangeD); }
+.sev-m { color: var(--blue); background: var(--blueD); }
+
+.finding-card { padding: 24px 4px; border-bottom: 1px solid var(--border); }
+.finding-card .fc-head { display: flex; align-items: baseline; gap: 12px; }
+.finding-card .fc-num { font-size: 22px; font-weight: 700; color: var(--border); min-width: 34px; }
+.finding-card .fc-title { font-size: 16px; font-weight: 700; color: var(--white); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 8px 46px; }
+.meta { font-size: 12px; color: var(--muted); }
+.meta b { color: var(--text); font-weight: 600; }
+.fc-body { margin-left: 46px; }
+.fc-shot { width: 100%; max-width: 720px; border: 1px solid var(--border); border-radius: 12px; margin: 6px 0 14px; display: block; }
+.fblock { margin-top: 14px; }
+.fblock-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.fblock p { font-size: 14px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.tag.has { background: var(--greenD); color: var(--green); }
+.tag.miss { background: var(--redD); color: var(--red); }
+.complist { list-style: none; }
+.complist li { font-size: 13.5px; color: var(--text); line-height: 1.6; padding: 5px 0 5px 18px; position: relative; }
+.complist li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.complist b { color: var(--white); }
+
+.todo-group { margin-bottom: 28px; }
+.todo-group .tg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.todo-group h3 { font-size: 16px; font-weight: 700; color: var(--white); }
+.todo-group .tg-when { font-size: 12px; color: var(--muted); }
+.steps { list-style: none; margin-top: 8px; }
+.steps li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
+.steps li:last-child { border-bottom: none; }
+.steps .ef { color: var(--green); font-weight: 600; white-space: nowrap; font-size: 12.5px; }
+
+.incl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.incl-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.incl-card .ic-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--orange); margin-bottom: 6px; }
+.incl-card p { font-size: 13px; line-height: 1.6; color: var(--text); }
+
+.contact-block { max-width: 1100px; margin: 32px auto 0; padding: 0 24px; }
+.contact-inner { border: 1px solid var(--border); border-radius: 14px; background: var(--soft2); padding: 16px 18px; }
+.contact-inner .cb-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.contact-inner p { font-size: 14px; line-height: 1.6; }
+
+.footer { max-width: 1100px; margin: 32px auto 0; padding: 20px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.footer a { color: var(--white); font-weight: 600; text-decoration: none; }
+.disclaimer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .header-row { flex-direction: column; }
+  .brand-bar { flex-direction: column; align-items: flex-start; }
+  .brand-contact { text-align: left; }
+  .hero { padding: 22px; } .hero h1 { font-size: 26px; }
+  .two-col { grid-template-columns: 1fr; }
+  .meta-row, .fc-body { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-bar">
+    <img class="brand-logo" src="data:image/webp;base64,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" alt="addu.ru — интернет-технологии" />
+    <div class="brand-contact">
+      <div class="brand-label">Аудит подготовило агентство</div>
+      <a class="brand-phone" href="tel:+74951503200">+7 (495) 150-32-00</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">CRO-аудит интернет-магазина пазлов</div>
+        <h1>puzzlebank.ru</h1>
+        <div class="desc">Производство и продажа пазлов: 35 000 готовых + пазлы на заказ по фото · онлайн-конструктор · B2C и опт · доставка по РФ и за рубеж · работает с 2006 года · разобрали 8 шаблонов страниц воронки · 22 июня 2026</div>
+      </div>
+      <div class="stats">
+        <div class="stat" style="background:var(--redD)"><div class="n" style="color:var(--red)">3</div><div class="l" style="color:var(--red)">КРИТ</div></div>
+        <div class="stat" style="background:var(--orangeD)"><div class="n" style="color:var(--orange)">6</div><div class="l" style="color:var(--orange)">ВАЖНО</div></div>
+        <div class="stat" style="background:var(--blueD)"><div class="n" style="color:var(--blue)">5</div><div class="l" style="color:var(--blue)">СТОИТ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="label">Статус</div><div class="value small">Зрелый магазин с сильным конструктором и реальными отзывами, но цена-обманка и пробелы в доверии</div></div>
+    <div class="summary-card"><div class="label">Что это значит</div><div class="value small">Трафик и продукт есть, но ценник «от 12 ₽», отсутствие фильтров и несогласованные адреса мешают довести до заказа</div></div>
+    <div class="summary-card"><div class="label">Объём работ</div><div class="value small">14 находок · 6 быстрых правок (1–3 дня) + структурный блок</div></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Обзор</button>
+  <button class="tab" data-tab="pages">Аудит страниц <span class="badge">8</span></button>
+  <button class="tab" data-tab="bottlenecks">Узкие горлышки <span class="badge">6</span></button>
+  <button class="tab" data-tab="todo">ТЗ на улучшения</button>
+  <button class="tab" data-tab="comp">Компоненты</button>
+</div>
+
+<div class="content" id="t-overview"></div>
+<div class="content hidden" id="t-pages"></div>
+<div class="content hidden" id="t-bottlenecks"></div>
+<div class="content hidden" id="t-todo"></div>
+<div class="content hidden" id="t-comp"></div>
+
+<section class="contact-block">
+  <div class="contact-inner">
+    <div class="cb-label">Контакт по проекту</div>
+    <p>
+      <strong>Иван Меньшов</strong><br>
+      Исполнительный директор интернет-агентства Addu.ru<br>
+      Телефон: <a href="tel:+74951503200">+7 (495) 150-32-00</a><br>
+      Email: <a href="mailto:sales@addu.ru">sales@addu.ru</a>
+    </p>
+  </div>
+</section>
+
+<div class="footer">
+  <span>Addu · аудит и доработка сайтов · <a href="https://addu.ru" target="_blank">addu.ru</a></span>
+  <span style="margin-left:auto"><a href="tel:+74951503200">+7 (495) 150-32-00</a></span>
+</div>
+<div class="disclaimer">Аудит подготовлен по открытой части сайта puzzlebank.ru без доступа к системам аналитики, CRM и данным о реальной конверсии. Оценки приоритетов — экспертные, на основе типовых паттернов поведения покупателей в e-commerce пазлов и подарков с печатью. Скриншоты — живые снимки страниц на дату аудита (сервис thum.io). Перед внедрением структурных изменений рекомендуем сверять гипотезы с веб-аналитикой и A/B-тестами.</div>
+
+<script>
+function sevTag(l){ const m={c:['sev-c','КРИТ'],h:['sev-h','ВАЖНО'],m:['sev-m','СТОИТ'],r:['sev-r','ПРОВЕРИТЬ']}; const [c,t]=m[l]||['','—']; return `<span class="sev ${c}">${t}</span>`; }
+function badge(l){ const m={c:['critical','Критично'],h:['important','Важно'],m:['recommend','Рекомендуется'],r:['review','Требует проверки']}; const [c,t]=m[l]||['review','—']; return `<span class="badge ${c}">${t}</span>`; }
+function shot(path){ return 'https://image.thum.io/get/width/1000/crop/780/noanimate/https://puzzlebank.ru'+path; }
+
+// ===== ОБЗОР =====
+const SEGMENTS = [
+  { who: 'Подарок с личным фото (B2C)', job: 'Сделать персональный пазл из своего фото в подарок к дате — и успеть к сроку.', need: 'Простой конструктор, примеры «было → стало», отзывы с фото, явный срок изготовления, гарантия качества печати.' },
+  { who: 'Любитель пазлов / коллекционер', job: 'Найти красивый качественный пазл нужной темы и сложности (города, художники, природа).', need: 'Фильтры по числу элементов, размеру, материалу, цене; фото качества; отзывы; статус наличия.' },
+  { who: 'Родитель — детские пазлы', job: 'Подобрать развивающий пазл под возраст ребёнка.', need: 'Фильтр по возрасту/сложности, безопасность материала, отзывы родителей, наглядные фото.' },
+  { who: 'Корпоратив / опт', job: 'Заказать тираж пазлов с фото или логотипом под промо/мероприятие.', need: 'Расчёт тиража, оплата по счёту с НДС, договор, сроки, менеджер, кейсы.' },
+];
+
+function renderOverview(){
+  const el = document.getElementById('t-overview');
+  el.innerHTML = `
+  <div class="note">
+    <p><b>puzzlebank.ru</b> — нишевый интернет-магазин пазлов того же оператора, что и сеть печати на сувенирах: каталог из <b>35 000 готовых пазлов</b> по темам (города, художники, животные, природа) плюс <b>пазлы на заказ по фото</b> через полноценный онлайн-конструктор. По зрелости сайт заметно сильнее типового: есть реальный конструктор с предпросмотром и авторасчётом цены, <b>настоящие отзывы с фото, именами и датами</b> (рейтинг 5.0), хлебные крошки, сортировка и прозрачная страница доставки с тарифами курьера.</p>
+    <p>Но ровно на этих сильных активах магазин теряет деньги, потому что не доносит их до момента решения. На карточках и в категориях стоит ценник <b>«от 12 ₽»</b>, который кратно расходится с реальной стоимостью — это подрывает доверие и ломает ожидания в корзине. Каталог в 35 000 позиций идёт <b>без фасетных фильтров</b> (только сортировка). А на странице доставки указан <b>другой адрес самовывоза</b> (ул. Паперника, 7к1), чем в контактах и «О магазине» (2-я Институтская, 6 стр11) — прямой сигнал неаккуратности.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Главная находка: сильные активы не доведены до точки решения</h3>
+    <p>У магазина есть три вещи, за которые конкуренты борются годами: рабочий конструктор, гора реальных отзывов с фото и огромный тематический каталог. Но конструктор и отзывы спрятаны, цена выглядит нереалистичной, а большой каталог невозможно отфильтровать. Покупатель, который пришёл за конкретным пазлом или подарком, не получает в нужный момент ни честной цены, ни социального доказательства, ни удобного поиска.</p>
+    <p>Три рычага роста без редизайна: <b>(1)</b> честная цена «от N ₽» и живой пересчёт вместо «от 12 ₽»; <b>(2)</b> вынести отзывы с фото и рейтинг на главную/категории/карточки; <b>(3)</b> фасетные фильтры в каталоге и выверенные адреса/телефоны.</p>
+  </div>
+
+  <div class="section-title">Сегменты аудитории (AJTBD)</div>
+  <div class="section-sub">Кто приходит, какую задачу решает и что ему нужно показать, чтобы он дошёл до заказа.</div>
+  <div class="overview-grid">
+    ${SEGMENTS.map(s=>`<div class="ov-card"><div class="label">${s.who}</div><p><b>Задача:</b> ${s.job}</p><p class="job"><b>Что нужно показать:</b> ${s.need}</p></div>`).join('')}
+  </div>
+
+  <div class="section-title">Сильные и слабые стороны</div>
+  <div class="two-col">
+    <div class="panel good">
+      <div class="label">Что уже работает</div>
+      <ul>
+        <li>Реальный конструктор: загрузка фото, поворот/текст, предпросмотр и авторасчёт цены</li>
+        <li>Настоящие отзывы с фото, именами и датами (рейтинг 5.0, 20+)</li>
+        <li>Хлебные крошки и сортировка в каталоге</li>
+        <li>Прозрачная доставка: цена курьера (400 ₽ в МКАД, 25 ₽/км за), способы, самовывоз</li>
+        <li>Нишевый фокус + огромный каталог (35 000), опыт с 2006 года</li>
+        <li>Быстрый заказ, накопительная скидка, оформление в раму (35 вариантов)</li>
+      </ul>
+    </div>
+    <div class="panel bad">
+      <div class="label">Что тормозит конверсию</div>
+      <ul>
+        <li>Ценник «от 12 ₽» на карточках вводит в заблуждение</li>
+        <li>Каталог из 35 000 без фасетных фильтров (только сортировка)</li>
+        <li>Два разных адреса и разнобой телефонов между страницами</li>
+        <li>Отзывы заперты на отдельной странице, на карточках — счётчик «0»</li>
+        <li>Карточка без явной цены, срока изготовления, гарантии и FAQ</li>
+        <li>Нет пути для опта и юрлиц (счёт с НДС, договор, расчёт тиража)</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+// ===== АУДИТ СТРАНИЦ =====
+const PAGES = [
+  {
+    name: 'Главная', url: '/', type: 'Витрина / точка входа', shot: '/',
+    has: ['CTA конструктора','PROOF (35k · 1 день · 15 лет)','Категории','Промо −10%'],
+    miss: ['Честный ценовой якорь','Блок отзывов с фото','Развилка путей','QUIZ','FAQ'],
+    now: 'H1 переспамлен ключами с эмодзи. CTA «Перейти к конструктору пазлов», «Загрузить фото», «Оформить в раму». Промо «−10% на первый заказ» за email, сетка категорий, «35 000 пазлов», упоминание рейтинга 5.0.',
+    problems: [
+      { t: 'H1 с эмодзи и переспамом ключей («Пазлы купить в Москве 🧩 Пазлы на заказ по фото, заказать паззл…») — выглядит SEO-мусором, бьёт по доверию и читаемости.', s: 'h' },
+      { t: 'На главной не вынесены реальные отзывы с фото (актив есть!) и нет честного ценового ориентира.', s: 'm' },
+      { t: 'Нет развилки путей: «готовый пазл» / «свой по фото» / «оптом» — разные сценарии слиты в одну витрину.', s: 'm' },
+    ],
+    better: [
+      '<b>HERO</b> с одним смыслом + 2 CTA: «Собрать пазл по фото» и «Каталог готовых», человекочитаемый H1 без эмодзи',
+      '<b>PROOF:</b> с 2006 · 35 000 пазлов · готовим за 1 день · рейтинг 5.0 по N отзывам',
+      '<b>Блок реальных отзывов</b> с фото готовых пазлов прямо на главной',
+      '<b>Развилка IDENTIFY:</b> готовый / по фото / оптом — с честной ценой «от N ₽» и FAQ',
+    ],
+  },
+  {
+    name: 'Категория (Города)', url: '/category/goroda/', type: 'Категория-листинг', shot: '/category/goroda/',
+    has: ['Хлебные крошки','Сортировка','Статус «в наличии»','«Хит продаж»','Выбор кол-ва на стр.'],
+    miss: ['Фасетные фильтры','Честная цена','SEO-текст','Поиск по подкатегориям'],
+    now: '87 иконок городов перед сеткой, далее сетка 4 колонки. В карточке фото, название вида «Пазл … размеры до 60×90см, 1536эл.», статус «в наличии», цена «от 12 р.». Есть сортировка (цена, название, популярность). H1 «Пазлы на тему Пазлы Города».',
+    problems: [
+      { t: 'Цена «от 12 ₽» на каждой карточке вводит в заблуждение — реальная стоимость кратно выше (надбавки от +150 до +1750 ₽). Ломает доверие и ожидания.', s: 'c' },
+      { t: 'Нет фасетных фильтров при каталоге 35 000 (только сортировка) — нельзя сузить по числу элементов, размеру, материалу, цене.', s: 'c' },
+      { t: '87 иконок-городов вывалены перед сеткой без поиска/сворачивания; H1 «Пазлы на тему Пазлы Города» машинный и дублирует слова.', s: 'h' },
+    ],
+    better: [
+      '<b>Честная цена «от N ₽»</b> на карточках вместо «от 12 ₽»',
+      '<b>Фасетные фильтры:</b> число элементов, размер, материал, цена, ориентация; вынести рейтинг/число отзывов на карточку',
+      '<b>Поиск и сворачивание подкатегорий</b> (87 городов — в поле поиска, а не списком)',
+      'Человекочитаемый H1 + краткий SEO-текст категории',
+    ],
+  },
+  {
+    name: 'Карточка пазла (Девятый вал)', url: '/product/ai004-2', type: 'Карточка товара — ядро конверсии', shot: '/product/ai004-2',
+    has: ['Выбор размер/элементы/материал','Рамы (35)','В корзину','Быстрый заказ','2 отзыва 5/5','«Хит продаж»','«в наличии»'],
+    miss: ['Явная цена / «от»','Срок изготовления','Гарантия/возврат у кнопки','Доставка-конкретика','FAQ','Cross-sell'],
+    now: 'H1 «Пазл Девятый вал,1850 размеры до 60×90см, 1536эл.». Цена формируется по параметрам (размер, число элементов, материал; надбавки +150…+1750), но базовой/итоговой цены до выбора не видно. Оформление в раму (35), «В корзину», «Быстрый заказ», 2 отзыва 5/5, характеристики (художник, картина), «бесплатная доставка от 5000 ₽».',
+    problems: [
+      { t: 'Нет базовой/минимальной цены до выбора всех параметров — покупатель не понимает «от скольки» и какой будет итог.', s: 'h' },
+      { t: 'Нет срока изготовления и конкретики доставки в карточке; нет гарантии/возврата рядом с кнопкой.', s: 'h' },
+      { t: 'H1 машинный («…размеры до 60×90см, 1536эл.»); нет FAQ и блока «с этим заказывают».', s: 'm' },
+    ],
+    better: [
+      '<b>Честная цена «от N ₽» + живой пересчёт</b> при выборе размера/материала',
+      '<b>TRUST у кнопки:</b> срок изготовления, краткая доставка, гарантия/возврат, мини-отзывы с фото',
+      'Человекочитаемый H1, <b>FAQ</b> и <b>CROSS_SELL</b> «вместе берут раму / похожие сюжеты»',
+    ],
+  },
+  {
+    name: 'Конструктор «Пазл по фото»', url: '/product/designer', type: 'Ядро персонализации', shot: '/product/designer',
+    has: ['Загрузка фото','Поворот/текст/очистить','Параметры (размер/элементы/материал/рама)','Авторасчёт цены','Предпросмотр'],
+    miss: ['Требования к фото (DPI)','Индикатор качества','Помощь дизайнера','Примеры до/после'],
+    now: 'H1 «Пазл по фото». Загрузка фото, редактирование (поворот, текст, очистить), выбор размера (9×12…90×140), числа элементов (12…3000), материала (картон/магнит/дерево/акрил), рамы. Цена считается автоматически, есть предпросмотр.',
+    problems: [
+      { t: 'Нет требований к качеству фото (разрешение/DPI) и предупреждения о низком качестве — риск брака и возвратов при печати на большом формате.', s: 'm' },
+      { t: 'Нет помощи дизайнера и примеров «было → стало» — часть пользователей не решается доверить своё фото.', s: 'm' },
+    ],
+    better: [
+      '<b>Требования к фото</b> + индикатор качества загруженного снимка (хватит ли на выбранный размер)',
+      '<b>«Поможем с макетом»</b> — кнопка вызова дизайнера прямо в конструкторе',
+      '<b>Примеры «было → стало»</b> и микро-инструкция в 3 шага',
+    ],
+  },
+  {
+    name: 'Отзывы', url: '/reviews', type: 'Соцдоказательство', shot: null,
+    has: ['20+ отзывов','Имена и даты','Тексты','Фото у части','«Написать отзыв»'],
+    miss: ['Вынос на ключевые страницы','Ответы магазина','Агрегированный рейтинг','Верификация покупки'],
+    now: '20 отзывов с именами и датами (дек 2024 – апр 2025), естественный язык, у части прикреплены фото готовых пазлов. Можно «Написать отзыв». Явного агрегированного рейтинга/счётчика и ответов магазина нет.',
+    problems: [
+      { t: 'Сильнейший актив (реальные отзывы с фото) заперт на отдельной странице — не работает там, где принимают решение (карточка, категория, главная).', s: 'h' },
+      { t: 'Нет ответов магазина и явного агрегированного рейтинга/количества — доверие недокручено.', s: 'm' },
+    ],
+    better: [
+      '<b>Вынести лучшие отзывы с фото</b> на главную, категории и карточки',
+      '<b>Агрегированный рейтинг</b> «5.0 · N отзывов» на видном месте',
+      '<b>Ответы магазина</b> и бейдж «проверенная покупка», фильтр «с фото»',
+    ],
+  },
+  {
+    name: 'О магазине', url: '/about', type: 'TRUST / доверие', shot: null,
+    has: ['С 2006','График работы','35 000 пазлов','Адрес/телефоны'],
+    miss: ['Фото производства','Команда','Оборудование-конкретика','Гарантии','Кейсы'],
+    now: 'H1 «О нас». Есть конкретика: с 2006, будни 10–19, 35 000 пазлов, адрес, телефоны. Но «современное оборудование», «высокое качество», «индивидуальный подход» — общими словами, без фото и доказательств.',
+    problems: [
+      { t: 'При 18 годах опыта и собственном производстве — общие слова без фото цеха, команды, оборудования, гарантий и кейсов.', s: 'm' },
+    ],
+    better: [
+      '<b>Факты цифрами:</b> объёмы, парк оборудования, площадь, сроки',
+      '<b>Фото производства и команды</b>, гарантии качества, короткое видео печати',
+    ],
+  },
+  {
+    name: 'Доставка и оплата', url: '/delivery · /payment', type: 'Снятие рисков', shot: null,
+    has: ['Способы (самовывоз/курьер/Почта/СДЭК/межд.)','Цена курьера','Бесплатно от 5000'],
+    miss: ['Конкретные сроки','Единый адрес','Безнал/НДС для опта'],
+    now: 'H1 «Доставка». Самовывоз — ул. Паперника 7к1; курьер 400 ₽ в МКАД, 25 ₽/км за МКАД (до 70 км); Почта/СДЭК — авторасчёт; бесплатно от 5000 ₽; международная через Почту/СДЭК.',
+    problems: [
+      { t: 'Два разных адреса: «2-я Институтская, 6 стр11» (О магазине / контакты) и «ул. Паперника, 7к1» (самовывоз) — путает и снижает доверие.', s: 'c' },
+      { t: 'Нет конкретных сроков доставки и изготовления; нет условий для юрлиц/опта (безнал, НДС, договор).', s: 'h' },
+    ],
+    better: [
+      '<b>Выверить адреса:</b> явно пояснить «офис» vs «пункт самовывоза» или свести к одному',
+      '<b>Явные сроки</b> изготовления и доставки по способам',
+      '<b>Раздел «Оптом и юрлицам»:</b> счёт с НДС, договор, расчёт тиража',
+    ],
+  },
+  {
+    name: 'Контакты', url: '/contact-us', type: 'TRUST / контакт', shot: null,
+    has: ['Телефоны','Email','Адрес','Мессенджеры'],
+    miss: ['Единый телефон','Карта','Лица менеджеров','B2B-форма'],
+    now: 'Телефоны (8-800-775-91-89, 8-495-032-48-43, 8-985-925-94-65), email info@puzzlebank.ru, адрес, мессенджеры (WhatsApp, Telegram, MAX).',
+    problems: [
+      { t: 'Разнобой телефонов и адресов между страницами; нет «живых» элементов доверия (карта, фото офиса, имена менеджеров).', s: 'm' },
+    ],
+    better: [
+      '<b>Единый основной номер и формат</b> на всех страницах',
+      'Карта проезда, фото офиса/производства, имена менеджеров, отдельная <b>B2B-форма</b> (запрос счёта/КП)',
+    ],
+  },
+];
+
+function renderPages(){
+  const el = document.getElementById('t-pages');
+  el.innerHTML = `<div class="section-title">Аудит по шаблонам страниц</div>
+  <div class="section-sub">Для каждого типа страницы: что блок делает для посетителя (по функции, не по названию), где теряется конверсия и как перестроить под библиотеку компонентов.</div>` +
+  PAGES.map((p,i)=>`
+   <div class="finding-card">
+     <div class="fc-head"><span class="fc-num">${String(i+1).padStart(2,'0')}</span><span class="fc-title">${p.name}</span></div>
+     <div class="meta-row"><span class="meta"><b>URL:</b> <span class="mono">${p.url}</span></span><span class="meta"><b>Тип:</b> ${p.type}</span></div>
+     <div class="fc-body">
+       ${p.shot?`<img class="fc-shot" loading="lazy" src="${shot(p.shot)}" alt="Скриншот: ${p.name}">`:''}
+       <div class="fblock"><div class="fblock-label">Блоки сейчас</div>
+         <div class="tags">${p.has.map(t=>`<span class="tag has">${t}</span>`).join('')}${p.miss.map(t=>`<span class="tag miss">нет: ${t}</span>`).join('')}</div>
+       </div>
+       <div class="fblock"><div class="fblock-label">Как сейчас</div><p>${p.now}</p></div>
+       <div class="fblock"><div class="fblock-label">Почему может не конвертить</div>
+         ${p.problems.map(pr=>`<div class="problem"><div class="text">${pr.t}</div>${sevTag(pr.s)}</div>`).join('')}
+       </div>
+       <div class="fblock"><div class="fblock-label">Новая структура</div><ul class="complist">${p.better.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+     </div>
+   </div>`).join('');
+}
+
+// ===== УЗКИЕ ГОРЛЫШКИ =====
+const BOTT = [
+  { t: 'Цена-обманка «от 12 ₽»', s: 'c', fix: 'На всех карточках и в категориях стоит ценник «от 12 ₽», который кратно расходится с реальной стоимостью. Это подрывает доверие и ломает ожидания в корзине. Показывать честную минимальную цену конфигурации («от N ₽») и живой пересчёт; проверить формулу.' },
+  { t: 'Каталог 35 000 без фильтров', s: 'c', fix: 'Только сортировка, нет фасетных фильтров — при таком объёме покупатель не может сузить выбор. Добавить фильтры по числу элементов, размеру, материалу, цене и теме; поиск внутри подкатегорий вместо списка из 87 иконок.' },
+  { t: 'Несогласованные адреса и телефоны', s: 'c', fix: 'Два разных адреса (2-я Институтская 6 стр11 vs ул. Паперника 7к1) и несколько телефонов на разных страницах. Выверить адреса (офис vs пункт выдачи) и единый телефонный формат во всех шаблонах.' },
+  { t: 'Соцдоказательство не на местах решения', s: 'h', fix: 'Реальные отзывы с фото (актив!) заперты на отдельной странице, на карточках — счётчик «0». Вынести лучшие отзывы с фото на главную/категории/карточки, показать агрегированный рейтинг и добавить ответы магазина.' },
+  { t: 'Карточка без цены/срока/гарантии', s: 'h', fix: 'Нет явной цены «от», срока изготовления, гарантии и FAQ рядом с кнопкой. Добавить живой пересчёт цены, срок и доставку у CTA, гарантию/возврат, FAQ и cross-sell.' },
+  { t: 'Нет пути для опта и юрлиц', s: 'h', fix: 'Сайт упоминает заказ тиражами, но корпоративный покупатель не видит, как купить по счёту с НДС и договором. Сделать раздел «Оптом и юрлицам»: расчёт тиража, счёт с НДС, договор, менеджер, кейсы.' },
+];
+
+function renderBott(){
+  const el = document.getElementById('t-bottlenecks');
+  el.innerHTML = `<div class="section-title">Узкие горлышки воронки</div>
+  <div class="section-sub">Агрегированные по всем страницам проблемы, отсортированные по влиянию на конверсию, с конкретным решением.</div>` +
+  BOTT.map(b=>`<div class="issue"><div class="issue-head"><div class="issue-title">${b.t}</div>${badge(b.s)}</div><p><strong>Решение:</strong> ${b.fix}</p></div>`).join('');
+}
+
+// ===== ТЗ =====
+const TODO = [
+  { h: 'Быстрые правки', when: '1–3 дня', items: [
+    { t: 'Заменить «от 12 ₽» на честную минимальную цену конфигурации; проверить формулу расчёта', ef: 'Вернуть доверие' },
+    { t: 'Выверить адреса (офис / пункт самовывоза) и единый телефон на всех страницах', ef: '↓ путаница' },
+    { t: 'Вынести блок «5.0 · N отзывов» с 3–4 реальными отзывами с фото на главную и карточку', ef: '↑ соцдоказательство' },
+    { t: 'На карточку — срок изготовления, краткую доставку и гарантию/возврат у кнопки', ef: '↑ решимость' },
+    { t: 'Переписать H1/Title категорий и карточек по-человечески, убрать эмодзи и переспам', ef: 'SEO + читаемость' },
+    { t: 'Добавить требования к фото и индикатор качества в конструкторе', ef: '↓ брак и возвраты' },
+  ]},
+  { h: 'Структурные изменения', when: '1–2 недели', items: [
+    { t: 'Фасетные фильтры в каталоге (элементы, размер, материал, цена, тема) + поиск по подкатегориям', ef: '↑ findability' },
+    { t: 'Раздел «Оптом и юрлицам»: расчёт тиража, счёт с НДС, договор, менеджер', ef: '↑ B2B-заявки' },
+    { t: 'Отзывы: агрегированный рейтинг, ответы магазина, бейдж проверенной покупки, фильтр «с фото»', ef: '↑ доверие' },
+    { t: 'FAQ и cross-sell «с этим заказывают» на карточке', ef: '↑ средний чек' },
+    { t: 'QUIZ-подбор пазла по числу элементов / теме / поводу', ef: '↑ захват лидов' },
+  ]},
+  { h: 'Контент-задачи (участие клиента)', when: 'сбор материалов', items: [
+    { t: 'Фото производства, оборудования, команды и упаковки', ef: 'для TRUST/PROOF' },
+    { t: 'Гарантии и условия возврата (текст), сроки изготовления по типам', ef: 'для карточки' },
+    { t: 'Условия для опта/юрлиц: реквизиты для счёта, НДС, прайс на тиражи', ef: 'для B2B-пути' },
+    { t: 'Видео сборки/печати; больше отзывов с фото готовых пазлов', ef: '↑ доверие' },
+    { t: 'Выверенные адреса (офис/пункт выдачи) и график работы', ef: 'устранить разнобой' },
+  ]},
+];
+
+function renderTodo(){
+  const el = document.getElementById('t-todo');
+  el.innerHTML = `<div class="section-title">ТЗ на улучшения</div>
+  <div class="section-sub">Разбито по горизонту внедрения. Начать с быстрых правок: цена-обманка и несогласованные адреса дёшевы в исправлении, но снимают самые грубые сигналы недоверия.</div>` +
+  TODO.map(g=>`
+    <div class="todo-group">
+      <div class="tg-head"><h3>${g.h}</h3><span class="tg-when">${g.when}</span></div>
+      <ul class="steps">
+        ${g.items.map(it=>`<li><span>${it.t}</span><span class="ef">${it.ef}</span></li>`).join('')}
+      </ul>
+    </div>`).join('');
+}
+
+// ===== КОМПОНЕНТЫ =====
+const COMP = [
+  { tag: 'HERO', d: 'Первый экран: человекочитаемый H1 + что получите + 2 CTA (конструктор / каталог готовых).' },
+  { tag: 'PROOF', d: 'Полоса доверия: с 2006, 35 000 пазлов, готовим за 1 день, рейтинг 5.0 по N отзывам.' },
+  { tag: 'PRICING', d: 'Честная цена «от N ₽» и живой пересчёт по параметрам — вместо вводящего в заблуждение «от 12 ₽».' },
+  { tag: 'TRUST', d: 'Срок изготовления, гарантия/возврат, отзывы с фото — рядом с кнопкой заказа, а не в подвале.' },
+  { tag: 'PORTFOLIO', d: 'Примеры «было → стало» для пазлов по фото и фото готовых изделий в руках покупателей.' },
+  { tag: 'QUIZ', d: 'Подбор пазла по числу элементов / теме / поводу: 3–5 вопросов + вариант «не знаю».' },
+  { tag: 'PROCESS', d: 'Этапы после заказа: макет → согласование → печать за 1 день → доставка. Снимает страх первого шага.' },
+  { tag: 'FAQ', d: '6–8 вопросов, убивающих заявку: требования к фото, сроки к дате, оплата по счёту, возврат.' },
+  { tag: 'NEXT_STEP', d: 'Быстрый заказ и форма с правильными полями + SLA «ответим за 15 минут».' },
+  { tag: 'CROSS_SELL', d: '«С этим заказывают»: рама, похожие сюжеты, второй пазл со скидкой. Рост среднего чека.' },
+  { tag: 'IDENTIFY', d: 'Развилка «готовый пазл / свой по фото / оптом» — разные сценарии и аргументы.' },
+];
+
+function renderComp(){
+  const el = document.getElementById('t-comp');
+  el.innerHTML = `<div class="section-title">Библиотека конверсионных компонентов</div>
+  <div class="section-sub">Стандартные блоки, которыми собираются эталонные страницы. Зелёным в аудите помечено то, что уже есть; красным — чего не хватает.</div>
+  <div class="incl-grid">
+    ${COMP.map(c=>`<div class="incl-card"><div class="ic-tag">${c.tag}</div><p>${c.d}</p></div>`).join('')}
+  </div>`;
+}
+
+// ===== Переключение вкладок =====
+const TABS = ['overview','pages','bottlenecks','todo','comp'];
+const RENDERED = {};
+const RENDERERS = { overview: renderOverview, pages: renderPages, bottlenecks: renderBott, todo: renderTodo, comp: renderComp };
+function ensure(id){ if(!RENDERED[id]){ RENDERERS[id](); RENDERED[id]=true; } }
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab;
+    ensure(id);
+    TABS.forEach(t=>document.getElementById('t-'+t).classList.toggle('hidden', t!==id));
+  };
+});
+ensure('overview');
+</script>
+</body>
+</html>
