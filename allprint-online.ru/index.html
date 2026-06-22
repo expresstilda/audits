@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO-аудит · allprint-online.ru</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #ffffff; --card: #ffffff; --panel: #faf7f2; --soft2: #f3f6f7; --border: #e7e2da;
+  --text: #202124; --muted: #68707a; --white: #1f1d1a;
+  --accent: #f6a21a; --accentD: #fff3dc;
+  --red: #b34035; --redD: #fee6e2; --orange: #9a6713; --orangeD: #fff3dc;
+  --blue: #275d91; --blueD: #e8f1ff; --grey: #4f5963; --greyD: #eef0f1;
+  --green: #2d6b57; --greenD: #e2efe9;
+  --cyan: #275d91; --cyanD: #e8f1ff; --teal: #2d6b57; --purple: #6940a5; --pink: #ad1a72;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--blue); }
+
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 28px 24px 0; }
+.brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1100px; margin: 0 auto 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.brand-logo { height: 32px; width: auto; max-width: 160px; object-fit: contain; display: block; }
+.brand-contact { text-align: right; line-height: 1.35; }
+.brand-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.brand-phone { font-size: 15px; color: var(--white); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+
+.hero { max-width: 1100px; margin: 0 auto 18px; padding: 28px 30px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, #fffaf1 0%, #ffffff 54%, #f6f9fa 100%); }
+.eyebrow { color: var(--orange); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.hero h1 { font-size: 34px; font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; }
+.hero .desc { font-size: 14px; color: #3b4046; margin-top: 12px; max-width: 760px; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.stats { display: flex; gap: 8px; }
+.stat { text-align: center; padding: 8px 16px; border-radius: 10px; }
+.stat .n { font-size: 20px; font-weight: 700; }
+.stat .l { font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto 6px; }
+.summary-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; background: var(--card); }
+.summary-card .label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.summary-card .value { font-size: 16px; font-weight: 700; color: var(--white); }
+.summary-card .value.small { font-size: 13px; font-weight: 600; line-height: 1.4; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 14px auto 0; overflow-x: auto; padding: 0 24px; }
+.tab { padding: 14px 14px; font-size: 14px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .15s; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--white); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .badge { font-size: 11px; color: var(--muted); background: var(--panel); padding: 1px 7px; border-radius: 20px; margin-left: 6px; font-weight: 500; }
+.tab.active .badge { background: var(--accentD); color: var(--orange); }
+
+.content { padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+.hidden { display: none !important; }
+.section-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: var(--white); }
+.section-sub { font-size: 13px; color: var(--muted); margin: -8px 0 20px; max-width: 760px; }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.ov-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.ov-card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.ov-card p { font-size: 14px; line-height: 1.7; }
+.ov-card .job { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.ov-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; gap: 10px; }
+
+.finding { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 24px; }
+.finding h3 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.finding p { font-size: 14px; line-height: 1.8; }
+.finding p + p { margin-top: 10px; }
+
+.note { padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); margin: 12px 0 20px; font-size: 14px; line-height: 1.7; }
+.note p + p { margin-top: 9px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 20px; }
+.panel { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 16px 18px; }
+.panel .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+.panel ul { list-style: none; }
+.panel li { font-size: 13.5px; line-height: 1.55; padding: 6px 0 6px 18px; position: relative; border-bottom: 1px solid var(--border); }
+.panel li:last-child { border-bottom: none; }
+.panel li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+.panel.good li::before { color: var(--green); }
+.panel.bad li::before { color: var(--red); }
+
+.issue { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--card); margin-bottom: 10px; }
+.issue-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.issue-title { font-size: 15px; font-weight: 700; color: var(--white); }
+.issue p { font-size: 13.5px; line-height: 1.7; margin-bottom: 6px; }
+.issue p:last-child { margin-bottom: 0; }
+.issue p strong { color: var(--white); }
+
+.badge { display: inline-block; flex: 0 0 auto; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; white-space: nowrap; letter-spacing: .02em; }
+.badge.critical { background: var(--redD); color: var(--red); }
+.badge.important { background: var(--orangeD); color: var(--orange); }
+.badge.recommend { background: var(--blueD); color: var(--blue); }
+.badge.review { background: var(--greyD); color: var(--grey); }
+
+.problem { display: flex; gap: 12px; align-items: flex-start; padding: 11px 4px; border-bottom: 1px solid var(--border); }
+.problem .text { font-size: 14px; line-height: 1.6; }
+.sev { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; flex-shrink: 0; }
+.sev-c { color: var(--red); background: var(--redD); }
+.sev-h { color: var(--orange); background: var(--orangeD); }
+.sev-m { color: var(--blue); background: var(--blueD); }
+
+.finding-card { padding: 24px 4px; border-bottom: 1px solid var(--border); }
+.finding-card .fc-head { display: flex; align-items: baseline; gap: 12px; }
+.finding-card .fc-num { font-size: 22px; font-weight: 700; color: var(--border); min-width: 34px; }
+.finding-card .fc-title { font-size: 16px; font-weight: 700; color: var(--white); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 8px 46px; }
+.meta { font-size: 12px; color: var(--muted); }
+.meta b { color: var(--text); font-weight: 600; }
+.fc-body { margin-left: 46px; }
+.fc-shot { width: 100%; max-width: 720px; border: 1px solid var(--border); border-radius: 12px; margin: 6px 0 14px; display: block; }
+.fblock { margin-top: 14px; }
+.fblock-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.fblock p { font-size: 14px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.tag.has { background: var(--greenD); color: var(--green); }
+.tag.miss { background: var(--redD); color: var(--red); }
+.complist { list-style: none; }
+.complist li { font-size: 13.5px; color: var(--text); line-height: 1.6; padding: 5px 0 5px 18px; position: relative; }
+.complist li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.complist b { color: var(--white); }
+
+.todo-group { margin-bottom: 28px; }
+.todo-group .tg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.todo-group h3 { font-size: 16px; font-weight: 700; color: var(--white); }
+.todo-group .tg-when { font-size: 12px; color: var(--muted); }
+.steps { list-style: none; margin-top: 8px; }
+.steps li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
+.steps li:last-child { border-bottom: none; }
+.steps .ef { color: var(--green); font-weight: 600; white-space: nowrap; font-size: 12.5px; }
+
+.incl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.incl-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.incl-card .ic-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--orange); margin-bottom: 6px; }
+.incl-card p { font-size: 13px; line-height: 1.6; color: var(--text); }
+
+.contact-block { max-width: 1100px; margin: 32px auto 0; padding: 0 24px; }
+.contact-inner { border: 1px solid var(--border); border-radius: 14px; background: var(--soft2); padding: 16px 18px; }
+.contact-inner .cb-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.contact-inner p { font-size: 14px; line-height: 1.6; }
+
+.footer { max-width: 1100px; margin: 32px auto 0; padding: 20px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.footer a { color: var(--white); font-weight: 600; text-decoration: none; }
+.disclaimer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .header-row { flex-direction: column; }
+  .brand-bar { flex-direction: column; align-items: flex-start; }
+  .brand-contact { text-align: left; }
+  .hero { padding: 22px; } .hero h1 { font-size: 26px; }
+  .two-col { grid-template-columns: 1fr; }
+  .meta-row, .fc-body { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-bar">
+    <img class="brand-logo" src="data:image/webp;base64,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" alt="addu.ru — интернет-технологии" />
+    <div class="brand-contact">
+      <div class="brand-label">Аудит подготовило агентство</div>
+      <a class="brand-phone" href="tel:+74951503200">+7 (495) 150-32-00</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">CRO-аудит интернет-магазина</div>
+        <h1>allprint-online.ru</h1>
+        <div class="desc">Печать на сувенирной продукции (пазлы, магниты, кружки, мерч) · B2C + B2B · доставка по РФ, офис в Москве · работает с 2005 года · разобрали 8 шаблонов страниц воронки · 22 июня 2026</div>
+      </div>
+      <div class="stats">
+        <div class="stat" style="background:var(--redD)"><div class="n" style="color:var(--red)">3</div><div class="l" style="color:var(--red)">КРИТ</div></div>
+        <div class="stat" style="background:var(--orangeD)"><div class="n" style="color:var(--orange)">6</div><div class="l" style="color:var(--orange)">ВАЖНО</div></div>
+        <div class="stat" style="background:var(--blueD)"><div class="n" style="color:var(--blue)">5</div><div class="l" style="color:var(--blue)">СТОИТ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="label">Статус</div><div class="value small">Сильный товар, недоупакованное доверие и отсутствующий B2B-путь</div></div>
+    <div class="summary-card"><div class="label">Что это значит</div><div class="value small">Цены и сроки прозрачны, но частный и корпоративный покупатель не получают аргументов и инструментов для заявки</div></div>
+    <div class="summary-card"><div class="label">Объём работ</div><div class="value small">14 находок · 6 быстрых правок (1–3 дня) + структурный блок</div></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Обзор</button>
+  <button class="tab" data-tab="pages">Аудит страниц <span class="badge">8</span></button>
+  <button class="tab" data-tab="bottlenecks">Узкие горлышки <span class="badge">6</span></button>
+  <button class="tab" data-tab="todo">ТЗ на улучшения</button>
+  <button class="tab" data-tab="comp">Компоненты</button>
+</div>
+
+<div class="content" id="t-overview"></div>
+<div class="content hidden" id="t-pages"></div>
+<div class="content hidden" id="t-bottlenecks"></div>
+<div class="content hidden" id="t-todo"></div>
+<div class="content hidden" id="t-comp"></div>
+
+<section class="contact-block">
+  <div class="contact-inner">
+    <div class="cb-label">Контакт по проекту</div>
+    <p>
+      <strong>Иван Меньшов</strong><br>
+      Исполнительный директор интернет-агентства Addu.ru<br>
+      Телефон: <a href="tel:+74951503200">+7 (495) 150-32-00</a><br>
+      Email: <a href="mailto:sales@addu.ru">sales@addu.ru</a>
+    </p>
+  </div>
+</section>
+
+<div class="footer">
+  <span>Addu · аудит и доработка сайтов · <a href="https://addu.ru" target="_blank">addu.ru</a></span>
+  <span style="margin-left:auto"><a href="tel:+74951503200">+7 (495) 150-32-00</a></span>
+</div>
+<div class="disclaimer">Аудит подготовлен по открытой части сайта allprint-online.ru без доступа к системам аналитики, CRM и данным о реальной конверсии. Оценки приоритетов — экспертные, на основе типовых паттернов поведения покупателей в e-commerce печати и сувениров. Скриншоты — живые снимки страниц на дату аудита (сервис thum.io). Перед внедрением структурных изменений рекомендуем сверять гипотезы с веб-аналитикой и A/B-тестами.</div>
+
+<script>
+function sevTag(l){ const m={c:['sev-c','КРИТ'],h:['sev-h','ВАЖНО'],m:['sev-m','СТОИТ'],r:['sev-r','ПРОВЕРИТЬ']}; const [c,t]=m[l]||['','—']; return `<span class="sev ${c}">${t}</span>`; }
+function badge(l){ const m={c:['critical','Критично'],h:['important','Важно'],m:['recommend','Рекомендуется'],r:['review','Требует проверки']}; const [c,t]=m[l]||['review','—']; return `<span class="badge ${c}">${t}</span>`; }
+function shot(path){ return 'https://image.thum.io/get/width/1000/crop/780/noanimate/https://allprint-online.ru'+path; }
+
+// ===== ОБЗОР =====
+const SEGMENTS = [
+  { who: 'Частный покупатель — подарок', job: 'Сделать тёплый персональный подарок с фото к дате (ДР, годовщина, НГ) — и чтобы успели к сроку.', need: 'Примеры готовых работ, отзывы с фото, гарантия качества печати, понятный срок «успеем к дате».' },
+  { who: 'Корпоративный заказчик (B2B)', job: 'Заказать тираж брендированной продукции с логотипом к мероприятию или НГ — по договору и безналу.', need: 'Расчёт тиража, оплата по счёту с НДС, договор, менеджер, кейсы корпоративных заказов.' },
+  { who: 'Малый бизнес / самозанятый', job: 'Недорогой мелкий тираж под свой продукт: этикетки, значки, футболки, упаковка.', need: 'Цены за малые тиражи, конструктор, сроки, требования к макету.' },
+  { who: 'Рекламное агентство / посредник', job: 'Найти надёжного подрядчика по сувенирке для перепродажи клиентам.', need: 'Прайс, гарантии сроков, опт, стабильность качества на тираже.' },
+];
+
+function renderOverview(){
+  const el = document.getElementById('t-overview');
+  el.innerHTML = `
+  <div class="note">
+    <p><b>allprint-online.ru</b> — зрелый интернет-магазин печати на сувенирной продукции с широким каталогом (пазлы, магниты, кружки, часы, мерч, этикетки), онлайн-загрузкой изображения, конструктором «Создать свой дизайн» и корзиной. Продуктовая механика сильная: <b>прогрессивные цены по тиражам прямо в карточке</b>, срок изготовления «1 рабочий день», постоплата для заказов до 5000 ₽, бесплатная доставка от 5000 ₽.</p>
+    <p>Но ровно там, где посетитель принимает решение, не хватает аргументов и инструментов. Доверие не упаковано (общая страница «О компании», громкие клиенты — РЖД, Роснефть, Комус — лишь логотипами, без кейсов и отзывов). Корпоративный покупатель, на которого явно рассчитан бизнес, не находит пути «купить тиражом по договору с НДС». Каталог из десятка страниц товаров идёт без фильтров. А раздел «Акции» обещает скидки <b>с дедлайном 31.12.2024</b> — то есть выглядит заброшенным.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Главная находка: продукт продаёт, а сайт — нет</h3>
+    <p>Сайт хорошо отвечает на запрос «сколько стоит и как быстро», но почти не отвечает на «можно ли вам доверять» и «как мне, компании, купить это правильно». Самые дорогие сегменты (корпоративные тиражи) приходят и упираются в отсутствие безнала/НДС, расчёта тиража и кейсов — и уходят к подрядчику, который это показал.</p>
+    <p>Три рычага роста конверсии без редизайна: <b>(1)</b> упаковать доверие (кейсы, отзывы с фото работ, фото производства); <b>(2)</b> достроить B2B-путь (оплата по счёту, расчёт тиража, договор, менеджер); <b>(3)</b> навести порядок в навигации каталога и оживить акции.</p>
+  </div>
+
+  <div class="section-title">Сегменты аудитории (AJTBD)</div>
+  <div class="section-sub">Кто приходит, какую задачу решает и что ему нужно показать, чтобы он оставил заявку или оформил заказ.</div>
+  <div class="overview-grid">
+    ${SEGMENTS.map(s=>`<div class="ov-card"><div class="label">${s.who}</div><p><b>Задача:</b> ${s.job}</p><p class="job"><b>Что нужно показать:</b> ${s.need}</p></div>`).join('')}
+  </div>
+
+  <div class="section-title">Сильные и слабые стороны</div>
+  <div class="two-col">
+    <div class="panel good">
+      <div class="label">Что уже работает</div>
+      <ul>
+        <li>Прозрачные прогрессивные цены по тиражам прямо в карточке товара</li>
+        <li>Срок изготовления «1 рабочий день» — сильный аргумент</li>
+        <li>Низкий порог входа: загрузка фото + конструктор «Создать свой дизайн»</li>
+        <li>Постоплата для заказов до 5000 ₽ снимает риск для частника</li>
+        <li>Широкий каталог, бесплатный 8-800, много мессенджеров</li>
+        <li>Опыт с 2005 года и логотипы крупных клиентов (актив, который не раскрыт)</li>
+      </ul>
+    </div>
+    <div class="panel bad">
+      <div class="label">Что тормозит конверсию</div>
+      <ul>
+        <li>Акции с истёкшим дедлайном 31.12.2024 — сайт выглядит заброшенным</li>
+        <li>Нет пути для юрлиц: безнал, НДС, договор, расчёт тиража</li>
+        <li>Каталог без фильтров и сортировки при 10 страницах товаров</li>
+        <li>Доверие не упаковано: нет кейсов, отзывов с фото, фото производства</li>
+        <li>Разнобой телефонов на разных страницах</li>
+        <li>Карточка без блоков доставки, гарантии, FAQ, требований к макету</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+// ===== АУДИТ СТРАНИЦ =====
+const PAGES = [
+  {
+    name: 'Главная', url: '/', type: 'Витрина / точка входа', shot: '/',
+    has: ['PROOF (3 преимущества)','Клиенты (логотипы)','Рекомендуемые товары'],
+    miss: ['HERO с интентом','PRICING-якорь','Отзывы','QUIZ / расчёт','NEXT_STEP для B2B'],
+    now: 'Полоса из 3 преимуществ (доставка, бонусы, скорость), каталог-плитки категорий, рекомендуемые пазлы со счётчиком покупок, логотипы клиентов, блок новостей. Главный и единственный явный лид-инструмент — подписка «получите скидку на первый заказ».',
+    problems: [
+      { t: 'Нет внятного HERO: первый экран не отвечает «что вы делаете и для кого» одной фразой; логотипы РЖД/Роснефти не раскрыты в доверие.', s: 'h' },
+      { t: 'Корпоративный посетитель не видит на главной ни слова про тиражи, договор и безнал — хотя клиенты именно такие.', s: 'h' },
+      { t: 'Единственный путь действия — подписка на скидку; нет альтернатив (расчёт тиража, обратный звонок, квиз).', s: 'm' },
+    ],
+    better: [
+      '<b>HERO:</b> H1 под интент («Печать фото и логотипов на сувенирах и мерче — от 1 шт. за 1 день»), 2 CTA: «Собрать в конструкторе» + «Рассчитать тираж для бизнеса»',
+      '<b>PROOF:</b> с 2005 · сотни тысяч заказов · готовим за 1 день · доставка по РФ — фактами, не абстракциями',
+      '<b>Каталог с ценами «от»</b> и иерархией, <b>PORTFOLIO</b> реальных работ, блок «Нам доверяют» с раскрытыми кейсами клиентов',
+      '<b>Развилка путей:</b> «Частному покупателю» и «Бизнесу/тиражом» — разные сценарии и формы',
+      'Отзывы с фото готовых изделий, FAQ, NEXT_STEP с альтернативой подписке',
+    ],
+  },
+  {
+    name: 'Категория каталога (пазлы / классические пазлы)', url: '/product-category/pazly/', type: 'Категория-листинг', shot: '/product-category/pazly/klassicheskie-pazly/',
+    has: ['Сетка товаров с ценами','Подкатегории','SEO-текст','Счётчик покупок'],
+    miss: ['Фильтры/сортировка','Хлебные крошки','QUIZ','TRUST у листинга','FAQ'],
+    now: 'Сетка из 20+ товаров с фото, ценой (от 300 до 1600 ₽), декоративным рейтингом и счётчиком «X раз куплен». Подкатегории в меню, пагинация до 10 страниц, объёмный SEO-текст внизу. Кнопка «Заказать обратный звонок».',
+    problems: [
+      { t: 'Нет фильтров и сортировки при 10 страницах товаров — нельзя сузить по размеру, материалу, форме, цене, кол-ву элементов. Покупатель тонет в выдаче.', s: 'c' },
+      { t: 'Нет хлебных крошек — в 3-уровневом каталоге (Пазлы → Классические → товар) теряется ориентация и проседает SEO-перелинковка.', s: 'h' },
+      { t: 'Звёздный рейтинг декоративен (5 звёзд у всех, без текста и количества) — соцдоказательство не работает, а у внимательного покупателя вызывает недоверие.', s: 'm' },
+    ],
+    better: [
+      '<b>HERO категории</b> + <b>PROOF</b>-полоса вверху листинга',
+      '<b>Фасетные фильтры</b>: материал, размер, форма, число элементов, цена; <b>сортировка</b> (по цене, популярности, новизне)',
+      '<b>Хлебные крошки</b> на всех уровнях каталога',
+      '<b>QUIZ</b> «подберём пазл под задачу/бюджет» для нерешившихся',
+      'Реальные рейтинги/отзывы или убрать декоративные звёзды; FAQ + NEXT_STEP внизу',
+    ],
+  },
+  {
+    name: 'Карточка товара (Пазл 15×21, 4 элемента)', url: '/product/pazl-15x21sm-4-jelementov/', type: 'Карточка товара — ядро конверсии', shot: '/product/pazl-15x21sm-4-jelementov/',
+    has: ['PRICING (таблица по тиражам)','Загрузка фото / конструктор','Срок 1 день','Характеристики','Фотогалерея'],
+    miss: ['TRUST / гарантия','Доставка (цена/сроки)','Отзывы','FAQ','CROSS_SELL','Требования к макету'],
+    now: 'Сильная карточка: H1 под интент, базовая цена 350 ₽ и прогрессивная таблица цен по тиражам (до «индивидуально» свыше 1000 шт.), загрузка изображения, «Создать свой дизайн», опции (багет, упаковка, дизайн), счётчик количества, срок «1 рабочий день», характеристики, галерея из 4 фото.',
+    problems: [
+      { t: 'Нет блока доставки с конкретикой (стоимость, сроки, способы) прямо в карточке — у покупателя остаётся открытый вопрос в момент решения.', s: 'h' },
+      { t: 'Нет TRUST рядом с кнопкой: гарантия качества/перепечатки, отзывы, «что будет после заказа». Решение принимается «вслепую».', s: 'h' },
+      { t: 'Нет требований к загружаемому файлу (разрешение, формат, как будет выглядеть на печати) — ведёт к браку, правкам и возвратам.', s: 'm' },
+      { t: 'Нет FAQ и блока «с этим заказывают» (CROSS_SELL) — теряется средний чек и снимаемые возражения.', s: 'm' },
+    ],
+    better: [
+      'Оставить сильное ядро (цена-тираж, загрузка, срок) — это работает',
+      '<b>TRUST у кнопки:</b> гарантия качества/перепечатки, мини-отзывы с фото, «оплата при получении до 5000 ₽»',
+      '<b>Доставка и оплата</b> в карточке: сроки, стоимость, ПВЗ/курьер, безнал для юрлиц',
+      '<b>Подсказка по макету:</b> требования к файлу + превью «как будет на изделии»',
+      '<b>FAQ</b> (6–8 вопросов, убивающих заявку) + <b>CROSS_SELL</b> «вместе с пазлом заказывают магниты/упаковку»',
+    ],
+  },
+  {
+    name: 'Дизайн (услуги оформления)', url: '/dizajn/', type: 'Сервисная страница', shot: null,
+    has: ['6 стилей оформления','Примеры стилей','«Задать вопрос дизайнеру»'],
+    miss: ['Портфолио реальных работ','PRICING услуг','PROCESS','NEXT_STEP формa'],
+    now: '6 дизайн-услуг (коллаж, дрим-арт, гранж, пазл-открытка, репродукция, стилизация под живопись) с картинками-примерами. CTA «Задать вопрос дизайнеру». Реального конструктора на странице нет, цен нет.',
+    problems: [
+      { t: 'Стили показаны абстрактными примерами без портфолио «было → стало» на реальных заказах — не убеждает доверить дизайн.', s: 'm' },
+      { t: 'Нет цен и процесса работы с дизайнером (сколько стоит, сколько правок, сроки) — заявку оставляют неохотно.', s: 'm' },
+    ],
+    better: [
+      '<b>PORTFOLIO «было → стало»</b> по каждому стилю на реальных изделиях',
+      '<b>PRICING:</b> «от X ₽», что входит, сколько правок',
+      '<b>PROCESS</b> работы с дизайнером (5 шагов) + <b>NEXT_STEP</b> форма с загрузкой исходника',
+    ],
+  },
+  {
+    name: 'О компании', url: '/o-kompanii/', type: 'TRUST / доверие', shot: null,
+    has: ['Стаж с 2005','«Сотни тысяч заказов»','4 преимущества'],
+    miss: ['Фото производства','Команда','Оборудование','Кейсы клиентов','Сертификаты'],
+    now: 'Общий рассказ: работаем с 2005, выполнили сотни тысяч заказов, от 1 шт. до многотысячных тиражей, 4 преимущества общими словами. Нет H1.',
+    problems: [
+      { t: 'Главный актив доверия не задействован: при стаже 19 лет и клиентах уровня РЖД/Роснефти страница — общие слова без единого доказательства.', s: 'h' },
+      { t: 'Нет фото производства, оборудования, команды, реальных кейсов — нечем подтвердить «качество» и «масштаб».', s: 'm' },
+    ],
+    better: [
+      '<b>Факты вместо эпитетов:</b> объёмы, парк оборудования, площадь, сроки — цифрами',
+      '<b>Кейсы клиентов</b> (что делали, тираж, фото готового) — с разрешения',
+      '<b>Фото производства и команды</b>, сертификаты/гарантии, добавить H1',
+    ],
+  },
+  {
+    name: 'Контакты', url: '/contacts/', type: 'TRUST / контакт', shot: null,
+    has: ['Телефоны','Email','Адрес','Реквизиты ИП','Мессенджеры','Форма обратной связи'],
+    miss: ['Часы работы','Карта','Лица/имена менеджеров','H1'],
+    now: 'Телефоны (несколько разных номеров), email, адрес (Москва, 2-я Институтская, 6 стр11), реквизиты ИП Асташин Д.О. (ИНН, ОГРНИП), мессенджеры, форма обратного звонка. Нет H1.',
+    problems: [
+      { t: 'Разнобой телефонов: на разных страницах фигурируют 8-800-250-25-25, 8-800-775-91-89, 8-495-032-48-43, 8-985-925-94-65 — путает и снижает доверие.', s: 'h' },
+      { t: 'Нет часов работы, карты и «живых» элементов (фото офиса/производства, имена менеджеров) — страница холодная.', s: 'm' },
+    ],
+    better: [
+      '<b>Единый формат телефонов</b> на всех шаблонах; явный основной номер',
+      'Часы работы, карта проезда, фото офиса/производства, имена и фото менеджеров',
+      'Отдельный контакт и форма «для бизнеса» (запрос КП/счёта), добавить H1',
+    ],
+  },
+  {
+    name: 'Акции', url: '/promo/', type: 'Удержание / стимул', shot: null,
+    has: ['3 предложения','Бонус-подписка'],
+    miss: ['Актуальные даты','Срочность','Условия для B2B'],
+    now: '3 акции (скидка 1000 ₽, 10% за пост в соцсетях, подарок от 5000 ₽) — все с дедлайном 31.12.2024. Плюс подписка «скидка на первый заказ».',
+    problems: [
+      { t: 'Все акции истекли 31.12.2024 и продолжают висеть живыми — прямой сигнал «сайтом не занимаются», бьёт по доверию на всех страницах.', s: 'c' },
+      { t: 'Нет акций/условий под B2B (скидка за объём, спецусловия тиражам) — самый маржинальный сегмент не простимулирован.', s: 'm' },
+    ],
+    better: [
+      '<b>Срочно</b> обновить даты или убрать дедлайны; настроить автоснятие истёкших акций',
+      'Добавить понятную <b>срочность</b> (срок/остаток) у живых акций',
+      'Отдельные <b>условия для бизнеса</b>: скидка за тираж, бонус постоянным заказчикам',
+    ],
+  },
+];
+
+function renderPages(){
+  const el = document.getElementById('t-pages');
+  el.innerHTML = `<div class="section-title">Аудит по шаблонам страниц</div>
+  <div class="section-sub">Для каждого типа страницы: что блок делает для посетителя (по функции, не по названию), где теряется конверсия и как перестроить под библиотеку компонентов.</div>` +
+  PAGES.map((p,i)=>`
+   <div class="finding-card">
+     <div class="fc-head"><span class="fc-num">${String(i+1).padStart(2,'0')}</span><span class="fc-title">${p.name}</span></div>
+     <div class="meta-row"><span class="meta"><b>URL:</b> <span class="mono">${p.url}</span></span><span class="meta"><b>Тип:</b> ${p.type}</span></div>
+     <div class="fc-body">
+       ${p.shot?`<img class="fc-shot" loading="lazy" src="${shot(p.shot)}" alt="Скриншот: ${p.name}">`:''}
+       <div class="fblock"><div class="fblock-label">Блоки сейчас</div>
+         <div class="tags">${p.has.map(t=>`<span class="tag has">${t}</span>`).join('')}${p.miss.map(t=>`<span class="tag miss">нет: ${t}</span>`).join('')}</div>
+       </div>
+       <div class="fblock"><div class="fblock-label">Как сейчас</div><p>${p.now}</p></div>
+       <div class="fblock"><div class="fblock-label">Почему может не конвертить</div>
+         ${p.problems.map(pr=>`<div class="problem"><div class="text">${pr.t}</div>${sevTag(pr.s)}</div>`).join('')}
+       </div>
+       <div class="fblock"><div class="fblock-label">Новая структура</div><ul class="complist">${p.better.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+     </div>
+   </div>`).join('');
+}
+
+// ===== УЗКИЕ ГОРЛЫШКИ =====
+const BOTT = [
+  { t: 'Доверие не упаковано', s: 'c', fix: 'Главный актив (19 лет, клиенты уровня РЖД/Роснефть/Комус) лежит мёртвым грузом. Добавить кейсы клиентов с фото готовых тиражей, отзывы с фото изделий, фото производства/оборудования/команды. Поставить PROOF-полосу на ключевых страницах.' },
+  { t: 'Отсутствует B2B-путь (безнал, НДС, тираж)', s: 'c', fix: 'Корпоративный заказчик — самый маржинальный сегмент — не видит, как купить правильно. Сделать раздел «Для бизнеса»: оплата по счёту с НДС, договор, форма расчёта тиража, выделенный менеджер, кейсы. Дать ссылку из шапки и главной.' },
+  { t: 'Мёртвые акции и единственный лид-магнит', s: 'c', fix: 'Акции с дедлайном 31.12.2024 кричат «заброшено». Обновить/автоматизировать акции, добавить срочность. Расширить инструменты захвата: квиз-подбор, расчёт тиража, обратный звонок — а не только подписка на скидку.' },
+  { t: 'Навигация каталога', s: 'h', fix: 'Каталог из 10 страниц без фильтров, сортировки и хлебных крошек. Добавить фасетные фильтры (материал, размер, форма, цена), сортировку и крошки на всех уровнях — резко улучшит findability и SEO.' },
+  { t: 'Карточка товара недокручена', s: 'h', fix: 'Сильное ядро (цена-тираж, срок, загрузка) не подкреплено доверием. Добавить блок доставки/оплаты, гарантию у кнопки, требования к макету с превью, FAQ и cross-sell.' },
+  { t: 'Разнобой контактов', s: 'h', fix: 'Минимум 4 разных телефона на разных страницах путают и снижают доверие. Свести к единому формату и основному номеру; на контактах — часы работы, карта, лица менеджеров.' },
+];
+
+function renderBott(){
+  const el = document.getElementById('t-bottlenecks');
+  el.innerHTML = `<div class="section-title">Узкие горлышки воронки</div>
+  <div class="section-sub">Агрегированные по всем страницам проблемы, отсортированные по влиянию на конверсию, с конкретным решением.</div>` +
+  BOTT.map(b=>`<div class="issue"><div class="issue-head"><div class="issue-title">${b.t}</div>${badge(b.s)}</div><p><strong>Решение:</strong> ${b.fix}</p></div>`).join('');
+}
+
+// ===== ТЗ =====
+const TODO = [
+  { h: 'Быстрые правки', when: '1–3 дня', items: [
+    { t: 'Обновить или снять истёкшие акции (дедлайн 31.12.2024), настроить актуальные даты', ef: 'Вернуть доверие' },
+    { t: 'Свести телефоны к единому формату и основному номеру на всех шаблонах', ef: 'Меньше путаницы' },
+    { t: 'Добавить хлебные крошки на категории и карточки', ef: 'Навигация + SEO' },
+    { t: 'В карточку товара — блок «Доставка и оплата» (сроки, стоимость, постоплата, безнал) и «Требования к макету»', ef: '↓ брак и возвраты' },
+    { t: 'Добавить H1 на страницы «О компании» и «Контакты»', ef: 'SEO + структура' },
+    { t: 'На «Контактах» — часы работы, карта, единый блок мессенджеров', ef: '↑ доверие' },
+  ]},
+  { h: 'Структурные изменения', when: '1–2 недели', items: [
+    { t: 'Фасетные фильтры + сортировка в каталоге (материал, размер, форма, цена)', ef: '↑ findability' },
+    { t: 'Раздел «Для бизнеса»: оплата по счёту с НДС, договор, форма расчёта тиража, менеджер', ef: '↑ B2B-заявки' },
+    { t: 'Блок отзывов с фото готовых изделий на карточках и категориях', ef: '↑ соцдоказательство' },
+    { t: 'Квиз «подберём сувенир под задачу/бюджет» как альтернатива подписке', ef: '↑ захват лидов' },
+    { t: 'CROSS_SELL «с этим заказывают» и FAQ на карточке товара', ef: '↑ средний чек' },
+  ]},
+  { h: 'Контент-задачи (участие клиента)', when: 'сбор материалов', items: [
+    { t: 'Фото производства, оборудования, команды, упаковки и готовых заказов', ef: 'для TRUST/PROOF' },
+    { t: 'Реальные кейсы корпоративных клиентов (что делали, тираж, фото) — с разрешения', ef: 'для раздела «Бизнесу»' },
+    { t: 'Тексты отзывов + фото работ от частных клиентов', ef: 'для соцдоказательства' },
+    { t: 'Условия для юрлиц: реквизиты для счёта, наличие НДС, прайс на тиражи', ef: 'для B2B-пути' },
+    { t: 'Короткое видео процесса печати', ef: '↑ доверие на карточке' },
+  ]},
+];
+
+function renderTodo(){
+  const el = document.getElementById('t-todo');
+  el.innerHTML = `<div class="section-title">ТЗ на улучшения</div>
+  <div class="section-sub">Разбито по горизонту внедрения. Начать с быстрых правок — они почти не стоят разработки, но снимают самые грубые сигналы недоверия.</div>` +
+  TODO.map(g=>`
+    <div class="todo-group">
+      <div class="tg-head"><h3>${g.h}</h3><span class="tg-when">${g.when}</span></div>
+      <ul class="steps">
+        ${g.items.map(it=>`<li><span>${it.t}</span><span class="ef">${it.ef}</span></li>`).join('')}
+      </ul>
+    </div>`).join('');
+}
+
+// ===== КОМПОНЕНТЫ =====
+const COMP = [
+  { tag: 'HERO', d: 'Первый экран: H1 под интент + что получите + 2 CTA (частнику и бизнесу).' },
+  { tag: 'PROOF', d: 'Полоса доверия 3–5 фактов под Hero: с 2005, сотни тысяч заказов, 1 день, доставка по РФ.' },
+  { tag: 'PORTFOLIO', d: 'Реальные работы с ценами и в контексте (готовое изделие), а не рендеры. «Хочу так же».' },
+  { tag: 'PRICING', d: 'Прозрачная цена «от» и таблица по тиражам — уже сильная сторона, держать на видном месте.' },
+  { tag: 'TRUST', d: 'Гарантия/перепечатка, отзывы, кейсы — ставить РЯДОМ с кнопкой заказа, не в подвал.' },
+  { tag: 'QUIZ', d: 'Подбор сувенира под задачу/бюджет: 3–5 вопросов + вариант «не знаю». Захват нерешившихся.' },
+  { tag: 'PROCESS', d: 'Этапы после заявки (макет → согласование → печать → доставка). Снимает страх первого шага.' },
+  { tag: 'FAQ', d: '6–8 вопросов, убивающих заявку: сроки к дате, требования к фото, оплата по счёту, возврат.' },
+  { tag: 'NEXT_STEP', d: 'Форма с правильными полями + что указать + SLA «ответим за 15 минут». Альтернатива подписке.' },
+  { tag: 'CROSS_SELL', d: '«С этим заказывают»: пазл + магниты + упаковка. Мягкий рост среднего чека.' },
+  { tag: 'IDENTIFY', d: 'Развилка «Частному покупателю / Бизнесу» — разные сценарии, формы и аргументы.' },
+];
+
+function renderComp(){
+  const el = document.getElementById('t-comp');
+  el.innerHTML = `<div class="section-title">Библиотека конверсионных компонентов</div>
+  <div class="section-sub">Стандартные блоки, которыми собираются эталонные страницы. Зелёным в аудите помечено то, что уже есть; красным — чего не хватает.</div>
+  <div class="incl-grid">
+    ${COMP.map(c=>`<div class="incl-card"><div class="ic-tag">${c.tag}</div><p>${c.d}</p></div>`).join('')}
+  </div>`;
+}
+
+// ===== Переключение вкладок =====
+const TABS = ['overview','pages','bottlenecks','todo','comp'];
+const RENDERED = {};
+const RENDERERS = { overview: renderOverview, pages: renderPages, bottlenecks: renderBott, todo: renderTodo, comp: renderComp };
+function ensure(id){ if(!RENDERED[id]){ RENDERERS[id](); RENDERED[id]=true; } }
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab;
+    ensure(id);
+    TABS.forEach(t=>document.getElementById('t-'+t).classList.toggle('hidden', t!==id));
+  };
+});
+ensure('overview');
+</script>
+</body>
+</html>
