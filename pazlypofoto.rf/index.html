@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO-аудит · пазлыпофото.рф</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #ffffff; --card: #ffffff; --panel: #faf7f2; --soft2: #f3f6f7; --border: #e7e2da;
+  --text: #202124; --muted: #68707a; --white: #1f1d1a;
+  --accent: #f6a21a; --accentD: #fff3dc;
+  --red: #b34035; --redD: #fee6e2; --orange: #9a6713; --orangeD: #fff3dc;
+  --blue: #275d91; --blueD: #e8f1ff; --grey: #4f5963; --greyD: #eef0f1;
+  --green: #2d6b57; --greenD: #e2efe9;
+  --cyan: #275d91; --cyanD: #e8f1ff; --teal: #2d6b57; --purple: #6940a5; --pink: #ad1a72;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--blue); }
+
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 28px 24px 0; }
+.brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1100px; margin: 0 auto 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.brand-logo { height: 32px; width: auto; max-width: 160px; object-fit: contain; display: block; }
+.brand-contact { text-align: right; line-height: 1.35; }
+.brand-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.brand-phone { font-size: 15px; color: var(--white); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+
+.hero { max-width: 1100px; margin: 0 auto 18px; padding: 28px 30px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, #fffaf1 0%, #ffffff 54%, #f6f9fa 100%); }
+.eyebrow { color: var(--orange); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.hero h1 { font-size: 34px; font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; }
+.hero .desc { font-size: 14px; color: #3b4046; margin-top: 12px; max-width: 760px; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.stats { display: flex; gap: 8px; }
+.stat { text-align: center; padding: 8px 16px; border-radius: 10px; }
+.stat .n { font-size: 20px; font-weight: 700; }
+.stat .l { font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto 6px; }
+.summary-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; background: var(--card); }
+.summary-card .label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.summary-card .value { font-size: 16px; font-weight: 700; color: var(--white); }
+.summary-card .value.small { font-size: 13px; font-weight: 600; line-height: 1.4; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 14px auto 0; overflow-x: auto; padding: 0 24px; }
+.tab { padding: 14px 14px; font-size: 14px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .15s; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--white); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .badge { font-size: 11px; color: var(--muted); background: var(--panel); padding: 1px 7px; border-radius: 20px; margin-left: 6px; font-weight: 500; }
+.tab.active .badge { background: var(--accentD); color: var(--orange); }
+
+.content { padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+.hidden { display: none !important; }
+.section-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: var(--white); }
+.section-sub { font-size: 13px; color: var(--muted); margin: -8px 0 20px; max-width: 760px; }
+
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.ov-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.ov-card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.ov-card p { font-size: 14px; line-height: 1.7; }
+.ov-card .job { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.finding { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 24px; }
+.finding h3 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.finding p { font-size: 14px; line-height: 1.8; }
+.finding p + p { margin-top: 10px; }
+
+.note { padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); margin: 12px 0 20px; font-size: 14px; line-height: 1.7; }
+.note p + p { margin-top: 9px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 20px; }
+.panel { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 16px 18px; }
+.panel .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+.panel ul { list-style: none; }
+.panel li { font-size: 13.5px; line-height: 1.55; padding: 6px 0 6px 18px; position: relative; border-bottom: 1px solid var(--border); }
+.panel li:last-child { border-bottom: none; }
+.panel li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+.panel.good li::before { color: var(--green); }
+.panel.bad li::before { color: var(--red); }
+
+.issue { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--card); margin-bottom: 10px; }
+.issue-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.issue-title { font-size: 15px; font-weight: 700; color: var(--white); }
+.issue p { font-size: 13.5px; line-height: 1.7; margin-bottom: 6px; }
+.issue p:last-child { margin-bottom: 0; }
+.issue p strong { color: var(--white); }
+
+.badge { display: inline-block; flex: 0 0 auto; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; white-space: nowrap; letter-spacing: .02em; }
+.badge.critical { background: var(--redD); color: var(--red); }
+.badge.important { background: var(--orangeD); color: var(--orange); }
+.badge.recommend { background: var(--blueD); color: var(--blue); }
+.badge.review { background: var(--greyD); color: var(--grey); }
+
+.problem { display: flex; gap: 12px; align-items: flex-start; padding: 11px 4px; border-bottom: 1px solid var(--border); }
+.problem .text { font-size: 14px; line-height: 1.6; }
+.sev { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; flex-shrink: 0; }
+.sev-c { color: var(--red); background: var(--redD); }
+.sev-h { color: var(--orange); background: var(--orangeD); }
+.sev-m { color: var(--blue); background: var(--blueD); }
+
+.finding-card { padding: 24px 4px; border-bottom: 1px solid var(--border); }
+.finding-card .fc-head { display: flex; align-items: baseline; gap: 12px; }
+.finding-card .fc-num { font-size: 22px; font-weight: 700; color: var(--border); min-width: 34px; }
+.finding-card .fc-title { font-size: 16px; font-weight: 700; color: var(--white); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 8px 46px; }
+.meta { font-size: 12px; color: var(--muted); }
+.meta b { color: var(--text); font-weight: 600; }
+.fc-body { margin-left: 46px; }
+.fc-shot { width: 100%; max-width: 720px; border: 1px solid var(--border); border-radius: 12px; margin: 6px 0 14px; display: block; }
+.fblock { margin-top: 14px; }
+.fblock-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.fblock p { font-size: 14px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.tag.has { background: var(--greenD); color: var(--green); }
+.tag.miss { background: var(--redD); color: var(--red); }
+.complist { list-style: none; }
+.complist li { font-size: 13.5px; color: var(--text); line-height: 1.6; padding: 5px 0 5px 18px; position: relative; }
+.complist li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.complist b { color: var(--white); }
+
+.todo-group { margin-bottom: 28px; }
+.todo-group .tg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.todo-group h3 { font-size: 16px; font-weight: 700; color: var(--white); }
+.todo-group .tg-when { font-size: 12px; color: var(--muted); }
+.steps { list-style: none; margin-top: 8px; }
+.steps li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
+.steps li:last-child { border-bottom: none; }
+.steps .ef { color: var(--green); font-weight: 600; white-space: nowrap; font-size: 12.5px; }
+
+.incl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.incl-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.incl-card .ic-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--orange); margin-bottom: 6px; }
+.incl-card p { font-size: 13px; line-height: 1.6; color: var(--text); }
+
+.contact-block { max-width: 1100px; margin: 32px auto 0; padding: 0 24px; }
+.contact-inner { border: 1px solid var(--border); border-radius: 14px; background: var(--soft2); padding: 16px 18px; }
+.contact-inner .cb-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.contact-inner p { font-size: 14px; line-height: 1.6; }
+
+.footer { max-width: 1100px; margin: 32px auto 0; padding: 20px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.footer a { color: var(--white); font-weight: 600; text-decoration: none; }
+.disclaimer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .header-row { flex-direction: column; }
+  .brand-bar { flex-direction: column; align-items: flex-start; }
+  .brand-contact { text-align: left; }
+  .hero { padding: 22px; } .hero h1 { font-size: 25px; }
+  .two-col { grid-template-columns: 1fr; }
+  .meta-row, .fc-body { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand-bar">
+    <img class="brand-logo" src="data:image/webp;base64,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" alt="addu.ru — интернет-технологии" />
+    <div class="brand-contact">
+      <div class="brand-label">Аудит подготовило агентство</div>
+      <a class="brand-phone" href="tel:+74951503200">+7 (495) 150-32-00</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">CRO-аудит лендинга пазлов по фото</div>
+        <h1>пазлыпофото.рф</h1>
+        <div class="desc">Одностраничный лендинг: пазлы по фото на заказ за 1 день с оплатой при получении · 6 видов (картон, магнит, дерево, акрил, ПВХ, резина) · подарки, детям, корпоративам · доставка по РФ, офис в Москве · 15+ лет, 500 000 заказов · разобрали 8 ключевых блоков воронки · 22 июня 2026</div>
+      </div>
+      <div class="stats">
+        <div class="stat" style="background:var(--redD)"><div class="n" style="color:var(--red)">3</div><div class="l" style="color:var(--red)">КРИТ</div></div>
+        <div class="stat" style="background:var(--orangeD)"><div class="n" style="color:var(--orange)">6</div><div class="l" style="color:var(--orange)">ВАЖНО</div></div>
+        <div class="stat" style="background:var(--blueD)"><div class="n" style="color:var(--blue)">5</div><div class="l" style="color:var(--blue)">СТОИТ</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="label">Статус</div><div class="value small">Сильный лендинг с прямым заказом и оплатой при получении, но без процесса, FAQ и B2B-конкретики</div></div>
+    <div class="summary-card"><div class="label">Что это значит</div><div class="value small">Оффер и форма заказа сильные, но возражения не сняты (что после заявки, какое фото, доставка), а оптовый сегмент провален</div></div>
+    <div class="summary-card"><div class="label">Объём работ</div><div class="value small">14 находок · 6 быстрых правок (1–3 дня) + структурный блок</div></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Обзор</button>
+  <button class="tab" data-tab="pages">Аудит блоков <span class="badge">8</span></button>
+  <button class="tab" data-tab="bottlenecks">Узкие горлышки <span class="badge">6</span></button>
+  <button class="tab" data-tab="todo">ТЗ на улучшения</button>
+  <button class="tab" data-tab="comp">Компоненты</button>
+</div>
+
+<div class="content" id="t-overview"></div>
+<div class="content hidden" id="t-pages"></div>
+<div class="content hidden" id="t-bottlenecks"></div>
+<div class="content hidden" id="t-todo"></div>
+<div class="content hidden" id="t-comp"></div>
+
+<section class="contact-block">
+  <div class="contact-inner">
+    <div class="cb-label">Контакт по проекту</div>
+    <p>
+      <strong>Иван Меньшов</strong><br>
+      Исполнительный директор интернет-агентства Addu.ru<br>
+      Телефон: <a href="tel:+74951503200">+7 (495) 150-32-00</a><br>
+      Email: <a href="mailto:sales@addu.ru">sales@addu.ru</a>
+    </p>
+  </div>
+</section>
+
+<div class="footer">
+  <span>Addu · аудит и доработка сайтов · <a href="https://addu.ru" target="_blank">addu.ru</a></span>
+  <span style="margin-left:auto"><a href="tel:+74951503200">+7 (495) 150-32-00</a></span>
+</div>
+<div class="disclaimer">Аудит подготовлен по открытой части лендинга пазлыпофото.рф (и страницы /оптом) без доступа к системам аналитики, CRM и данным о реальной конверсии. Оценки приоритетов — экспертные, на основе типовых паттернов поведения покупателей подарков и фотопродукции. Скриншоты — живые снимки страниц на дату аудита (сервис thum.io). Перед внедрением структурных изменений рекомендуем сверять гипотезы с веб-аналитикой и A/B-тестами.</div>
+
+<script>
+function sevTag(l){ const m={c:['sev-c','КРИТ'],h:['sev-h','ВАЖНО'],m:['sev-m','СТОИТ'],r:['sev-r','ПРОВЕРИТЬ']}; const [c,t]=m[l]||['','—']; return `<span class="sev ${c}">${t}</span>`; }
+function badge(l){ const m={c:['critical','Критично'],h:['important','Важно'],m:['recommend','Рекомендуется'],r:['review','Требует проверки']}; const [c,t]=m[l]||['review','—']; return `<span class="badge ${c}">${t}</span>`; }
+// Кириллический домен — для thum.io используем punycode-хост и percent-encoded путь.
+function shot(path){ return 'https://image.thum.io/get/width/1000/crop/780/noanimate/https://xn--80aommaabd3as8e.xn--p1ai'+path; }
+
+// ===== ОБЗОР =====
+const SEGMENTS = [
+  { who: 'Подарок с личным фото (главный)', job: 'Сделать тёплый персональный подарок из своего фото к дате — и успеть к сроку.', need: 'Примеры «было → стало», отзывы, явный срок и доставка, как заказать, оплата при получении (есть!).' },
+  { who: 'Родитель — детский пазл', job: 'Безопасный развивающий пазл по фото для ребёнка.', need: 'ЕАС-безопасность (есть!), подбор размера/сложности под возраст, фото качества.' },
+  { who: 'Премиум-подарок', job: 'Эффектный дорогой подарок: дерево, акрил, багет.', need: 'Фото премиум-материалов и рам, упаковка, гарантия качества, примеры.' },
+  { who: 'Корпоратив / опт', job: 'Тираж брендированных пазлов к мероприятию или сотрудникам.', need: 'Цены по тиражам, безнал/НДС, договор, сроки, мин. заказ, кейсы — сейчас этого на /оптом нет.' },
+];
+
+function renderOverview(){
+  const el = document.getElementById('t-overview');
+  el.innerHTML = `
+  <div class="note">
+    <p><b>пазлыпофото.рф</b> — одностраничный лендинг того же оператора, что и сеть печати/пазлов, заточенный строго под один продукт: <b>пазлы по фото на заказ</b>. По фундаменту конверсии это самый сильный из трёх сайтов: мощный H1 (<i>«Сделаем красивый пазл по фото за 1 день с оплатой при получении!»</i> — интент + выгода + снятие риска), <b>прямой заказ прямо на странице</b> (загрузка фото до 64 МБ + тип + размер + телефон), таблица цен по 6 видам, 5 отзывов с фото, галерея «Наши работы», ЕАС-безопасность для детей, опыт 15+ лет и 500 000 заказов.</p>
+    <p>Чего не хватает — это «достройки» вокруг сильного оффера. Нет блока <b>«как мы работаем»</b> и <b>FAQ</b>: на лендинге, где человек загружает личное фото и платит при получении, отсутствие шагов процесса и ответов на типовые вопросы оставляет тревогу. Нет <b>требований к фото</b> — риск брака и возвратов. Доставка описана без сроков и стоимости. А отдельная <b>оптовая страница /оптом</b> — сплошные эмоции («лучшие цены на рынке») без единой B2B-конкретики: ни цен, ни тиражей, ни НДС, ни договора.</p>
+  </div>
+
+  <div class="finding">
+    <h3>Главная находка: сильный оффер без «обвязки» доверия и B2B</h3>
+    <p>Лендинг хорошо ловит горячий спрос «пазл по фото» и быстро ведёт к заявке. Но конверсию режут не оффер, а пробелы вокруг него: покупатель не видит, что будет после нажатия кнопки, какое фото подойдёт и когда он получит заказ. А корпоративный клиент — самый маржинальный — упирается в страницу без цифр и условий.</p>
+    <p>Три рычага роста без редизайна: <b>(1)</b> снять возражения — блок «как мы работаем» + FAQ + требования к фото у формы; <b>(2)</b> прояснить доставку (сроки, стоимость) и гарантию качества; <b>(3)</b> наполнить /оптом конкретикой (цены по тиражам, НДС, договор, сроки, кейсы).</p>
+  </div>
+
+  <div class="section-title">Сегменты аудитории (AJTBD)</div>
+  <div class="section-sub">Кто приходит, какую задачу решает и что ему нужно показать, чтобы он оставил заявку.</div>
+  <div class="overview-grid">
+    ${SEGMENTS.map(s=>`<div class="ov-card"><div class="label">${s.who}</div><p><b>Задача:</b> ${s.job}</p><p class="job"><b>Что нужно показать:</b> ${s.need}</p></div>`).join('')}
+  </div>
+
+  <div class="section-title">Сильные и слабые стороны</div>
+  <div class="two-col">
+    <div class="panel good">
+      <div class="label">Что уже работает</div>
+      <ul>
+        <li>Сильный H1: интент + выгода + снятие риска («за 1 день, оплата при получении»)</li>
+        <li>Прямой заказ на странице: загрузка фото (до 64 МБ) + тип + размер + телефон</li>
+        <li>Оплата при получении без предоплаты — сильное снятие риска</li>
+        <li>Цены по 6 типам с размерами и числом элементов</li>
+        <li>5 развёрнутых отзывов с фото + галерея «Наши работы» со стилями</li>
+        <li>ЕАС-безопасность для детей 3+, опыт 15+ лет / 500 000 заказов</li>
+      </ul>
+    </div>
+    <div class="panel bad">
+      <div class="label">Что тормозит конверсию</div>
+      <ul>
+        <li>Нет блока «как мы работаем» и FAQ — возражения не сняты</li>
+        <li>Нет требований к фото при загрузке (риск брака и возвратов)</li>
+        <li>Доставка без сроков и стоимости</li>
+        <li>Форма только с телефоном, без «что будет после заявки»</li>
+        <li>Оптовая страница — эмоции без цен, НДС, договора и сроков</li>
+        <li>Доверие неглубокое: нет гарантии-перепечатки, фото производства, кейсов</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+// ===== АУДИТ БЛОКОВ =====
+const PAGES = [
+  {
+    name: 'Первый экран (оффер)', url: '/ · #top', type: 'HERO', shot: '/',
+    has: ['Сильный H1','CTA «Заказать фотопазл»','Оплата при получении','6 видов'],
+    miss: ['Сегментная развилка','Быстрый путь через мессенджер','Липкий CTA при скролле'],
+    now: 'H1 «Сделаем красивый пазл по фото за 1 день с оплатой при получении!». CTA «Заказать фотопазл», «Заказать пазл», «Заказать пазл в багете». УТП: 1 день, оплата при получении, коробка в комплекте, ЕАС.',
+    problems: [
+      { t: 'Нет сегментной развилки (подарок / детям / премиум / корпоратив) — разные смыслы слиты в один поток, каждый сегмент видит «не совсем про себя».', s: 'm' },
+      { t: 'Не оформлен быстрый путь через мессенджер («пришлите фото в WhatsApp — посчитаем за 15 минут») как лёгкая альтернатива форме.', s: 'm' },
+    ],
+    better: [
+      'Усилить подзаголовок выгодами под сегменты; <b>развилка IDENTIFY</b>: подарок / детям / премиум / оптом',
+      'Явный <b>быстрый путь</b> «фото в мессенджер → расчёт за 15 минут»',
+      'Липкая шапка с телефоном и кнопкой заказа при скролле',
+    ],
+  },
+  {
+    name: 'Блок цен', url: '/ · #price', type: 'PRICING', shot: null,
+    has: ['Таблица 6 видов','Размеры','Число элементов','Диапазон цен'],
+    miss: ['Калькулятор / живой расчёт','«Что влияет на цену»','Подсказка размера под повод'],
+    now: '6 типов: картон 300–3600 ₽, магнит 400–3400 ₽, дерево 1400–24 000 ₽, резина 450–3000 ₽, стекло/акрил 1700–27 000 ₽ — с размерами и числом элементов.',
+    problems: [
+      { t: 'CTA «Рассчитать стоимость» зовёт несколько раз, но онлайн-калькулятора нет — ожидание не совпадает с результатом (ведёт к менеджеру).', s: 'h' },
+      { t: 'Нет подсказки «что влияет на цену» и рекомендации размера под повод/бюджет — выбор остаётся на самом покупателе.', s: 'm' },
+    ],
+    better: [
+      '<b>Онлайн-калькулятор</b> (тип × размер → цена) прямо в форме заказа',
+      'Блок «что влияет на цену» и <b>подсказка размера</b> под повод (на стол, на стену, в подарок ребёнку)',
+    ],
+  },
+  {
+    name: 'Форма заказа', url: '/ · #order', type: 'NEXT_STEP', shot: null,
+    has: ['Загрузка фото (до 64 МБ)','Тип','Размер','Телефон','Fallback на почту'],
+    miss: ['Требования к фото','Имя / выбор мессенджера','«Что после заявки» / SLA','Согласие'],
+    now: 'Форма: тип пазла, размер, загрузка фото (до 64 МБ), телефон; кнопка «Заказать пазл»; подсказка прислать фото на почту при проблемах с загрузкой.',
+    problems: [
+      { t: 'Нет требований к качеству фото (разрешение/DPI) и предупреждения — прямой риск брака и возвратов (особенно на больших и деревянных форматах) и тормоз для неуверенных.', s: 'c' },
+      { t: 'В полях только телефон; нет имени, выбора мессенджера и микротекста «что будет после заявки» — повышает тревогу и недозвоны.', s: 'h' },
+    ],
+    better: [
+      '<b>Блок требований к фото</b> + индикатор «хватит ли качества» под выбранный размер',
+      'Добавить <b>имя</b> и выбор способа связи (звонок / мессенджер)',
+      'Микротекст <b>«что будет после заявки»</b> + SLA «перезвоним за 15 минут»; согласие на обработку данных',
+    ],
+  },
+  {
+    name: 'Отзывы', url: '/ · #otz', type: 'PROOF', shot: null,
+    has: ['5 развёрнутых отзывов','Фото у отзывов'],
+    miss: ['Агрегированный рейтинг','Даты / верификация','Больше отзывов','Вынос к форме'],
+    now: '5 развёрнутых отзывов клиентов с фото и текстом о положительном опыте.',
+    problems: [
+      { t: '5 отзывов для 500 000 заказов — тонко; нет агрегированного рейтинга, дат и признаков верификации.', s: 'm' },
+    ],
+    better: [
+      'Больше отзывов с фото готовых пазлов; <b>агрегированный рейтинг</b> «X.X · N»; даты',
+      'Вынести 1–2 отзыва прямо к форме заказа (в момент решения)',
+    ],
+  },
+  {
+    name: 'Наши работы', url: '/ · #work', type: 'PORTFOLIO', shot: null,
+    has: ['Галерея примеров','Стили (коллаж, диджитал-арт, живопись, гранж, шарж)'],
+    miss: ['Подписи-контекст','«Было → стало»','CTA «хочу так же»'],
+    now: 'Галерея работ и стили дизайн-оформления фото для пазла.',
+    problems: [
+      { t: 'Работы без контекста (повод, размер, материал) и без пар «было → стало» — не показывают путь от обычного фото к результату.', s: 'm' },
+    ],
+    better: [
+      'Подписи к работам (повод / размер / материал) и пары <b>«было → стало»</b>',
+      'CTA на каждом примере «<b>хочу так же — загрузить фото</b>»',
+    ],
+  },
+  {
+    name: 'Доверие и гарантии', url: '/ · #trust', type: 'TRUST', shot: null,
+    has: ['Оплата при получении','ЕАС','15+ лет / 500k','Коробка в комплекте'],
+    miss: ['Блок «как мы работаем»','FAQ','Гарантия / перепечатка','Фото производства'],
+    now: 'Оплата при получении, соответствие ЕАС (дети 3+), опыт 15+ лет / 500 000 заказов, коробка с изображением в комплекте.',
+    problems: [
+      { t: 'Нет блока «как мы работаем» (этапы после заявки) — на лендинге с личным фото и оплатой при получении это ключевой снижатель тревоги.', s: 'c' },
+      { t: 'Нет FAQ (какое фото подойдёт, успеют ли к дате, доставка, возврат) — частые возражения не сняты и убивают часть заявок.', s: 'h' },
+      { t: 'Нет явной гарантии качества/перепечатки и доказательств производства (фото цеха/команды).', s: 'h' },
+    ],
+    better: [
+      '<b>PROCESS</b> из 4–5 шагов с SLA: заявка → макет → согласование → печать за 1 день → доставка',
+      '<b>FAQ</b> 6–8 вопросов, снимающих главные возражения',
+      'Явная <b>гарантия</b> «перепечатаем при браке» + фото/видео производства',
+    ],
+  },
+  {
+    name: 'Доставка', url: '/ · #contacts', type: 'Снятие рисков', shot: null,
+    has: ['«По России с отслеживанием»','Самовывоз из офиса'],
+    miss: ['Сроки','Стоимость','Способы (курьер/ПВЗ/почта)','Бесплатно от суммы'],
+    now: 'Доставка по России с отслеживанием, самовывоз из офиса (Москва, 2-я Институтская 6 стр11; будни 10–19).',
+    problems: [
+      { t: 'Нет сроков и стоимости доставки; «за 1 день» относится к изготовлению, а не к доставке — возникает путаница «когда я получу».', s: 'h' },
+    ],
+    better: [
+      'Явные <b>сроки изготовления и доставки</b>, стоимость и способы (курьер / ПВЗ / почта)',
+      'Ориентир по городу и условие <b>бесплатной доставки</b> от суммы',
+    ],
+  },
+  {
+    name: 'Оптовая страница', url: '/оптом', type: 'B2B / опт', shot: '/%D0%BE%D0%BF%D1%82%D0%BE%D0%BC',
+    has: ['Позиционирование «корпоративный подарок»','Материалы','Упаковка','Логотипы клиентов'],
+    miss: ['Цены / тиражи','НДС / безнал','Договор','Сроки','Мин. заказ','Кейсы'],
+    now: 'H1 «Изготовим корпоративные пазлы под ваш бренд». Материалы (картон, дерево, ПВХ, акрил, магнит), виды упаковки, логотипы клиентов, CTA «Рассчитать стоимость / заказ». Конкретики (цены, тиражи, НДС, договор, сроки, мин. заказ) нет.',
+    problems: [
+      { t: 'Самый маржинальный сегмент получает эмоции и «лучшие цены на рынке» без единой конкретики: ни тиражей, ни цен, ни НДС/безнала, ни договора, ни сроков, ни мин. заказа.', s: 'c' },
+      { t: 'Логотипы клиентов без кейсов (что делали, тираж, фото результата) — доверие не раскрыто.', s: 'h' },
+    ],
+    better: [
+      'Ориентиры <b>цен по тиражам и материалам</b>; явно <b>безнал / НДС / договор</b>; сроки и мин. заказ',
+      '<b>Кейсы</b> с фото и тиражом вместо голых логотипов',
+      'Форма <b>B2B-расчёта</b> с нужными полями (компания, тираж, дедлайн)',
+    ],
+  },
+];
+
+function renderPages(){
+  const el = document.getElementById('t-pages');
+  el.innerHTML = `<div class="section-title">Аудит ключевых блоков лендинга</div>
+  <div class="section-sub">Сайт — одностраничный лендинг + страница /оптом. Разбираем по блокам: что блок делает для посетителя, где теряется конверсия и как достроить под библиотеку компонентов.</div>` +
+  PAGES.map((p,i)=>`
+   <div class="finding-card">
+     <div class="fc-head"><span class="fc-num">${String(i+1).padStart(2,'0')}</span><span class="fc-title">${p.name}</span></div>
+     <div class="meta-row"><span class="meta"><b>Где:</b> <span class="mono">${p.url}</span></span><span class="meta"><b>Тип:</b> ${p.type}</span></div>
+     <div class="fc-body">
+       ${p.shot?`<img class="fc-shot" loading="lazy" src="${shot(p.shot)}" alt="Скриншот: ${p.name}">`:''}
+       <div class="fblock"><div class="fblock-label">Блоки сейчас</div>
+         <div class="tags">${p.has.map(t=>`<span class="tag has">${t}</span>`).join('')}${p.miss.map(t=>`<span class="tag miss">нет: ${t}</span>`).join('')}</div>
+       </div>
+       <div class="fblock"><div class="fblock-label">Как сейчас</div><p>${p.now}</p></div>
+       <div class="fblock"><div class="fblock-label">Почему может не конвертить</div>
+         ${p.problems.map(pr=>`<div class="problem"><div class="text">${pr.t}</div>${sevTag(pr.s)}</div>`).join('')}
+       </div>
+       <div class="fblock"><div class="fblock-label">Как достроить</div><ul class="complist">${p.better.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+     </div>
+   </div>`).join('');
+}
+
+// ===== УЗКИЕ ГОРЛЫШКИ =====
+const BOTT = [
+  { t: 'Возражения не сняты: нет процесса и FAQ', s: 'c', fix: 'На лендинге с загрузкой личного фото и оплатой при получении нет блока «как мы работаем» и FAQ — человек не понимает, что будет после заявки и какое фото подойдёт. Добавить PROCESS из 4–5 шагов с SLA и FAQ из 6–8 вопросов.' },
+  { t: 'Нет требований к фото', s: 'c', fix: 'Форма принимает загрузку, но не объясняет требования к качеству — это ведёт к браку, переделкам и возвратам, а неуверенных тормозит. Добавить блок требований и индикатор «хватит ли качества» под выбранный размер.' },
+  { t: 'Оптовая страница без B2B-конкретики', s: 'c', fix: 'Самый маржинальный сегмент видит эмоции и «лучшие цены» без цифр. Наполнить /оптом: ориентиры цен по тиражам, безнал/НДС, договор, сроки, мин. заказ, кейсы с фото; форма B2B-расчёта.' },
+  { t: 'Доставка без сроков и стоимости', s: 'h', fix: '«По России с отслеживанием» без конкретики; «за 1 день» путают с доставкой. Указать сроки изготовления и доставки, стоимость и способы, условие бесплатной доставки.' },
+  { t: 'Форма и «рассчитать» недокручены', s: 'h', fix: 'Только телефон в полях, нет «что после заявки», а CTA «Рассчитать стоимость» не даёт расчёта. Добавить онлайн-калькулятор, поле имени и выбор мессенджера, микротекст и SLA.' },
+  { t: 'Доверие неглубокое', s: 'h', fix: 'Нет гарантии-перепечатки, мало отзывов без рейтинга, нет фото производства и кейсов. Добавить явную гарантию, расширить отзывы с рейтингом, показать производство и корпоративные кейсы.' },
+];
+
+function renderBott(){
+  const el = document.getElementById('t-bottlenecks');
+  el.innerHTML = `<div class="section-title">Узкие горлышки воронки</div>
+  <div class="section-sub">Агрегированные по всем блокам проблемы, отсортированные по влиянию на конверсию, с конкретным решением.</div>` +
+  BOTT.map(b=>`<div class="issue"><div class="issue-head"><div class="issue-title">${b.t}</div>${badge(b.s)}</div><p><strong>Решение:</strong> ${b.fix}</p></div>`).join('');
+}
+
+// ===== ТЗ =====
+const TODO = [
+  { h: 'Быстрые правки', when: '1–3 дня', items: [
+    { t: 'Добавить блок «Как мы работаем» (4–5 шагов с SLA) и FAQ (6–8 вопросов)', ef: '↓ тревога' },
+    { t: 'Добавить требования к фото у формы + подсказку по качеству', ef: '↓ брак и возвраты' },
+    { t: 'Расписать доставку: сроки изготовления и доставки, стоимость, способы', ef: 'снять «когда получу»' },
+    { t: 'В форму: имя + выбор мессенджера + микротекст «что после заявки» + SLA', ef: '↑ конверсия формы' },
+    { t: 'Добавить явную гарантию «перепечатаем при браке»', ef: '↑ доверие' },
+    { t: 'На /оптом: ориентиры цен по тиражам, явно безнал/НДС/договор, сроки, мин. заказ', ef: '↑ B2B-заявки' },
+  ]},
+  { h: 'Структурные изменения', when: '1–2 недели', items: [
+    { t: 'Онлайн-калькулятор цены (тип × размер → цена) прямо у формы', ef: '↑ заявки' },
+    { t: 'Сегментная развилка на лендинге (подарок / детям / премиум / корпоратив)', ef: '↑ релевантность' },
+    { t: 'Расширить отзывы: рейтинг, даты, больше карточек с фото; вынести к форме', ef: '↑ соцдоказательство' },
+    { t: '«Наши работы» с подписями и парами «было → стало», CTA «хочу так же»', ef: '↑ вовлечение' },
+    { t: 'Кейсы для /оптом (что делали, тираж, фото) вместо голых логотипов', ef: '↑ доверие B2B' },
+  ]},
+  { h: 'Контент-задачи (участие клиента)', when: 'сбор материалов', items: [
+    { t: 'Тексты FAQ, описание процесса и гарантии', ef: 'для блоков доверия' },
+    { t: 'Требования к фото (мин. разрешение по размерам)', ef: 'для формы' },
+    { t: 'Условия доставки (сроки/стоимость) и опта (НДС, мин. тираж, прайс)', ef: 'для доставки и /оптом' },
+    { t: 'Больше отзывов с фото готовых пазлов; кейсы корпоративных заказов', ef: '↑ доверие' },
+    { t: 'Фото и короткое видео производства и команды', ef: 'для TRUST' },
+  ]},
+];
+
+function renderTodo(){
+  const el = document.getElementById('t-todo');
+  el.innerHTML = `<div class="section-title">ТЗ на улучшения</div>
+  <div class="section-sub">Разбито по горизонту внедрения. Оффер уже сильный — начать стоит с «обвязки» доверия (процесс, FAQ, требования к фото): это дёшево и снимает главные возражения.</div>` +
+  TODO.map(g=>`
+    <div class="todo-group">
+      <div class="tg-head"><h3>${g.h}</h3><span class="tg-when">${g.when}</span></div>
+      <ul class="steps">
+        ${g.items.map(it=>`<li><span>${it.t}</span><span class="ef">${it.ef}</span></li>`).join('')}
+      </ul>
+    </div>`).join('');
+}
+
+// ===== КОМПОНЕНТЫ =====
+const COMP = [
+  { tag: 'HERO', d: 'Сильный H1 уже есть (интент + выгода + снятие риска). Усилить подзаголовком под сегменты.' },
+  { tag: 'PROOF', d: 'Полоса доверия: 15+ лет, 500 000 заказов, ЕАС, оплата при получении, рейтинг по N отзывам.' },
+  { tag: 'PRICING', d: 'Таблица по 6 видам есть. Достроить онлайн-калькулятором (тип × размер → цена) у формы.' },
+  { tag: 'NEXT_STEP', d: 'Форма с загрузкой фото — сильно. Добавить имя, выбор мессенджера, «что после заявки», SLA.' },
+  { tag: 'PROCESS', d: 'Этапы после заявки: макет → согласование → печать за 1 день → доставка. Снимает страх первого шага.' },
+  { tag: 'FAQ', d: '6–8 вопросов, убивающих заявку: какое фото подойдёт, успеете ли к дате, доставка, возврат.' },
+  { tag: 'TRUST', d: 'Гарантия «перепечатаем при браке», фото производства, отзывы с фото — рядом с формой.' },
+  { tag: 'PORTFOLIO', d: '«Наши работы» есть. Добавить контекст (повод/размер) и пары «было → стало».' },
+  { tag: 'IDENTIFY', d: 'Развилка «подарок / детям / премиум / оптом» — каждый сегмент видит «про себя».' },
+  { tag: 'QUIZ', d: 'Подбор размера/типа под повод и бюджет: 3–5 вопросов + вариант «не знаю».' },
+  { tag: 'CROSS_SELL', d: 'Оформление в багет, упаковка-премиум, второй пазл со скидкой — рост среднего чека.' },
+];
+
+function renderComp(){
+  const el = document.getElementById('t-comp');
+  el.innerHTML = `<div class="section-title">Библиотека конверсионных компонентов</div>
+  <div class="section-sub">Стандартные блоки, которыми собираются эталонные страницы. Зелёным в аудите помечено то, что уже есть; красным — чего не хватает.</div>
+  <div class="incl-grid">
+    ${COMP.map(c=>`<div class="incl-card"><div class="ic-tag">${c.tag}</div><p>${c.d}</p></div>`).join('')}
+  </div>`;
+}
+
+// ===== Переключение вкладок =====
+const TABS = ['overview','pages','bottlenecks','todo','comp'];
+const RENDERED = {};
+const RENDERERS = { overview: renderOverview, pages: renderPages, bottlenecks: renderBott, todo: renderTodo, comp: renderComp };
+function ensure(id){ if(!RENDERED[id]){ RENDERERS[id](); RENDERED[id]=true; } }
+
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab;
+    ensure(id);
+    TABS.forEach(t=>document.getElementById('t-'+t).classList.toggle('hidden', t!==id));
+  };
+});
+ensure('overview');
+</script>
+</body>
+</html>
