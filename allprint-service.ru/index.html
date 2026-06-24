@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRO-аудит · allprint-service.ru</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root {
+  --bg: #ffffff; --card: #ffffff; --panel: #faf7f2; --soft2: #f3f6f7; --border: #e7e2da;
+  --text: #202124; --muted: #68707a; --white: #1f1d1a;
+  --accent: #f6a21a; --accentD: #fff3dc;
+  --red: #b34035; --redD: #fee6e2; --orange: #9a6713; --orangeD: #fff3dc;
+  --blue: #275d91; --blueD: #e8f1ff; --grey: #4f5963; --greyD: #eef0f1;
+  --green: #2d6b57; --greenD: #e2efe9;
+  --cyan: #275d91; --cyanD: #e8f1ff; --teal: #2d6b57; --purple: #6940a5; --pink: #ad1a72;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+a { color: var(--blue); }
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 28px 24px 0; }
+.brand-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1100px; margin: 0 auto 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.brand-logo { height: 32px; width: auto; max-width: 160px; object-fit: contain; display: block; }
+.brand-contact { text-align: right; line-height: 1.35; }
+.brand-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.brand-phone { font-size: 15px; color: var(--white); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.hero { max-width: 1100px; margin: 0 auto 18px; padding: 28px 30px; border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(135deg, #fffaf1 0%, #ffffff 54%, #f6f9fa 100%); }
+.eyebrow { color: var(--orange); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.hero h1 { font-size: 34px; font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; max-width: 720px; }
+.hero .desc { font-size: 14px; color: #3b4046; margin-top: 12px; max-width: 760px; }
+.header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+.stats { display: flex; gap: 8px; }
+.stat { text-align: center; padding: 8px 16px; border-radius: 10px; }
+.stat .n { font-size: 20px; font-weight: 700; }
+.stat .l { font-size: 9px; font-weight: 600; letter-spacing: .06em; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 1100px; margin: 0 auto 6px; }
+.summary-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 15px; background: var(--card); }
+.summary-card .label { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.summary-card .value { font-size: 16px; font-weight: 700; color: var(--white); }
+.summary-card .value.small { font-size: 13px; font-weight: 600; line-height: 1.4; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); max-width: 1100px; margin: 14px auto 0; overflow-x: auto; padding: 0 24px; }
+.tab { padding: 14px 14px; font-size: 14px; font-weight: 500; color: var(--muted); background: none; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all .15s; margin-bottom: -1px; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--white); border-bottom-color: var(--accent); font-weight: 600; }
+.tab .badge { font-size: 11px; color: var(--muted); background: var(--panel); padding: 1px 7px; border-radius: 20px; margin-left: 6px; font-weight: 500; }
+.tab.active .badge { background: var(--accentD); color: var(--orange); }
+.content { padding: 28px 24px; max-width: 1100px; margin: 0 auto; }
+.hidden { display: none !important; }
+.section-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; color: var(--white); }
+.section-sub { font-size: 13px; color: var(--muted); margin: -8px 0 20px; max-width: 760px; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.ov-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.ov-card .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.ov-card p { font-size: 14px; line-height: 1.7; }
+.ov-card .job { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.finding { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 22px 24px; margin-bottom: 24px; }
+.finding h3 { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+.finding p { font-size: 14px; line-height: 1.8; }
+.finding p + p { margin-top: 10px; }
+.note { padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--border); margin: 12px 0 20px; font-size: 14px; line-height: 1.7; }
+.note p + p { margin-top: 9px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 20px; }
+.panel { border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 16px 18px; }
+.panel .label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+.panel ul { list-style: none; }
+.panel li { font-size: 13.5px; line-height: 1.55; padding: 6px 0 6px 18px; position: relative; border-bottom: 1px solid var(--border); }
+.panel li:last-child { border-bottom: none; }
+.panel li::before { content: '·'; position: absolute; left: 4px; font-weight: 700; }
+.panel.good li::before { color: var(--green); }
+.panel.bad li::before { color: var(--red); }
+.issue { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--card); margin-bottom: 10px; }
+.issue-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.issue-title { font-size: 15px; font-weight: 700; color: var(--white); }
+.issue p { font-size: 13.5px; line-height: 1.7; margin-bottom: 6px; }
+.issue p:last-child { margin-bottom: 0; }
+.issue p strong { color: var(--white); }
+.badge { display: inline-block; flex: 0 0 auto; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; white-space: nowrap; letter-spacing: .02em; }
+.badge.critical { background: var(--redD); color: var(--red); }
+.badge.important { background: var(--orangeD); color: var(--orange); }
+.badge.recommend { background: var(--blueD); color: var(--blue); }
+.badge.review { background: var(--greyD); color: var(--grey); }
+.problem { display: flex; gap: 12px; align-items: flex-start; padding: 11px 4px; border-bottom: 1px solid var(--border); }
+.problem .text { font-size: 14px; line-height: 1.6; }
+.sev { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .04em; white-space: nowrap; flex-shrink: 0; }
+.sev-c { color: var(--red); background: var(--redD); }
+.sev-h { color: var(--orange); background: var(--orangeD); }
+.sev-m { color: var(--blue); background: var(--blueD); }
+.finding-card { padding: 24px 4px; border-bottom: 1px solid var(--border); }
+.finding-card .fc-head { display: flex; align-items: baseline; gap: 12px; }
+.finding-card .fc-num { font-size: 22px; font-weight: 700; color: var(--border); min-width: 34px; }
+.finding-card .fc-title { font-size: 16px; font-weight: 700; color: var(--white); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 8px 46px; }
+.meta { font-size: 12px; color: var(--muted); }
+.meta b { color: var(--text); font-weight: 600; }
+.fc-body { margin-left: 46px; }
+.fc-shot { width: 100%; max-width: 720px; border: 1px solid var(--border); border-radius: 12px; margin: 6px 0 14px; display: block; }
+.fblock { margin-top: 14px; }
+.fblock-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.fblock p { font-size: 14px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.tag.has { background: var(--greenD); color: var(--green); }
+.tag.miss { background: var(--redD); color: var(--red); }
+.complist { list-style: none; }
+.complist li { font-size: 13.5px; color: var(--text); line-height: 1.6; padding: 5px 0 5px 18px; position: relative; }
+.complist li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.complist b { color: var(--white); }
+.todo-group { margin-bottom: 28px; }
+.todo-group .tg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.todo-group h3 { font-size: 16px; font-weight: 700; color: var(--white); }
+.todo-group .tg-when { font-size: 12px; color: var(--muted); }
+.steps { list-style: none; margin-top: 8px; }
+.steps li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 4px; border-bottom: 1px solid var(--border); font-size: 13.5px; line-height: 1.55; }
+.steps li:last-child { border-bottom: none; }
+.steps .ef { color: var(--green); font-weight: 600; white-space: nowrap; font-size: 12.5px; }
+.incl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.incl-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.incl-card .ic-tag { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--orange); margin-bottom: 6px; }
+.incl-card p { font-size: 13px; line-height: 1.6; color: var(--text); }
+.contact-block { max-width: 1100px; margin: 32px auto 0; padding: 0 24px; }
+.contact-inner { border: 1px solid var(--border); border-radius: 14px; background: var(--soft2); padding: 16px 18px; }
+.contact-inner .cb-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.contact-inner p { font-size: 14px; line-height: 1.6; }
+.footer { max-width: 1100px; margin: 32px auto 0; padding: 20px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; }
+.footer a { color: var(--white); font-weight: 600; text-decoration: none; }
+.disclaimer { max-width: 1100px; margin: 0 auto; padding: 0 24px 32px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 700px) {
+  .header-row { flex-direction: column; }
+  .brand-bar { flex-direction: column; align-items: flex-start; }
+  .brand-contact { text-align: left; }
+  .hero { padding: 22px; } .hero h1 { font-size: 25px; }
+  .two-col { grid-template-columns: 1fr; }
+  .meta-row, .fc-body { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="brand-bar">
+    <img class="brand-logo" src="data:image/webp;base64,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" alt="addu.ru — интернет-технологии" />
+    <div class="brand-contact">
+      <div class="brand-label">Аудит подготовило агентство</div>
+      <a class="brand-phone" href="tel:+74951503200">+7 (495) 150-32-00</a>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="header-row">
+      <div>
+        <div class="eyebrow">CRO-аудит магазина печати и сувениров</div>
+        <h1>allprint-service.ru</h1>
+        <div class="desc">Полиграфия и печать сувениров с фото: пазлы, магниты, кружки, часы, футболки + большая печать (холст, постеры, гравировка, dream-art) · оборудование Epson · B2C + опт · Москва · работает с 2005 года · разобрали 8 шаблонов страниц воронки · 22 июня 2026</div>
+      </div>
+      <div class="stats">
+        <div class="stat" style="background:var(--redD)"><div class="n" style="color:var(--red)">3</div><div class="l" style="color:var(--red)">КРИТ</div></div>
+        <div class="stat" style="background:var(--orangeD)"><div class="n" style="color:var(--orange)">6</div><div class="l" style="color:var(--orange)">ВАЖНО</div></div>
+        <div class="stat" style="background:var(--blueD)"><div class="n" style="color:var(--blue)">5</div><div class="l" style="color:var(--blue)">СТОИТ</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="label">Статус</div><div class="value small">Уникальный актив (большая печать, опыт с 2005), но слабая точка входа и подорванное доверие</div></div>
+    <div class="summary-card"><div class="label">Что это значит</div><div class="value small">Сильное производство не доносится: главная без оффера, адреса не сходятся, нет отзывов — посетитель не понимает, куда попал</div></div>
+    <div class="summary-card"><div class="label">Объём работ</div><div class="value small">14 находок · 6 быстрых правок (1–3 дня) + структурный блок</div></div>
+  </div>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="overview">Обзор</button>
+  <button class="tab" data-tab="pages">Аудит страниц <span class="badge">8</span></button>
+  <button class="tab" data-tab="bottlenecks">Узкие горлышки <span class="badge">6</span></button>
+  <button class="tab" data-tab="todo">ТЗ на улучшения</button>
+  <button class="tab" data-tab="comp">Компоненты</button>
+</div>
+<div class="content" id="t-overview"></div>
+<div class="content hidden" id="t-pages"></div>
+<div class="content hidden" id="t-bottlenecks"></div>
+<div class="content hidden" id="t-todo"></div>
+<div class="content hidden" id="t-comp"></div>
+<section class="contact-block">
+  <div class="contact-inner">
+    <div class="cb-label">Контакт по проекту</div>
+    <p><strong>Иван Меньшов</strong><br>Исполнительный директор интернет-агентства Addu.ru<br>Телефон: <a href="tel:+74951503200">+7 (495) 150-32-00</a><br>Email: <a href="mailto:sales@addu.ru">sales@addu.ru</a></p>
+  </div>
+</section>
+<div class="footer">
+  <span>Addu · аудит и доработка сайтов · <a href="https://addu.ru" target="_blank">addu.ru</a></span>
+  <span style="margin-left:auto"><a href="tel:+74951503200">+7 (495) 150-32-00</a></span>
+</div>
+<div class="disclaimer">Аудит подготовлен по открытой части сайта allprint-service.ru без доступа к системам аналитики, CRM и данным о реальной конверсии. Оценки приоритетов — экспертные, на основе типовых паттернов поведения покупателей в e-commerce печати и сувениров. Скриншоты — живые снимки страниц на дату аудита (сервис thum.io). Перед внедрением структурных изменений рекомендуем сверять гипотезы с веб-аналитикой и A/B-тестами.</div>
+<script>
+function sevTag(l){ const m={c:['sev-c','КРИТ'],h:['sev-h','ВАЖНО'],m:['sev-m','СТОИТ'],r:['sev-r','ПРОВЕРИТЬ']}; const [c,t]=m[l]||['','—']; return `<span class="sev ${c}">${t}</span>`; }
+function badge(l){ const m={c:['critical','Критично'],h:['important','Важно'],m:['recommend','Рекомендуется'],r:['review','Требует проверки']}; const [c,t]=m[l]||['review','—']; return `<span class="badge ${c}">${t}</span>`; }
+function shot(path){ return 'https://image.thum.io/get/width/1000/crop/780/noanimate/https://allprint-service.ru'+path; }
+
+const SEGMENTS = [
+  { who: 'Заказчик большой печати', job: 'Получить крупноформатную печать или арт-подарок: холст, постер, гравировка, dream-art.', need: 'Примеры работ, размеры и цены, сроки, оборудование — раздел большой печати раскрыть как актив.' },
+  { who: 'Подарок с фото (B2C)', job: 'Заказать персональный сувенир с фото к дате.', need: 'Внятный оффер, примеры, отзывы, конструктор/загрузка фото, срок и доставка.' },
+  { who: 'Корпоратив / опт', job: 'Тираж сувениров с логотипом к мероприятию.', need: 'Оптовые цены (есть), счёт с НДС, договор, расчёт тиража, кейсы.' },
+  { who: 'Свадебный сегмент', job: 'Сувениры и подарки гостям к свадьбе (магниты, фото).', need: 'Свадебная подборка/лендинг, примеры, сроки к дате, упаковка.' },
+];
+
+function renderOverview(){
+  document.getElementById('t-overview').innerHTML = `
+  <div class="note">
+    <p><b>allprint-service.ru</b> — полиграфический «хаб» сети: печать сувениров с фото плюс <b>большая печать</b> (холст, жёсткие постеры, гравировка, dream-art) — то, чего нет у соседних сайтов сети. Опыт с 2005 года, оборудование Epson, очень широкий ассортимент, <b>прозрачная страница доставки</b> с реальными тарифами (самовывоз, курьер от 400 ₽, Почта 250–700 ₽ за 4–15 дней, СДЭК, ТК), реквизиты юрлица и карта.</p>
+    <p>Проблема в том, что эти сильные активы почти не доносятся. <b>Первый экран</b> — карусель товаров без оффера, H1, конструктора и портфолио: посетитель не понимает, куда попал и почему сюда. <b>Адреса не сходятся</b>: на контактах «ул. Образцова, 2-я боковая, 6 кв11», в реквизитах «ул. Образцова, д. 25», а у соседних сайтов сети — «2-я Институтская, 6». Отзывов нет нигде, «О компании» по сути отсутствует, а навигация уводит на другие домены сети (allprint-online.ru, puzzlebank.ru).</p>
+  </div>
+  <div class="finding">
+    <h3>Главная находка: уникальное производство, спрятанное за слабым фасадом</h3>
+    <p>Большая печать и 21 год опыта — то, чем можно выигрывать у конкурентов, но на сайте этого почти не видно. Сильнее всего тормозят не товары, а вход и доверие: непонятная главная, несходящиеся адреса, отсутствие отзывов и оффера.</p>
+    <p>Три рычага без редизайна каталога: <b>(1)</b> собрать главную как оффер с раскрытой большой печатью и PROOF; <b>(2)</b> выверить адреса/контакты и построить доверие (отзывы, «О компании», Epson, кейсы); <b>(3)</b> навести порядок в навигации (не уводить на другие домены) и достроить B2B-путь.</p>
+  </div>
+  <div class="section-title">Сегменты аудитории (AJTBD)</div>
+  <div class="section-sub">Кто приходит, какую задачу решает и что ему нужно показать, чтобы он оставил заявку.</div>
+  <div class="overview-grid">
+    ${SEGMENTS.map(s=>`<div class="ov-card"><div class="label">${s.who}</div><p><b>Задача:</b> ${s.job}</p><p class="job"><b>Что нужно показать:</b> ${s.need}</p></div>`).join('')}
+  </div>
+  <div class="section-title">Сильные и слабые стороны</div>
+  <div class="two-col">
+    <div class="panel good"><div class="label">Что уже работает</div><ul>
+      <li>Уникальный раздел большой печати (холст, постеры, гравировка, dream-art)</li>
+      <li>Опыт с 2005 года (21 год), оборудование Epson, печать от 90×200 мм</li>
+      <li>Две цены в карточках (розница/опт) — оптовый сигнал</li>
+      <li>Прозрачная доставка с реальными тарифами и способами</li>
+      <li>Очень широкий ассортимент + свадебное направление</li>
+      <li>Реквизиты юрлица, карта, QR, форма обратной связи</li>
+    </ul></div>
+    <div class="panel bad"><div class="label">Что тормозит конверсию</div><ul>
+      <li>Первый экран без оффера, H1, конструктора и портфолио</li>
+      <li>Несогласованные адреса (Образцова 6 кв11 / Образцова д.25 / у сети 2-я Институтская)</li>
+      <li>Нет отзывов и почти нет «О компании» — доверие не построено</li>
+      <li>Нет хлебных крошек и фасетных фильтров в каталоге</li>
+      <li>Навигация уводит на другие домены сети (allprint-online.ru, puzzlebank.ru)</li>
+      <li>Большая печать — сильный актив — не раскрыта оффером и кейсами</li>
+    </ul></div>
+  </div>`;
+}
+
+const PAGES = [
+  { name: 'Главная / первый экран', url: '/', type: 'Витрина / точка входа', shot: '/',
+    has: ['Карусель товаров','Категории','Мессенджеры'],
+    miss: ['Оффер / H1','Конструктор','Отзывы','Портфолио','Большая печать на виду'],
+    now: '4 карусельных слайда с популярными товарами (магниты, часы, постеры, снежные шары), категории, телефоны и мессенджеры. Нет конструктора, отзывов, портфолио и видимых прайсов на первом экране.',
+    problems: [
+      { t: 'Первый экран не отвечает «что это и почему сюда»: нет оффера, H1 и понятного главного действия — посетитель не понимает, куда попал.', s: 'c' },
+      { t: 'Уникальный актив — большая печать (холст, гравировка, dream-art) — не вынесен на главную.', s: 'm' },
+      { t: 'Нет PROOF, отзывов и развилки сценариев — доверие и смыслы не заложены.', s: 'h' },
+    ],
+    better: [
+      '<b>HERO</b> с оффером и H1 («Печать сувениров и большая печать с 2005 года — от 1 шт. за 1 день») + CTA',
+      '<b>PROOF</b>: с 2005, Epson, доставка по РФ; вынести <b>большую печать</b> отдельным блоком',
+      'Блок отзывов и развилка «сувениры / большая печать / опт»',
+    ],
+  },
+  { name: 'Категория (Фотопазлы)', url: '/gifts/photopuzzle/', type: 'Категория-листинг', shot: '/gifts/photopuzzle/',
+    has: ['Сетка 30+ товаров','Две цены (розница/опт)','Подкатегории','SEO-текст'],
+    miss: ['Хлебные крошки','Фасетные фильтры','Сортировка','Отзывы','Пояснение цен'],
+    now: 'H1 «Фотопазлы персонализированные». Сетка 30+ товаров с размерами, числом деталей и двумя ценами (розница/опт, напр. 300 и 400 ₽), кнопки «Заказать» / «Смотреть варианты», подкатегории (классические, открытки, сердце, коллажи, круглые, крупные, 3D), SEO-текст. Ссылка на «альтернативный магазин».',
+    problems: [
+      { t: 'Нет хлебных крошек и фасетных фильтров/сортировки — при широком каталоге выбор сужать нечем.', s: 'h' },
+      { t: 'Две цены (розница/опт) без пояснения — непонятно, что «оптовая» и от какого количества она действует.', s: 'h' },
+      { t: 'Нет отзывов/рейтинга на карточке; ссылка на «альтернативный магазин» уводит с сайта.', s: 'm' },
+    ],
+    better: [
+      'Добавить <b>хлебные крошки, сортировку и фасетные фильтры</b> (размер, число деталей, цена)',
+      'Пояснить ценообразование: «розница / опт от N шт.», лучше — таблицей по тиражам',
+      'Рейтинг и отзывы на карточке; убрать увод на сторонние магазины из листинга',
+    ],
+  },
+  { name: 'Большая печать', url: '/bigprint/', type: 'Уникальный актив', shot: '/bigprint/',
+    has: ['Холст','Жёсткие постеры','Гравировка','Dream-Art'],
+    miss: ['Оффер раздела','Примеры/портфолио','Цены/сроки','CTA-расчёт'],
+    now: 'Раздел большой печати: холст, жёсткие постеры, гравировка, dream-art — направление, которого нет у соседних сайтов сети.',
+    problems: [
+      { t: 'Сильнейший дифференциатор подан как обычный пункт каталога — без оффера, портфолио «было → стало», цен и сроков.', s: 'h' },
+      { t: 'Нет явного CTA на расчёт/консультацию по большой печати — заявку оставить негде, кроме общих контактов.', s: 'm' },
+    ],
+    better: [
+      'Собрать <b>лендинг большой печати</b>: оффер, портфолио работ, размеры/материалы, цены «от», сроки',
+      '<b>PROCESS</b> и форма расчёта/консультации с загрузкой исходника',
+    ],
+  },
+  { name: 'Контакты', url: '/contacts/', type: 'TRUST / контакт', shot: null,
+    has: ['Телефоны','Email','Адрес + карта','Реквизиты юрлица','QR','Форма','Часы работы'],
+    miss: ['Согласованный адрес','Единый телефон','Лица менеджеров'],
+    now: 'H1 «Контакты AllPrint». Телефоны (8-800, 8-495, 8-985), email, адрес «ул. Образцова, 2-я боковая, 6 кв11», реквизиты (ИНН, рег. адрес «ул. Образцова, д. 25», банковские данные), карта, QR, форма, часы пн-пт 10–19.',
+    problems: [
+      { t: 'Адреса не сходятся между собой (Образцова 6 кв11 vs Образцова д.25) и с соседними сайтами сети (2-я Институтская 6) — прямой удар по доверию.', s: 'c' },
+      { t: 'Несколько телефонов сети без явного основного; нет «живых» элементов (фото офиса, имена менеджеров).', s: 'm' },
+    ],
+    better: [
+      '<b>Выверить адреса:</b> явно пояснить «офис / производство / юр. адрес» или свести к одному',
+      'Единый основной телефон; фото офиса/производства, имена менеджеров',
+    ],
+  },
+  { name: 'О компании / доверие', url: '/respected/ · сайт', type: 'TRUST / доверие', shot: null,
+    has: ['С 2005 (© 2005–2026)','Epson','Печать от 90×200 мм'],
+    miss: ['Отзывы','Фото производства','Команда','Гарантии','Кейсы','Полноценная «О компании»'],
+    now: 'Прямой страницы «О компании» с историей нет; доверие держится на «© 2005–2026», упоминании Epson и широте ассортимента. Отзывов на сайте не обнаружено.',
+    problems: [
+      { t: 'При 21 годе опыта и собственном производстве на Epson доверие не построено: нет отзывов, фото цеха, команды, гарантий и кейсов.', s: 'c' },
+      { t: 'Уникальные аргументы (стаж, оборудование, большая печать) не собраны в единый блок доверия.', s: 'm' },
+    ],
+    better: [
+      '<b>Собрать отзывы с фото</b> готовых изделий и вывести на ключевые страницы',
+      '<b>«О компании»:</b> история с 2005, фото производства и Epson, гарантии, кейсы (вкл. большую печать)',
+    ],
+  },
+  { name: 'Доставка и оплата', url: '/conditions/delivery.php', type: 'Снятие рисков', shot: null,
+    has: ['Самовывоз','Курьер от 400 ₽','Почта 250–700 ₽ / 4–15 дней','СДЭК','ТК','Бесплатно от 5000'],
+    miss: ['Детализация оплаты','Безнал/НДС для юрлиц','Сроки изготовления'],
+    now: 'H1 «Доставка». Самовывоз (бесплатно), курьер по Москве от 400 ₽ (от 5000 ₽), Почта 250–700 ₽ за 4–15 дней, СДЭК, ТК (Байкал-Сервис, ДЛ) от 250 ₽; бесплатно от 5000 ₽. Способы оплаты обозначены иконкой, но не детализированы.',
+    problems: [
+      { t: 'Доставка прозрачна, но способы оплаты не детализированы и нет условий для юрлиц (безнал, НДС, постоплата); не указан срок изготовления.', s: 'm' },
+    ],
+    better: [
+      'Детализировать способы оплаты и добавить срок изготовления',
+      'Условия для юрлиц: безнал, НДС, договор',
+    ],
+  },
+  { name: 'Скидки / акции', url: '/gifts/discount/', type: 'Стимул', shot: '/gifts/discount/',
+    has: ['5 предложений','Промокоды (15, Календарь)'],
+    miss: ['Даты/сроки','Срочность','Внятные условия'],
+    now: '5 предложений (кружки, магниты от 1000 шт., подушки −15% по коду «15», пазлы, календари −10% от 11 шт.), часть с промокодами. CTA «Заказать».',
+    problems: [
+      { t: 'У акций нет дат и сроков, нет срочности; условия и промокоды поданы фрагментарно — непонятно, что действует и до когда.', s: 'h' },
+      { t: 'Нет отдельных условий под опт/бизнес (хотя «от 1000 шт.» намекает на B2B).', s: 'm' },
+    ],
+    better: [
+      'Указать сроки и понятные условия по каждой акции; добавить срочность',
+      'Свести промокоды в единый прозрачный блок; отдельные условия для опта',
+    ],
+  },
+  { name: 'Опт / юрлицам', url: '— (нет единого пути)', type: 'B2B / опт', shot: null,
+    has: ['Оптовые цены в карточках','Упоминание работы с организациями'],
+    miss: ['Раздел «для бизнеса»','Счёт/НДС/договор','Расчёт тиража','Кейсы'],
+    now: 'В карточках есть «оптовая» цена и вскользь упомянута работа с организациями, но единого B2B-пути нет: ни оплаты по счёту с НДС, ни договора, ни формы расчёта тиража, ни кейсов.',
+    problems: [
+      { t: 'Опт ценами поддержан, но процессом — нет: корпоративный клиент не понимает, как купить по счёту с НДС и договором.', s: 'h' },
+    ],
+    better: [
+      '<b>Раздел «Для бизнеса»:</b> оплата по счёту с НДС, договор, форма расчёта тиража, менеджер',
+      '<b>Кейсы</b> корпоративных и крупноформатных заказов с фото и тиражом',
+    ],
+  },
+];
+
+function renderPages(){
+  document.getElementById('t-pages').innerHTML = `<div class="section-title">Аудит по шаблонам страниц</div>
+  <div class="section-sub">Для каждого типа страницы: что блок делает для посетителя (по функции, не по названию), где теряется конверсия и как перестроить под библиотеку компонентов.</div>` +
+  PAGES.map((p,i)=>`
+   <div class="finding-card">
+     <div class="fc-head"><span class="fc-num">${String(i+1).padStart(2,'0')}</span><span class="fc-title">${p.name}</span></div>
+     <div class="meta-row"><span class="meta"><b>URL:</b> <span class="mono">${p.url}</span></span><span class="meta"><b>Тип:</b> ${p.type}</span></div>
+     <div class="fc-body">
+       ${p.shot?`<img class="fc-shot" loading="lazy" src="${shot(p.shot)}" alt="Скриншот: ${p.name}">`:''}
+       <div class="fblock"><div class="fblock-label">Блоки сейчас</div>
+         <div class="tags">${p.has.map(t=>`<span class="tag has">${t}</span>`).join('')}${p.miss.map(t=>`<span class="tag miss">нет: ${t}</span>`).join('')}</div>
+       </div>
+       <div class="fblock"><div class="fblock-label">Как сейчас</div><p>${p.now}</p></div>
+       <div class="fblock"><div class="fblock-label">Почему может не конвертить</div>
+         ${p.problems.map(pr=>`<div class="problem"><div class="text">${pr.t}</div>${sevTag(pr.s)}</div>`).join('')}
+       </div>
+       <div class="fblock"><div class="fblock-label">Новая структура</div><ul class="complist">${p.better.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+     </div>
+   </div>`).join('');
+}
+
+const BOTT = [
+  { t: 'Слабая точка входа (главная)', s: 'c', fix: 'Первый экран — карусель без оффера, H1 и понятного действия. Собрать HERO с оффером и PROOF, вынести уникальную большую печать и развилку сценариев, чтобы посетитель сразу понимал, куда попал.' },
+  { t: 'Несогласованные адреса и контакты', s: 'c', fix: 'Адрес на контактах (Образцова 6 кв11), в реквизитах (Образцова д.25) и у соседних сайтов сети (2-я Институтская 6) не совпадают. Выверить и явно пояснить «офис / производство / юр. адрес»; единый телефон во всех шаблонах.' },
+  { t: 'Доверие не построено (нет отзывов и «О компании»)', s: 'c', fix: 'При 21 годе опыта и Epson нет ни отзывов, ни нормальной «О компании». Собрать отзывы с фото, сделать страницу о производстве с фото/оборудованием и гарантиями, добавить кейсы.' },
+  { t: 'Большая печать не раскрыта', s: 'h', fix: 'Главный дифференциатор (холст, гравировка, dream-art) подан как пункт каталога. Сделать лендинг большой печати: оффер, портфолио, размеры/материалы, цены «от», сроки, форма расчёта.' },
+  { t: 'Навигация и каталог недокручены', s: 'h', fix: 'Нет хлебных крошек и фильтров, ссылки уводят на другие домены сети, две цены без пояснения. Добавить крошки/фильтры, пояснить розницу/опт, убрать увод на сторонние магазины.' },
+  { t: 'Акции и B2B-путь без конкретики', s: 'h', fix: 'Акции без дат и условий; опт ценами есть, а процессом нет. Указать сроки и условия акций; сделать раздел «Для бизнеса» (счёт с НДС, договор, расчёт тиража, кейсы).' },
+];
+
+function renderBott(){
+  document.getElementById('t-bottlenecks').innerHTML = `<div class="section-title">Узкие горлышки воронки</div>
+  <div class="section-sub">Агрегированные по всем страницам проблемы, отсортированные по влиянию на конверсию, с конкретным решением.</div>` +
+  BOTT.map(b=>`<div class="issue"><div class="issue-head"><div class="issue-title">${b.t}</div>${badge(b.s)}</div><p><strong>Решение:</strong> ${b.fix}</p></div>`).join('');
+}
+
+const TODO = [
+  { h: 'Быстрые правки', when: '1–3 дня', items: [
+    { t: 'Выверить адреса (офис / производство / юр. адрес) и единый телефон на всех страницах', ef: '↑ доверие' },
+    { t: 'Собрать HERO на главной: оффер + H1 + PROOF + большая печать на виду', ef: '↑ понятность входа' },
+    { t: 'Указать сроки и условия по каждой акции, свести промокоды в один блок', ef: 'снять путаницу' },
+    { t: 'Добавить хлебные крошки и пояснение цен (розница / опт от N шт.) в каталоге', ef: '↑ навигация' },
+    { t: 'Убрать из листинга увод на сторонние домены сети', ef: '↓ утечка трафика' },
+    { t: 'Вывести 6–10 отзывов с фото на главную и карточки', ef: '↑ соцдоказательство' },
+  ]},
+  { h: 'Структурные изменения', when: '1–2 недели', items: [
+    { t: 'Лендинг большой печати: оффер, портфолио, материалы/размеры, цены «от», сроки, форма', ef: '↑ маржинальные заявки' },
+    { t: 'Полноценная «О компании»: история с 2005, Epson, фото производства, гарантии, кейсы', ef: '↑ доверие' },
+    { t: 'Фасетные фильтры и сортировка в каталоге', ef: '↑ findability' },
+    { t: 'Раздел «Для бизнеса»: счёт с НДС, договор, расчёт тиража, менеджер', ef: '↑ B2B-заявки' },
+    { t: 'Свадебный мини-лендинг (подборка + сроки к дате)', ef: '↑ сегментные заявки' },
+  ]},
+  { h: 'Контент-задачи (участие клиента)', when: 'сбор материалов', items: [
+    { t: 'Отзывы с фото; кейсы корпоративных и крупноформатных заказов', ef: 'для PROOF/B2B' },
+    { t: 'Фото производства, оборудования Epson, команды', ef: 'для «О компании»' },
+    { t: 'Портфолио большой печати (холст, гравировка, dream-art) с размерами', ef: 'для лендинга' },
+    { t: 'Выверенные адреса и реквизиты; условия для юрлиц (НДС, опт-прайс)', ef: 'устранить разнобой' },
+    { t: 'Актуальные условия и сроки акций', ef: 'для раздела скидок' },
+  ]},
+];
+
+function renderTodo(){
+  document.getElementById('t-todo').innerHTML = `<div class="section-title">ТЗ на улучшения</div>
+  <div class="section-sub">Разбито по горизонту внедрения. Начать стоит с входа и доверия: выверенные адреса, оффер на главной и отзывы дёшевы и закрывают три критичные находки.</div>` +
+  TODO.map(g=>`
+    <div class="todo-group">
+      <div class="tg-head"><h3>${g.h}</h3><span class="tg-when">${g.when}</span></div>
+      <ul class="steps">${g.items.map(it=>`<li><span>${it.t}</span><span class="ef">${it.ef}</span></li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const COMP = [
+  { tag: 'HERO', d: 'Оффер с H1 («Печать сувениров и большая печать с 2005 года») + 2 CTA. Сейчас отсутствует.' },
+  { tag: 'PROOF', d: 'Полоса доверия: с 2005, Epson, печать от 90×200 мм, доставка по РФ.' },
+  { tag: 'PORTFOLIO', d: 'Портфолио работ, особенно большой печати (холст, гравировка) с «было → стало».' },
+  { tag: 'PRICING', d: 'Прозрачно: розница / опт от N шт., таблица по тиражам; цены «от» для большой печати.' },
+  { tag: 'TRUST', d: 'Отзывы с фото, «О компании» с производством и Epson, гарантии — рядом с заказом.' },
+  { tag: 'PROCESS', d: 'Этапы заказа: макет → согласование → печать → доставка. Снимает страх первого шага.' },
+  { tag: 'FAQ', d: '6–8 вопросов: материалы, сроки, требования к фото, оплата по счёту, возврат.' },
+  { tag: 'NEXT_STEP', d: 'Формы расчёта/заявки с нужными полями + SLA. Для большой печати — с загрузкой исходника.' },
+  { tag: 'IDENTIFY', d: 'Развилка «сувениры / большая печать / опт / свадьба» — каждый видит «про себя».' },
+  { tag: 'CROSS_SELL', d: 'Сувениры + упаковка + большая печать. Рост среднего чека.' },
+];
+
+function renderComp(){
+  document.getElementById('t-comp').innerHTML = `<div class="section-title">Библиотека конверсионных компонентов</div>
+  <div class="section-sub">Стандартные блоки, которыми собираются эталонные страницы. Зелёным в аудите помечено то, что уже есть; красным — чего не хватает.</div>
+  <div class="incl-grid">${COMP.map(c=>`<div class="incl-card"><div class="ic-tag">${c.tag}</div><p>${c.d}</p></div>`).join('')}</div>`;
+}
+
+const TABS = ['overview','pages','bottlenecks','todo','comp'];
+const RENDERED = {};
+const RENDERERS = { overview: renderOverview, pages: renderPages, bottlenecks: renderBott, todo: renderTodo, comp: renderComp };
+function ensure(id){ if(!RENDERED[id]){ RENDERERS[id](); RENDERED[id]=true; } }
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab; ensure(id);
+    TABS.forEach(t=>document.getElementById('t-'+t).classList.toggle('hidden', t!==id));
+  };
+});
+ensure('overview');
+</script>
+</body>
+</html>
